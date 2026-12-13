@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NATO — Round 3A-2 Briefing</title><meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink-900: #0c0f14;
+    --ink-800: #121722;
+    --ink-700: #1a2130;
+    --ink-600: #243049;
+    --steel: #d7dde8;
+    --steel-dim: #93a0b5;
+    --paper: #f3eede;
+    --us-blue: #2d5fd6;
+    --us-blue-bright: #4f82f0;
+    --nk-red: #b3202a;
+    --nk-red-bright: #e0392b;
+    --gold: #caa74a;
+    --green-tag: #3fa34d;
+    --yellow-tag: #e0c23a;
+    --line: rgba(215, 221, 232, 0.16);
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: "Heebo", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--steel);
+    background:
+      radial-gradient(circle at 15% 8%, rgba(45, 95, 214, 0.22), transparent 42%),
+      radial-gradient(circle at 85% 85%, rgba(179, 32, 42, 0.26), transparent 48%),
+      linear-gradient(160deg, var(--ink-900), #07090d 72%);
+    background-attachment: fixed;
+    line-height: 1.6;
+  }
+
+  .stencil {
+    font-family: "Oswald", "Arial Narrow", "Heebo", system-ui, sans-serif;
+    letter-spacing: 0.04em;
+  }
+
+  /* ===== Hero ===== */
+  .hero {
+    position: relative;
+    text-align: center;
+    padding: 70px 20px 60px;
+    border-bottom: 3px solid var(--gold);
+    background:
+      linear-gradient(180deg, rgba(7, 9, 13, 0.5), rgba(7, 9, 13, 0.85)),
+      repeating-linear-gradient(45deg, rgba(0,0,0,0.12) 0 12px, rgba(255,255,255,0.02) 12px 24px);
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.05) 0 2px, transparent 2px 4px);
+    pointer-events: none; opacity: 0.4;
+  }
+  .brigade {
+    font-size: clamp(14px, 2.5vw, 20px);
+    color: var(--steel-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.35em;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-family: "Oswald", "Arial Narrow", "Heebo", system-ui, sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: clamp(34px, 7vw, 78px);
+    line-height: 0.98;
+    margin: 0;
+    color: var(--steel);
+    text-shadow: 3px 3px 0 var(--nk-red), -3px -3px 0 var(--us-blue), 6px 6px 18px rgba(0,0,0,0.6);
+  }
+  .hero .sub-he {
+    margin-top: 18px;
+    font-size: clamp(18px, 3vw, 28px);
+    font-weight: 900;
+    color: var(--gold);
+  }
+  .meta-strip {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    justify-content: center; margin-top: 22px;
+    font-size: 15px; color: var(--steel-dim);
+  }
+  .meta-strip span { display: inline-flex; align-items: center; gap: 8px; }
+  .meta-strip b { color: var(--steel); }
+
+  /* ===== Layout ===== */
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 40px 20px 80px; }
+  section { margin-top: 48px; }
+
+  .sec-title {
+    display: flex; align-items: center; gap: 14px;
+    font-family: "Oswald", "Arial Narrow", "Heebo", system-ui, sans-serif; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    font-size: clamp(22px, 3.5vw, 32px);
+    color: var(--steel);
+    margin: 0 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--line);
+  }
+  .sec-title .num {
+    flex: 0 0 auto;
+    background: var(--gold);
+    color: var(--ink-900);
+    width: 44px; height: 44px;
+    display: grid; place-items: center;
+    border-radius: 6px;
+    font-size: 22px;
+  }
+
+  .card {
+    background: linear-gradient(180deg, var(--ink-800), var(--ink-700));
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  .card b { color: var(--gold); display: block; margin-bottom: 4px; }
+  .card a { color: var(--us-blue-bright); }
+
+  .lede {
+    font-size: clamp(16px, 2.2vw, 19px);
+    color: var(--steel);
+  }
+
+  /* ===== Factions ===== */
+  .factions {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+  }
+  .faction {
+    border-radius: 12px; padding: 22px 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+  }
+  .faction.us {
+    background: linear-gradient(180deg, rgba(45,95,214,0.18), var(--ink-700));
+    border-color: rgba(79,130,240,0.45);
+  }
+  .faction.nk {
+    background: linear-gradient(180deg, rgba(179,32,42,0.2), var(--ink-700));
+    border-color: rgba(224,57,43,0.45);
+  }
+  .faction h3 {
+    font-family: "Oswald", sans-serif; text-transform: uppercase;
+    letter-spacing: 0.06em; margin: 0 0 6px; font-size: 22px;
+  }
+  .faction.us h3 { color: var(--us-blue-bright); }
+  .faction.nk h3 { color: var(--nk-red-bright); }
+  .faction .role { color: var(--steel-dim); font-size: 14px; margin-bottom: 10px; }
+  .faction .cmdr { color: var(--gold); font-weight: 700; }
+
+  /* ===== Rounds ===== */
+  .round {
+    border-inline-start: 4px solid var(--gold);
+    background: var(--ink-800);
+    border-radius: 0 10px 10px 0;
+    padding: 18px 22px; margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  html[dir="ltr"] .round { border-inline-start: 4px solid var(--gold); }
+  .round h3 {
+    font-family: "Oswald", sans-serif; text-transform: uppercase;
+    letter-spacing: 0.05em; margin: 0 0 8px; color: var(--steel);
+    font-size: 20px;
+  }
+  .round .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .tag {
+    font-family: "Oswald", sans-serif; letter-spacing: 0.06em;
+    text-transform: uppercase; font-size: 12px; font-weight: 700;
+    padding: 4px 10px; border-radius: 4px; color: var(--ink-900);
+  }
+  .tag.time { background: var(--yellow-tag); }
+  .tag.us { background: var(--us-blue-bright); color: #fff; }
+  .tag.nk { background: var(--nk-red-bright); color: #fff; }
+  .tag.obj { background: var(--green-tag); color: #fff; }
+
+  /* ===== Speeches ===== */
+  .speech {
+    border-radius: 12px; padding: 24px 26px; margin-bottom: 18px;
+    box-shadow: var(--shadow); border: 1px solid var(--line);
+    position: relative;
+  }
+  .speech.us { background: linear-gradient(180deg, rgba(45,95,214,0.14), var(--ink-800)); }
+  .speech.nk { background: linear-gradient(180deg, rgba(179,32,42,0.16), var(--ink-800)); }
+  .speech h3 {
+    font-family: "Oswald", sans-serif; text-transform: uppercase;
+    letter-spacing: 0.05em; margin: 0 0 12px; font-size: 20px;
+  }
+  .speech.us h3 { color: var(--us-blue-bright); }
+  .speech.nk h3 { color: var(--nk-red-bright); }
+  .speech p { margin: 0 0 10px; }
+  .speech .quote {
+    border-inline-start: 3px solid var(--gold);
+    padding-inline-start: 14px; color: var(--steel-dim); font-style: italic;
+    margin: 10px 0;
+  }
+  .speech .sign { color: var(--gold); font-weight: 700; margin-top: 12px; }
+  .rules-ph {
+    margin-top: 12px; padding: 12px 14px; border: 1px dashed var(--line);
+    border-radius: 8px; color: var(--steel-dim);
+  }
+
+  /* ===== Table ===== */
+  .table-scroll { overflow-x: auto; border-radius: 12px; box-shadow: var(--shadow); }
+  table { border-collapse: collapse; width: 100%; min-width: 720px; background: rgba(12,15,20,0.6); }
+  caption { caption-side: bottom; font-size: 13px; color: var(--steel-dim); padding: 10px; text-align: start; }
+  th, td { padding: 12px 14px; text-align: center; border-bottom: 1px solid var(--line); }
+  thead th {
+    background: var(--ink-600);
+    font-family: "Oswald", "Arial Narrow", "Heebo", system-ui, sans-serif; text-transform: uppercase;
+    letter-spacing: 0.05em; font-size: 14px; color: var(--steel);
+  }
+  tbody tr:nth-child(odd) { background: rgba(36,48,73,0.25); }
+  tbody tr:hover { background: rgba(202,167,74,0.12); }
+  .cls {
+    display: inline-grid; place-items: center;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--nk-red); color: var(--paper); font-weight: 900;
+  }
+  td.note { text-align: start; font-size: 14px; color: var(--steel-dim); }
+  .mode { font-size: 13px; color: var(--steel-dim); }
+
+  /* ===== Rule lists ===== */
+  .rule-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .rule-block h3 {
+    font-family: "Oswald", "Arial Narrow", "Heebo", system-ui, sans-serif; text-transform: uppercase;
+    letter-spacing: 0.05em; font-size: 19px; margin: 0 0 12px;
+    color: var(--gold); display: flex; align-items: center; gap: 10px;
+  }
+  .rule-block h3 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--nk-red-bright); }
+  ul.clean { list-style: none; margin: 0; padding: 0; }
+  ul.clean li { position: relative; padding-inline-start: 26px; margin-bottom: 11px; }
+  ul.clean li::before {
+    content: "\203A"; position: absolute; inset-inline-start: 6px; top: -1px;
+    color: var(--gold); font-weight: 900; font-size: 20px; line-height: 1;
+  }
+  .ban li::before { content: "\2715"; color: var(--nk-red-bright); font-size: 15px; top: 3px; }
+  .allow li::before { content: "\2713"; color: var(--green-tag); font-size: 15px; top: 3px; }
+  .card ul.clean b { display: inline; color: inherit; margin: 0; }
+  .lede p { margin: 0 0 14px; line-height: 1.7; }
+  .lede p:last-child { margin-bottom: 0; }
+  .lede .name { color: var(--gold); font-weight: 800; white-space: nowrap; }
+
+  /* Map figure */
+  .map-figure { margin-bottom: 22px; }
+  .map-figure img { max-height: 620px; object-fit: contain; width: 100%; background: var(--ink-900); }
+  .map-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: -8px 0 22px; }
+  .map-btn {
+	display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
+	background: var(--nk-red); color: var(--paper); border: 1px solid var(--nk-red); border-radius: 6px;
+	font: inherit; text-transform: uppercase; letter-spacing: 0.08em; font-size: 14px; font-weight: 700;
+	padding: 10px 18px; text-decoration: none; transition: filter 0.15s ease;
+  }
+  .map-btn:hover { filter: brightness(1.15); }
+  .map-btn#mapDownload { background: transparent; color: var(--steel); }
+
+  .callout {
+    margin-top: 18px;
+    border-inline-start: 4px solid var(--gold);
+    background: rgba(202,167,74,0.1);
+    padding: 14px 18px; border-radius: 0 8px 8px 0;
+    font-weight: 500;
+  }
+  .where b { display: block; color: var(--steel); font-size: 17px; margin-bottom: 4px; }
+  .where a { color: var(--us-blue-bright); word-break: break-all; }
+  .where .date {
+    display: inline-block; margin-top: 10px;
+    font-family: "Oswald", "Arial Narrow", "Heebo", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; letter-spacing: 0.06em;
+    background: var(--nk-red); color: var(--paper);
+    padding: 4px 12px; border-radius: 6px; font-size: 15px;
+  }
+  .schedule { list-style: none; margin: 10px 0 0; padding: 0; }
+  .schedule li {
+    display: flex; align-items: center; gap: 14px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+  }
+  .schedule li:last-child { border-bottom: none; }
+  .schedule .time {
+    flex: 0 0 auto; min-width: 64px;
+    font-family: "Oswald", "Arial Narrow", "Heebo", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-weight: 700;
+    color: var(--gold); font-size: 18px;
+  }
+  .danger { border-inline-start-color: var(--nk-red-bright); background: rgba(224,57,43,0.12); }
+
+  .golden-rule {
+    text-align: center; font-weight: 900; font-size: clamp(1.5rem, 4vw, 2.6rem);
+    color: var(--gold); margin: 40px auto; max-width: 1100px; padding: 0 20px;
+    line-height: 1.3; letter-spacing: 0.01em;
+  }
+
+  /* ===== Images ===== */
+  .figure {
+    margin: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    background: rgba(12,15,20,0.6);
+  }
+  .figure img { display: block; width: 100%; height: auto; }
+  .figure figcaption {
+    padding: 10px 14px;
+    font-size: 14px;
+    color: var(--steel-dim);
+    text-align: center;
+    border-top: 1px solid var(--line);
+  }
+
+  /* Story + commander portraits */
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .boss-stack {
+    display: flex;
+    flex-direction: row;
+    gap: 14px;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .boss-figure {
+    position: relative;
+    border-top: 4px solid var(--gold);
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .boss-figure.us { border-top-color: var(--us-blue-bright); }
+  .boss-figure.nk { border-top-color: var(--nk-red-bright); }
+  .boss-figure img {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    object-position: center top;
+    background: #0c0f14;
+  }
+
+  /* ===== Lightbox ===== */
+  .clickable-img { cursor: zoom-in; }
+  .lightbox {
+    display: none; position: fixed; inset: 0; z-index: 2000;
+    background: rgba(0,0,0,0.9);
+    align-items: center; justify-content: center;
+    flex-direction: column; gap: 18px; padding: 30px;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 92vw; max-height: 80vh;
+    border-radius: 12px; border: 1px solid var(--gold);
+    box-shadow: var(--shadow);
+  }
+  .lightbox .caption {
+    font-family: "Oswald", "Arial Narrow", "Heebo", system-ui, sans-serif; letter-spacing: 0.04em;
+    color: var(--steel); font-size: clamp(16px, 2.5vw, 22px);
+    text-align: center; max-width: 92vw;
+  }
+  .lightbox .close {
+    position: absolute; top: 18px; inset-inline-end: 22px;
+    background: none; border: none; color: var(--steel);
+    font-size: 40px; line-height: 1; cursor: pointer;
+  }
+  .lightbox .close:hover { color: var(--nk-red-bright); }
+
+  /* ===== Language toggle ===== */
+  .lang-en { display: none !important; }
+  body.en .lang-he { display: none !important; }
+  body.en .lang-en { display: inline !important; }
+  body.en .lang-en.block { display: block !important; }
+
+  .lang-toggle {
+    position: fixed; top: 16px; inset-inline-end: 16px; z-index: 1000;
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: "Oswald", sans-serif; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em; font-size: 14px;
+    background: var(--ink-700); color: var(--paper);
+    border: 1px solid var(--gold); border-radius: 8px;
+    padding: 9px 16px; cursor: pointer;
+    box-shadow: var(--shadow); transition: background 0.2s;
+  }
+  .lang-toggle:hover { background: var(--ink-600); }
+
+  /* ===== Archive button ===== */
+  .archive-btn {
+    position: fixed; top: 16px; inset-inline-start: 16px; z-index: 1000;
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    font-family: "Oswald", sans-serif; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em; font-size: 14px;
+    background: var(--gold); color: var(--ink-900);
+    border: 1px solid var(--gold); border-radius: 8px;
+    padding: 9px 16px; cursor: pointer;
+    box-shadow: var(--shadow); transition: filter 0.2s;
+  }
+  .archive-btn:hover { filter: brightness(1.12); }
+  @media print { .archive-btn { display: none; } }
+
+  @media (max-width: 760px) {
+    .factions, .rule-grid, .details-grid { grid-template-columns: 1fr; }
+    .story-grid { grid-template-columns: 1fr; }
+    .boss-stack { flex-direction: column; max-width: 300px; margin: 0 auto; }
+    .boss-figure { flex: 0 0 auto; }
+    .boss-figure img { height: auto; }
+  }
+
+  /* ===== Print ===== */
+  @media print {
+    body { background: #fff; color: #1c1c1c; }
+    .hero { background: #10131a; color: #fff; border-color: var(--gold); }
+    .card, .round, .speech, .faction, table { box-shadow: none; }
+    section { break-inside: avoid; }
+    .sec-title, .speech h3, .faction h3, .round h3 { color: #1c1c1c; }
+    .lang-toggle { display: none; }
+    a { color: inherit; }
+  }
+  .classified { border-color: var(--us-blue-bright) !important; color: var(--us-blue-bright) !important;
+   
+	display: inline-block; margin-top: 14px; padding: 6px 16px;
+	border: 2px solid var(--nk-red-bright); color: var(--nk-red-bright);
+	font-family: 'Oswald', sans-serif; letter-spacing: 4px; font-weight: 700;
+	transform: rotate(-3deg); text-transform: uppercase;
+  }
+  .back-link { display: inline-block; margin-top: 12px; color: var(--gold); font-size: 0.9rem; }
+  .speech { display: grid; grid-template-columns: 170px 1fr; gap: 22px; align-items: start; }
+  .speech .portrait { margin: 0; text-align: center; position: sticky; top: 16px; }
+  .speech .portrait img {
+	width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px;
+	border: 3px solid var(--gold); cursor: zoom-in; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  }
+  .speech.us .portrait img { border-color: var(--us-blue-bright); }
+  .speech.nk .portrait img { border-color: var(--nk-red-bright); }
+  .speech .portrait figcaption { font-size: 0.85rem; margin-top: 8px; opacity: 0.85; font-weight: 700; }
+  .round { border-inline-start: 4px solid var(--gold); }
+  @media (max-width: 680px) {
+	.speech { grid-template-columns: 1fr; }
+	.speech .portrait { position: static; max-width: 200px; margin: 0 auto; }
+  }
+</style>
+<style>
+  .round ul { margin: 6px 0 0; padding-inline-start: 22px; }
+  .round li { margin: 6px 0; }
+</style><style>
+  .speech .stage { font-style: italic; opacity: 0.75; }
+  .speech .mission { margin-top: 12px; padding: 10px 12px; background: rgba(255,255,255,0.04); border-radius: 8px; }
+</style>
+</head>
+<body>
+
+  <button id="langToggle" class="lang-toggle" type="button" aria-label="Toggle language">
+	<span class="lang-he">EN · English</span>
+	<span class="lang-en">HE · עברית</span>
+  </button>
+
+  <header class="hero">
+	<div class="brigade stencil">NATO Eyes Only</div>
+	<h1>Penetrating Enemy Lines</h1>
+	<div class="sub-he">
+	  <span class="lang-he">ראונד 3א2 · שיירת האויב</span><span class="lang-en">Round 3A-2 · The Enemy Convoy</span>
+	</div>
+	<div class="classified"><span class="lang-he">סודי ביותר · כוח נאטו</span><span class="lang-en">Top Secret · NATO</span></div>
+  </header>
+
+  <main class="wrap">
+
+	<section id="speech">
+	  <h2 class="sec-title"><span class="num">1</span> <span class="lang-he">פקודות המפקד</span><span class="lang-en">Commander's Orders</span></h2>
+	  <div class="speech us">
+		<figure class="portrait">
+		  <img src="../johnson-mcmerica.png" class="clickable-img" alt="Maj. Gen. Johnson McMerica" data-caption-he="מייג'ור ג'נרל ג'ונסון מק'מריקה" data-caption-en="Maj. Gen. Johnson McMerica" />
+		  <figcaption><span class="lang-he">מייג'ור ג'נרל ג'ונסון מק'מריקה</span><span class="lang-en">Maj. Gen. Johnson McMerica</span></figcaption>
+		</figure>
+		<div class="speech-body">
+          <h3>🟦 <span class="lang-he">פקודות מבצע — משימה 3א2, ארה״ב</span><span class="lang-en">Operation Orders — Mission 3A2, USA</span></h3>
+          <p class="stage"><span class="lang-he">ג&#39;ונסון מק&#39;מריקה בנאום לכוחות בשטח:</span><span class="lang-en block">Johnson McMerica addressing the troops in the field:</span></p>
+          <p><span class="lang-he">גברים!<br />עבודה מצוינת!<br />הנשיא בידינו!<br />המלוכסנים העלובים כשלו שוב. חשבו שיצליחו להערים עלינו עם התוכנית הכושלת שלהם, שלא יכלה ל-6מ״מ של חופש ודמוקרטיה שלנו!<br />עוד כמה דקות אנחנו בבית עם הנשיא!</span><span class="lang-en block">Men!<br />Excellent work!<br />The President is in our hands!<br />The pathetic slant-eyes failed again. They thought they could outsmart us with their failed plan, which was no match for our 6mm of freedom and democracy!<br />A few more minutes and we&#39;re home with the President!</span></p>
+          <p class="stage"><span class="lang-he">(המזכירה האישית של ג&#39;ונסון נוגעת בכתפו)<br />סלחו לי רגע. מה? הוא לא רציני...<br />(ג&#39;ונסון מכחכח בגרונו)</span><span class="lang-en block">(Johnson&#39;s personal secretary taps him on the shoulder)<br />Excuse me a moment. What? He can&#39;t be serious...<br />(Johnson clears his throat)</span></p>
+          <p><span class="lang-he">שינוי בפקודות. אני רוצה להקריא לכם את ההודעה האחרונה של הנשיא ברשת החברתית שלו “שטות סושיאל”:</span><span class="lang-en block">Change of orders. I want to read you the President&#39;s latest post on his social network, “Nonsense Social”:</span></p>
+          <div class="quote"><span class="lang-he">בצער רב וביגון קודר אני נאלץ להודיע שמשחק הגולף שהיה מתוכנן להערב יתבטל.<br />שכחתי לגמרי, אבל אני צריך להגיע לבקר את החבר החדש שלי הגנרל נו פארק אינג. הטריק הידוע של “אופס, אני כזה קלאמזי. שכחתי את המסמך הסודי שלי אצלך, אפשר לבוא אליך לדירה שוב לקחת אותו?” עבד שוב כמו תמיד.<br />סורי אילון, זאק, ג&#39;נסן. נשחק בהזדמנות אחרת כשיהיה לי זמן פנוי שוב. מחר.<br />נ.ב, ג&#39;נסן, אם אתה מחפש מה לעשות הערב במקום הגולף, לגנרל פארק אינג יש מישהי מבית טוב בפיונגיאנג להכיר לך. צור קשר, יא אח.<br />תודה על תשומת לבכם לעניין הזה.<br />דונלד ג&#39; טראמפ.<br />נשיא ארה״ב ומנהיג העולם החופשי.</span><span class="lang-en block">With great sorrow and deep grief I must announce that tonight&#39;s planned golf game is cancelled.<br />I completely forgot, but I have to go visit my new friend, General No Park Ing. The famous “Oops, I&#39;m so clumsy. I left my secret document at your place, can I come over to your apartment again to get it?” trick worked again, like always.<br />Sorry Elon, Zuck, Jensen. We&#39;ll play another time when I&#39;m free again. Tomorrow.<br />P.S. Jensen, if you&#39;re looking for something to do tonight instead of golf, General Park Ing has a girl from a good family in Pyongyang to introduce you to. Get in touch, bro.<br />Thank you for your attention to this matter.<br />Donald J. Trump.<br />President of the USA and Leader of the Free World.</span></div>
+          <p><span class="lang-he">חייבים למנוע את ההגעה של המסמך הסודי לידי הצפון קוריאנים.<br />חייבים לעצור אותם בכל מחיר.</span><span class="lang-en block">We must keep the secret document from reaching the North Koreans.<br />We must stop them at all costs.</span></p>
+          <p class="sign"><span class="lang-he">בשביל 'מריקה! — מייג'ור ג'נרל ג'ונסון מק'מריקה</span><span class="lang-en">For 'Merica! — Major General Johnson McMerica</span></p>
+          <p class="mission"><b><span class="lang-he">משימה ראשית:</span><span class="lang-en">Primary mission:</span></b> <span class="lang-he">הצפון קוריאנים מנסים להבריח את המסמך הסודי חזרה לצפון קוריאה. המטרה: למנוע מהקונבוי להגיע לנקודת החילוץ ולסכל את ההברחה.</span><span class="lang-en block">The North Koreans are trying to smuggle the secret document back to North Korea. Objective: stop the convoy from reaching the extraction point and foil the smuggling.</span></p>
+          <p class="mission"><b><span class="lang-he">משימה משנית:</span><span class="lang-en">Secondary mission:</span></b> <span class="lang-he">להשיג מודיעין ממוקד על מיקום נקודת חציית הגבול בטרם הגעת הקונבוי לשם.</span><span class="lang-en block">Obtain precise intel on the border-crossing point&#39;s location before the convoy gets there.</span></p>
+        </div>
+	  </div>
+	</section>
+
+	<section id="rules">
+	  <h2 class="sec-title"><span class="num">2</span> <span class="lang-he">חוקי הראונד</span><span class="lang-en">Round Rules</span></h2>
+	  <div class="round">
+		<h3>🟦 <span class="lang-he">ראונד 3א2 — שיירת האויב</span><span class="lang-en">Round 3A-2 — The Enemy Convoy</span></h3>
+		<ul>
+          <li><span class="lang-he">הצפון קוריאנים מובילים קונבוי — אותם חוקים כמו הקונבוי האמריקאי.</span><span class="lang-en">North Korea is running a convoy — same rules as the American convoy.</span></li>
+          <li><span class="lang-he">תנאי ניצחון: לגעת בהמסמך הסודי.</span><span class="lang-en">Win condition: touch the secret document.</span></li>
+          <li><span class="lang-he">נקודות הספאון מתחלפות.</span><span class="lang-en">Spawn points are swapped.</span></li>
+		</ul>
+
+	  </div>
+	</section>
+
+</main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="close" id="lightboxClose" type="button" aria-label="Close">×</button>
+    <img id="lightboxImg" src="" alt="" />
+    <div class="caption" id="lightboxCaption"></div>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('langToggle');
+
+      function apply(en) {
+        document.body.classList.toggle('en', en);
+        root.setAttribute('lang', en ? 'en' : 'he');
+        root.setAttribute('dir', en ? 'ltr' : 'rtl');
+        updateLightboxCaption();
+      }
+
+      btn.addEventListener('click', function () {
+        apply(!document.body.classList.contains('en'));
+      });
+
+      // Lightbox
+      var lightbox = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbCaption = document.getElementById('lightboxCaption');
+      var lbClose = document.getElementById('lightboxClose');
+      var currentTrigger = null;
+
+      function updateLightboxCaption() {
+        if (!currentTrigger) return;
+        var en = document.body.classList.contains('en');
+        lbCaption.textContent = en
+          ? currentTrigger.getAttribute('data-caption-en')
+          : currentTrigger.getAttribute('data-caption-he');
+      }
+
+      function openLightbox(img) {
+        currentTrigger = img;
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        updateLightboxCaption();
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+      }
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+      }
+
+      document.querySelectorAll('.clickable-img').forEach(function (img) {
+        img.addEventListener('click', function () { openLightbox(img); });
+      });
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox || e.target === lbClose) closeLightbox();
+      });
+      lbClose.addEventListener('click', closeLightbox);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeLightbox();
+      });
+	})();
+  </script>
+
+</body>
+</html>
