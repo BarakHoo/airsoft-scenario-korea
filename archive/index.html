@@ -95,24 +95,35 @@
     box-shadow: var(--shadow); transition: background 0.2s;
   }
   .lang-toggle:hover { background: var(--ink-600); }
-</style>
+
+  .lang-ru { display: none !important; }
+  body.ru .lang-he { display: none !important; }
+  body.ru .lang-ru { display: inline !important; }
+  body.ru .lang-ru.block { display: block !important; }
+  .lang-toggle button {
+	font: inherit; letter-spacing: inherit; text-transform: inherit;
+	background: transparent; color: var(--paper); border: 0; border-radius: 5px;
+	padding: 2px 8px; cursor: pointer;
+  }
+  .lang-toggle button.active { background: var(--accent); color: var(--ink-900); }</style>
 </head>
 <body>
 
-  <button id="langToggle" class="lang-toggle" type="button" aria-label="Toggle language">
-    <span class="lang-he">EN · English</span>
-    <span class="lang-en">HE · עברית</span>
-  </button>
+  <div id="langSwitch" class="lang-toggle" role="group" aria-label="Language">
+    <button type="button" data-lang="he">עב</button>
+    <button type="button" data-lang="en">EN</button>
+    <button type="button" data-lang="ru">RU</button>
+  </div>
 
   <header class="hero">
     <div class="brigade stencil">Brigade Airsoft Games</div>
-    <h1><span class="lang-he">ארכיון משחקים</span><span class="lang-en">Game Archive</span></h1>
-    <div class="sub"><span class="lang-he">כל התרחישים הקודמים במקום אחד</span><span class="lang-en">Every past scenario in one place</span></div>
+    <h1><span class="lang-he">ארכיון משחקים</span><span class="lang-en">Game Archive</span><span class="lang-ru">Архив игр</span></h1>
+    <div class="sub"><span class="lang-he">כל התרחישים הקודמים במקום אחד</span><span class="lang-en">Every past scenario in one place</span><span class="lang-ru">Все прошлые сценарии в одном месте</span></div>
   </header>
 
   <main class="wrap">
     <div class="nav-row">
-      <a class="btn" href="../"><span class="lang-he">← חזרה למשחק הנוכחי</span><span class="lang-en">← Back to the current game</span></a>
+      <a class="btn" href="../"><span class="lang-he">← חזרה למשחק הנוכחי</span><span class="lang-en">← Back to the current game</span><span class="lang-ru">← Назад к текущей игре</span></a>
     </div>
 
     <div class="games">
@@ -120,8 +131,8 @@
         <img class="thumb" src="getting-high-on-your-own-supply/game-map.png" alt="Getting High on Your Own Supply map" />
         <div class="body">
           <h3>Getting High on Your Own Supply</h3>
-          <div class="year"><span class="lang-he">קולומביה 1984</span><span class="lang-en">Colombia 1984</span></div>
-          <p><span class="lang-he">תקיפה והגנה על מעבדות — קרטל ראול מול קרטל חבייר.</span><span class="lang-en">Attack &amp; defense of labs — Raúl Cartel vs. Javier Cartel.</span></p>
+          <div class="year"><span class="lang-he">קולומביה 1984</span><span class="lang-en">Colombia 1984</span><span class="lang-ru">Колумбия 1984</span></div>
+          <p><span class="lang-he">תקיפה והגנה על מעבדות — קרטל ראול מול קרטל חבייר.</span><span class="lang-en">Attack &amp; defense of labs — Raúl Cartel vs. Javier Cartel.</span><span class="lang-ru">Атака и оборона лабораторий — картель Рауля против картеля Хавьера.</span></p>
         </div>
       </a>
     </div>
@@ -130,15 +141,24 @@
   <script>
     (function () {
       var root = document.documentElement;
-      var btn = document.getElementById('langToggle');
-      function apply(en) {
-        document.body.classList.toggle('en', en);
-        root.setAttribute('lang', en ? 'en' : 'he');
-        root.setAttribute('dir', en ? 'ltr' : 'rtl');
-      }
-      btn.addEventListener('click', function () {
-        apply(!document.body.classList.contains('en'));
-      });
+	  var btns = document.querySelectorAll('#langSwitch button');
+	  function apply(lang) {
+		if (['he', 'en', 'ru'].indexOf(lang) < 0) lang = 'he';
+		document.body.classList.toggle('en', lang === 'en');
+		document.body.classList.toggle('ru', lang === 'ru');
+		root.setAttribute('lang', lang);
+		root.setAttribute('dir', lang === 'he' ? 'rtl' : 'ltr');
+		for (var i = 0; i < btns.length; i++) {
+		  btns[i].classList.toggle('active', btns[i].getAttribute('data-lang') === lang);
+		}
+		try { localStorage.setItem('siteLang', lang); } catch (e) {}
+		if (typeof updateLightboxCaption === 'function') updateLightboxCaption();
+	  }
+	  for (var i = 0; i < btns.length; i++) {
+		btns[i].addEventListener('click', function () { apply(this.getAttribute('data-lang')); });
+	  }
+      var saved = null; try { saved = localStorage.getItem('siteLang'); } catch (e) {}
+      apply(saved || 'he');
     })();
   </script>
 

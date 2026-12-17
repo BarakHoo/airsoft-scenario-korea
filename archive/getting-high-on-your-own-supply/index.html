@@ -420,29 +420,40 @@
     .sec-title, .team h3, .rule-block h3 { color: #1c1c1c; }
     a { color: inherit; }
   }
-</style>
+
+  .lang-ru { display: none !important; }
+  body.ru .lang-he { display: none !important; }
+  body.ru .lang-ru { display: inline !important; }
+  body.ru .lang-ru.block { display: block !important; }
+  .lang-toggle button {
+	font: inherit; letter-spacing: inherit; text-transform: inherit;
+	background: transparent; color: var(--paper); border: 0; border-radius: 5px;
+	padding: 2px 8px; cursor: pointer;
+  }
+  .lang-toggle button.active { background: var(--gold); color: var(--olive-900); }</style>
 </head>
 <body>
 
-  <button id="langToggle" class="lang-toggle" type="button" aria-label="Toggle language">
-    <span class="lang-he">EN · English</span>
-    <span class="lang-en">HE · עברית</span>
-  </button>
+  <div id="langSwitch" class="lang-toggle" role="group" aria-label="Language">
+    <button type="button" data-lang="he">עב</button>
+    <button type="button" data-lang="en">EN</button>
+    <button type="button" data-lang="ru">RU</button>
+  </div>
 
   <a href="../" style="position:fixed;top:16px;inset-inline-start:16px;z-index:1000;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;font-size:14px;background:var(--gold,#caa74a);color:#1b2016;border:1px solid var(--gold,#caa74a);border-radius:8px;padding:9px 16px;box-shadow:0 10px 30px rgba(0,0,0,0.45);">
     <span aria-hidden="true">🗂</span>
-    <span class="lang-he">ארכיון</span><span class="lang-en">Archive</span>
+    <span class="lang-he">ארכיון</span><span class="lang-en">Archive</span><span class="lang-ru">Архив</span>
   </a>
 
   <header class="hero">
     <div class="brigade stencil">Brigade Airsoft Games Presents</div>
     <h1>Getting High on<br />Your Own Supply</h1>
-    <div class="sub-he"><span class="lang-he">קולומביה 1984</span><span class="lang-en">Colombia 1984</span></div>
+    <div class="sub-he"><span class="lang-he">קולומביה 1984</span><span class="lang-en">Colombia 1984</span><span class="lang-ru">Колумбия 1984</span></div>
     <div class="meta-strip">
-      <span>🎯 <b><span class="lang-he">תרחיש:</span><span class="lang-en">Scenario:</span></b> <span class="lang-he">תקיפה והגנה על מעבדות</span><span class="lang-en">Attack &amp; defense of labs</span></span>
-      <span>🟩 <b><span class="lang-he">תוקפים:</span><span class="lang-en">Attackers:</span></b> <span class="lang-he">קרטל ראול</span><span class="lang-en">Raúl Cartel</span></span>
-      <span>🟨 <b><span class="lang-he">מגנים:</span><span class="lang-en">Defenders:</span></b> <span class="lang-he">קרטל חבייר</span><span class="lang-en">Javier Cartel</span></span>
-      <span>💊 <b><span class="lang-he">יעד:</span><span class="lang-en">Objective:</span></b> <span class="lang-he">שקיות הקוק</span><span class="lang-en">The coke bags</span></span>
+      <span>🎯 <b><span class="lang-he">תרחיש:</span><span class="lang-en">Scenario:</span><span class="lang-ru">Сценарий:</span></b> <span class="lang-he">תקיפה והגנה על מעבדות</span><span class="lang-en">Attack &amp; defense of labs</span><span class="lang-ru">Атака и оборона лабораторий</span></span>
+      <span>🟩 <b><span class="lang-he">תוקפים:</span><span class="lang-en">Attackers:</span><span class="lang-ru">Атакующие:</span></b> <span class="lang-he">קרטל ראול</span><span class="lang-en">Raúl Cartel</span><span class="lang-ru">Картель Рауля</span></span>
+      <span>🟨 <b><span class="lang-he">מגנים:</span><span class="lang-en">Defenders:</span><span class="lang-ru">Обороняющиеся:</span></b> <span class="lang-he">קרטל חבייר</span><span class="lang-en">Javier Cartel</span><span class="lang-ru">Картель Хавьера</span></span>
+      <span>💊 <b><span class="lang-he">יעד:</span><span class="lang-en">Objective:</span><span class="lang-ru">Цель:</span></b> <span class="lang-he">שקיות הקוק</span><span class="lang-en">The coke bags</span><span class="lang-ru">Мешки с коксом</span></span>
     </div>
   </header>
 
@@ -450,177 +461,177 @@
 
     <!-- Logistics / details -->
     <section id="details">
-      <h2 class="sec-title"><span class="num">!</span> <span class="lang-he">פרטי המשחק</span><span class="lang-en">Game Details</span></h2>
+      <h2 class="sec-title"><span class="num">!</span> <span class="lang-he">פרטי המשחק</span><span class="lang-en">Game Details</span><span class="lang-ru">Детали игры</span></h2>
       <div class="details-grid">
         <div class="card where">
-          <b><span class="lang-he">מיקום</span><span class="lang-en">Location</span></b>
-          <span class="lang-he">המשחק יתרחש ביער גבעת כח, צמוד להיי פארק שוהם / מחצבת ברקת.</span><span class="lang-en">The game takes place in Givat Koach forest, next to High Park Shoham / Barkat Quarry.</span>
+          <b><span class="lang-he">מיקום</span><span class="lang-en">Location</span><span class="lang-ru">Место</span></b>
+          <span class="lang-he">המשחק יתרחש ביער גבעת כח, צמוד להיי פארק שוהם / מחצבת ברקת.</span><span class="lang-en">The game takes place in Givat Koach forest, next to High Park Shoham / Barkat Quarry.</span><span class="lang-ru">Игра проходит в лесу Гиват-Коах, рядом с High Park Шохам / карьером Баркат.</span>
           <br />
-          <b><span class="lang-he">הוראות הגעה</span><span class="lang-en">Directions</span></b>
-          <p style="margin:6px 0"><b><span class="lang-he">גישה ראשית - מומלץ ג'יפ או רכב גבוה</span><span class="lang-en">Main access - jeep or high vehicle recommended</span></b><br />
-          <span class="lang-he">נוסעים לנקודה שהווייז מראה, פונים שמאלה בכניסה למחצבה. נוסעים ישר עד שמגיעים לפנייה שמאלה. ממשיכים לאחר הפנייה עד הפיצול.</span><span class="lang-en">Drive to the point Waze shows, turn left at the quarry entrance. Continue straight until you reach a left turn. Keep going past the turn until the fork.</span><br />
-          <a href="https://waze.com/ul?ll=32.015016,34.967412&navigate=yes" target="_blank" rel="noopener"><span class="lang-he">פתיחת ניווט ב‑Waze</span><span class="lang-en">Open navigation in Waze</span></a></p>
-          <p style="margin:6px 0"><b><span class="lang-he">גישה שנייה</span><span class="lang-en">Second access</span></b><br />
-          <span class="lang-he">שביל הגישה הראשי מתאים יותר לרכבים גבוהים/רכבי שטח. מי שאין לו רכב שמתאים לנסיעה יוכל להיכנס מהגישה השנייה לשטח: </span><span class="lang-en">The main access road is better suited for high clearance / off‑road vehicles. If your vehicle isn't suitable, you can enter from the second access point: </span><a href="https://waze.com/ul?ll=32.035387,34.966706&navigate=yes" target="_blank" rel="noopener"><span class="lang-he">ניווט לגישה השנייה ב‑Waze</span><span class="lang-en">Navigate to the second access point in Waze</span></a><br />
-          <span class="lang-he">נוסעים בשביל ישר עד שמגיעים לאותו פיצול, ולוקחים ימינה.</span><span class="lang-en">Drive straight along the path until you reach the same fork, then take a right.</span></p>
+          <b><span class="lang-he">הוראות הגעה</span><span class="lang-en">Directions</span><span class="lang-ru">Как добраться</span></b>
+          <p style="margin:6px 0"><b><span class="lang-he">גישה ראשית - מומלץ ג'יפ או רכב גבוה</span><span class="lang-en">Main access - jeep or high vehicle recommended</span><span class="lang-ru">Основной въезд — рекомендуется джип или высокий автомобиль</span></b><br />
+          <span class="lang-he">נוסעים לנקודה שהווייז מראה, פונים שמאלה בכניסה למחצבה. נוסעים ישר עד שמגיעים לפנייה שמאלה. ממשיכים לאחר הפנייה עד הפיצול.</span><span class="lang-en">Drive to the point Waze shows, turn left at the quarry entrance. Continue straight until you reach a left turn. Keep going past the turn until the fork.</span><span class="lang-ru">Езжайте до точки, которую показывает Waze, у въезда в карьер поверните налево. Продолжайте прямо до поворота налево. Проезжайте мимо поворота до развилки.</span><br />
+          <a href="https://waze.com/ul?ll=32.015016,34.967412&navigate=yes" target="_blank" rel="noopener"><span class="lang-he">פתיחת ניווט ב‑Waze</span><span class="lang-en">Open navigation in Waze</span><span class="lang-ru">Открыть навигацию в Waze</span></a></p>
+          <p style="margin:6px 0"><b><span class="lang-he">גישה שנייה</span><span class="lang-en">Second access</span><span class="lang-ru">Второй въезд</span></b><br />
+          <span class="lang-he">שביל הגישה הראשי מתאים יותר לרכבים גבוהים/רכבי שטח. מי שאין לו רכב שמתאים לנסיעה יוכל להיכנס מהגישה השנייה לשטח: </span><span class="lang-en">The main access road is better suited for high clearance / off‑road vehicles. If your vehicle isn't suitable, you can enter from the second access point: </span><span class="lang-ru">Основная подъездная дорога лучше подходит для автомобилей с высоким клиренсом / внедорожников. Если ваш автомобиль не подходит, можно въехать через второй въезд: </span><a href="https://waze.com/ul?ll=32.035387,34.966706&navigate=yes" target="_blank" rel="noopener"><span class="lang-he">ניווט לגישה השנייה ב‑Waze</span><span class="lang-en">Navigate to the second access point in Waze</span><span class="lang-ru">Навигация ко второму въезду в Waze</span></a><br />
+          <span class="lang-he">נוסעים בשביל ישר עד שמגיעים לאותו פיצול, ולוקחים ימינה.</span><span class="lang-en">Drive straight along the path until you reach the same fork, then take a right.</span><span class="lang-ru">Езжайте прямо по дороге, пока не доберётесь до той же развилки, затем поверните направо.</span></p>
                    <span class="date">17.10.2026</span>
         </div>
         <div class="card">
-          <b style="display:block;color:var(--sand);font-size:17px;margin-bottom:4px"><span class="lang-he">לוח זמנים</span><span class="lang-en">Schedule</span></b>
+          <b style="display:block;color:var(--sand);font-size:17px;margin-bottom:4px"><span class="lang-he">לוח זמנים</span><span class="lang-en">Schedule</span><span class="lang-ru">Расписание</span></b>
           <ul class="schedule">
-            <li><span class="time">08:00</span> <span class="lang-he">הגעה לשטח והתארגנות</span><span class="lang-en">Arrival on site &amp; setup</span></li>
-            <li><span class="time">08:30</span> <span class="lang-he">תדריך</span><span class="lang-en">Briefing</span></li>
-            <li><span class="time">09:00</span> <span class="lang-he">תחילת משחק</span><span class="lang-en">Game start</span></li>
-            <li><span class="time">12:00</span> <span class="lang-he">סיום משחק</span><span class="lang-en">Game end</span></li>
+            <li><span class="time">08:00</span> <span class="lang-he">הגעה לשטח והתארגנות</span><span class="lang-en">Arrival on site &amp; setup</span><span class="lang-ru">Прибытие на место и подготовка</span></li>
+            <li><span class="time">08:30</span> <span class="lang-he">תדריך</span><span class="lang-en">Briefing</span><span class="lang-ru">Брифинг</span></li>
+            <li><span class="time">09:00</span> <span class="lang-he">תחילת משחק</span><span class="lang-en">Game start</span><span class="lang-ru">Начало игры</span></li>
+            <li><span class="time">12:00</span> <span class="lang-he">סיום משחק</span><span class="lang-en">Game end</span><span class="lang-ru">Конец игры</span></li>
           </ul>
         </div>
       </div>
       <div class="callout danger">
         <span class="lang-he">קבוצות ושחקנים שיאחרו ולא יגיעו לתדריך בזמן ללא סיבה מוצדקת יצאו מהקבוצה ולא יוזמנו
-        למשחקים הבאים. אנחנו לא מחזיקים אף אחד בכוח.</span><span class="lang-en">Teams and players who arrive late to the briefing without a justified reason will be removed from the group and will not be invited to future games. We don't hold anyone by force.</span>
+        למשחקים הבאים. אנחנו לא מחזיקים אף אחד בכוח.</span><span class="lang-en">Teams and players who arrive late to the briefing without a justified reason will be removed from the group and will not be invited to future games. We don't hold anyone by force.</span><span class="lang-ru">Команды и игроки, опоздавшие на брифинг без уважительной причины, будут удалены из группы и не будут приглашаться на будущие игры. Мы никого не держим силой.</span>
       </div>
     </section>
 
     <!-- Special rules -->
     <section id="special">
-      <h2 class="sec-title"><span class="num">1</span> <span class="lang-he">חוקים מיוחדים</span><span class="lang-en">Special Rules</span></h2>
+      <h2 class="sec-title"><span class="num">1</span> <span class="lang-he">חוקים מיוחדים</span><span class="lang-en">Special Rules</span><span class="lang-ru">Особые правила</span></h2>
       <div class="rule-grid">
         <div class="rule-block card">
-          <h3><span class="dot"></span> <span class="lang-he">איסורים</span><span class="lang-en">Prohibited</span></h3>
+          <h3><span class="dot"></span> <span class="lang-he">איסורים</span><span class="lang-en">Prohibited</span><span class="lang-ru">Запрещено</span></h3>
           <ul class="clean ban">
-            <li><span class="lang-he">איסור מוחלט על פירוטכניקה (למשל, טאגים).</span><span class="lang-en">Absolute ban on pyrotechnics (e.g., tags).</span></li>
-            <li><span class="lang-he">איסור מוחלט על שימוש ברחפנים.</span><span class="lang-en">Absolute ban on using drones.</span></li>
-            <li><span class="lang-he">איסור על שימוש ברימון Mike40 ודומיו.</span><span class="lang-en">Ban on using the Mike40 grenade and similar.</span></li>
+            <li><span class="lang-he">איסור מוחלט על פירוטכניקה (למשל, טאגים).</span><span class="lang-en">Absolute ban on pyrotechnics (e.g., tags).</span><span class="lang-ru">Полный запрет на пиротехнику (например, тэги).</span></li>
+            <li><span class="lang-he">איסור מוחלט על שימוש ברחפנים.</span><span class="lang-en">Absolute ban on using drones.</span><span class="lang-ru">Полный запрет на использование дронов.</span></li>
+            <li><span class="lang-he">איסור על שימוש ברימון Mike40 ודומיו.</span><span class="lang-en">Ban on using the Mike40 grenade and similar.</span><span class="lang-ru">Запрет на использование гранаты Mike40 и аналогичных.</span></li>
           </ul>
         </div>
         <div class="rule-block card">
-          <h3><span class="dot"></span> <span class="lang-he">מותר</span><span class="lang-en">Allowed</span></h3>
+          <h3><span class="dot"></span> <span class="lang-he">מותר</span><span class="lang-en">Allowed</span><span class="lang-ru">Разрешено</span></h3>
           <ul class="clean allow">
-            <li><span class="lang-he">רימוני מטול רגילים (BB&nbsp;Shower) — מותרים.</span><span class="lang-en">Standard launcher grenades (BB&nbsp;Shower) — allowed.</span></li>
-            <li><span class="lang-he">רימוני יד על גז — מותרים. הריגה מפגיעת BB בלבד, לא מקרבה.</span><span class="lang-en">Gas hand grenades — allowed. Kills only from a BB hit, not from proximity.</span></li>
+            <li><span class="lang-he">רימוני מטול רגילים (BB&nbsp;Shower) — מותרים.</span><span class="lang-en">Standard launcher grenades (BB&nbsp;Shower) — allowed.</span><span class="lang-ru">Стандартные гранаты для подствольника (BB&nbsp;Shower) — разрешены.</span></li>
+            <li><span class="lang-he">רימוני יד על גז — מותרים. הריגה מפגיעת BB בלבד, לא מקרבה.</span><span class="lang-en">Gas hand grenades — allowed. Kills only from a BB hit, not from proximity.</span><span class="lang-ru">Газовые ручные гранаты — разрешены. Поражение только от попадания шара, не от близости разрыва.</span></li>
           </ul>
         </div>
       </div>
       <div class="callout danger">
-        <b><span class="lang-he">התנהלות עם נשק חם:</span><span class="lang-en">Handling live weapons:</span></b> <span class="lang-he">נשק חם יהיה בנרתיק בלבד. לא יוצא מהנרתיק משום סיבה
-        (למעט מצבי חירום). לא להראות משהו — כלום.</span><span class="lang-en">Live weapons must stay holstered only. Not drawn from the holster for any reason (except emergencies). Don't show anything — nothing.</span>
+        <b><span class="lang-he">התנהלות עם נשק חם:</span><span class="lang-en">Handling live weapons:</span><span class="lang-ru">Обращение с боевым оружием:</span></b> <span class="lang-he">נשק חם יהיה בנרתיק בלבד. לא יוצא מהנרתיק משום סיבה
+        (למעט מצבי חירום). לא להראות משהו — כלום.</span><span class="lang-en">Live weapons must stay holstered only. Not drawn from the holster for any reason (except emergencies). Don't show anything — nothing.</span><span class="lang-ru">Боевое оружие должно оставаться только в кобуре. Не доставать из кобуры ни по какой причине (кроме экстренных случаев). Ничего не показывать — совсем ничего.</span>
       </div>
     </section>
 
     <!-- Energy / classification table -->
     <section id="energy">
-      <h2 class="sec-title"><span class="num">2</span> <span class="lang-he">בטיחות — חוקי אנרגיה והגבלת סיווג</span><span class="lang-en">Safety — Energy Rules &amp; Classification Limits</span></h2>
+      <h2 class="sec-title"><span class="num">2</span> <span class="lang-he">בטיחות — חוקי אנרגיה והגבלת סיווג</span><span class="lang-en">Safety — Energy Rules &amp; Classification Limits</span><span class="lang-ru">Безопасность — правила энергии и ограничения по классам</span></h2>
       <div class="table-scroll">
         <table>
           <thead>
             <tr>
-              <th><span class="lang-he">סיווג</span><span class="lang-en">Class</span></th>
-              <th><span class="lang-he">סוג הכלי</span><span class="lang-en">Weapon type</span></th>
-              <th><span class="lang-he">אנרגיה מרבית</span><span class="lang-en">Max energy</span><br /><small>[J]</small></th>
-              <th><span class="lang-he">משקל כדור מרבי</span><span class="lang-en">Max BB weight</span><br /><small>[g]</small></th>
-              <th><span class="lang-he">טווח בטיחות</span><span class="lang-en">Safety range</span><br /><small>[m]</small></th>
-              <th><span class="lang-he">מצב ירי</span><span class="lang-en">Fire mode</span></th>
-              <th><span class="lang-he">הגבלת קצב ירי</span><span class="lang-en">Rate of fire limit</span><br /><small>[rps]</small></th>
-              <th><span class="lang-he">הערות</span><span class="lang-en">Notes</span></th>
+              <th><span class="lang-he">סיווג</span><span class="lang-en">Class</span><span class="lang-ru">Класс</span></th>
+              <th><span class="lang-he">סוג הכלי</span><span class="lang-en">Weapon type</span><span class="lang-ru">Тип оружия</span></th>
+              <th><span class="lang-he">אנרגיה מרבית</span><span class="lang-en">Max energy</span><span class="lang-ru">Макс. энергия</span><br /><small>[J]</small></th>
+              <th><span class="lang-he">משקל כדור מרבי</span><span class="lang-en">Max BB weight</span><span class="lang-ru">Макс. вес шара</span><br /><small>[g]</small></th>
+              <th><span class="lang-he">טווח בטיחות</span><span class="lang-en">Safety range</span><span class="lang-ru">Дистанция безопасности</span><br /><small>[m]</small></th>
+              <th><span class="lang-he">מצב ירי</span><span class="lang-en">Fire mode</span><span class="lang-ru">Режим огня</span></th>
+              <th><span class="lang-he">הגבלת קצב ירי</span><span class="lang-en">Rate of fire limit</span><span class="lang-ru">Ограничение скорострельности</span><br /><small>[rps]</small></th>
+              <th><span class="lang-he">הערות</span><span class="lang-en">Notes</span><span class="lang-ru">Примечания</span></th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><span class="cls">1</span></td>
-              <td><span class="lang-he">תת־מקלע (לש"ב)</span><span class="lang-en">SMG (submachine gun)</span></td>
+              <td><span class="lang-he">תת־מקלע (לש"ב)</span><span class="lang-en">SMG (submachine gun)</span><span class="lang-ru">ПП (пистолет-пулемёт)</span></td>
               <td>1.2</td>
-              <td><span class="lang-he">ללא הגבלה</span><span class="lang-en">No limit</span></td>
+              <td><span class="lang-he">ללא הגבלה</span><span class="lang-en">No limit</span><span class="lang-ru">Без ограничений</span></td>
               <td>1</td>
-              <td class="mode"><span class="lang-he">בודדת + אוטומט</span><span class="lang-en">Semi + auto</span></td>
+              <td class="mode"><span class="lang-he">בודדת + אוטומט</span><span class="lang-en">Semi + auto</span><span class="lang-ru">Одиночный + авто</span></td>
               <td>20</td>
               <td class="note">—</td>
             </tr>
             <tr>
               <td><span class="cls">2</span></td>
-              <td><span class="lang-he">סער</span><span class="lang-en">Assault rifle</span></td>
+              <td><span class="lang-he">סער</span><span class="lang-en">Assault rifle</span><span class="lang-ru">Штурмовая винтовка</span></td>
               <td>1.7</td>
-              <td><span class="lang-he">ללא הגבלה</span><span class="lang-en">No limit</span></td>
+              <td><span class="lang-he">ללא הגבלה</span><span class="lang-en">No limit</span><span class="lang-ru">Без ограничений</span></td>
               <td>10</td>
-              <td class="mode"><span class="lang-he">בודדת + אוטומט</span><span class="lang-en">Semi + auto</span></td>
+              <td class="mode"><span class="lang-he">בודדת + אוטומט</span><span class="lang-en">Semi + auto</span><span class="lang-ru">Одиночный + авто</span></td>
               <td>20</td>
               <td class="note">—</td>
             </tr>
             <tr>
               <td><span class="cls">3</span></td>
-              <td><span class="lang-he">מקלע כבד</span><span class="lang-en">Support/heavy MG</span></td>
+              <td><span class="lang-he">מקלע כבד</span><span class="lang-en">Support/heavy MG</span><span class="lang-ru">Пулемёт поддержки/тяжёлый</span></td>
               <td>2.0</td>
               <td>0.32</td>
               <td>15</td>
-              <td class="mode"><span class="lang-he">בודדת + אוטומט</span><span class="lang-en">Semi + auto</span></td>
+              <td class="mode"><span class="lang-he">בודדת + אוטומט</span><span class="lang-en">Semi + auto</span><span class="lang-ru">Одиночный + авто</span></td>
               <td>20</td>
-              <td class="note"><span class="lang-he">קת מלאה, קנה באורך מלא, תחמושת דו־רגלים/תוף.</span><span class="lang-en">Full stock, full-length barrel, bipod/drum ammo.</span></td>
+              <td class="note"><span class="lang-he">קת מלאה, קנה באורך מלא, תחמושת דו־רגלים/תוף.</span><span class="lang-en">Full stock, full-length barrel, bipod/drum ammo.</span><span class="lang-ru">Полный приклад, полноразмерный ствол, сошки/барабанный магазин.</span></td>
             </tr>
             <tr>
               <td><span class="cls">4</span></td>
-              <td><span class="lang-he">קלע (DMR)</span><span class="lang-en">Marksman (DMR)</span></td>
+              <td><span class="lang-he">קלע (DMR)</span><span class="lang-en">Marksman (DMR)</span><span class="lang-ru">Марксман (DMR)</span></td>
               <td>2.0 – 2.2</td>
               <td>0.40</td>
               <td>15 / 20</td>
-              <td class="mode"><span class="lang-he">בודדת</span><span class="lang-en">Semi only</span></td>
+              <td class="mode"><span class="lang-he">בודדת</span><span class="lang-en">Semi only</span><span class="lang-ru">Только одиночный</span></td>
               <td>—</td>
-              <td class="note"><span class="lang-he">חייב להיות נעול לבודדת.</span><span class="lang-en">Must be locked to semi-auto.</span></td>
+              <td class="note"><span class="lang-he">חייב להיות נעול לבודדת.</span><span class="lang-en">Must be locked to semi-auto.</span><span class="lang-ru">Должна быть заблокирована на одиночном огне.</span></td>
             </tr>
             <tr>
               <td><span class="cls">5</span></td>
-              <td><span class="lang-he">צלף</span><span class="lang-en">Sniper</span></td>
+              <td><span class="lang-he">צלף</span><span class="lang-en">Sniper</span><span class="lang-ru">Снайпер</span></td>
               <td>3.3</td>
               <td>0.48</td>
               <td>30</td>
-              <td class="mode"><span class="lang-he">בודדת בלבד</span><span class="lang-en">Semi only</span></td>
+              <td class="mode"><span class="lang-he">בודדת בלבד</span><span class="lang-en">Semi only</span><span class="lang-ru">Только одиночный</span></td>
               <td>—</td>
-              <td class="note"><span class="lang-he">רובה בריחי בלבד. כדור 0.48 גרם מחייב תוספת 5 מ׳ לטווח הבטיחות.</span><span class="lang-en">Bolt-action rifle only. 0.48 g BBs require +5 m extra safety distance.</span></td>
+              <td class="note"><span class="lang-he">רובה בריחי בלבד. כדור 0.48 גרם מחייב תוספת 5 מ׳ לטווח הבטיחות.</span><span class="lang-en">Bolt-action rifle only. 0.48 g BBs require +5 m extra safety distance.</span><span class="lang-ru">Только винтовка с продольно-скользящим затвором. Шары 0.48 г требуют дополнительно +5 м дистанции безопасности.</span></td>
             </tr>
           </tbody>
-          <caption><span class="lang-he">כדורי פלסטיק בלבד · משקל כדור מרבי 0.48 גרם בלבד · חובה להכיר ולכבד את טווחי הבטיחות.</span><span class="lang-en">Plastic BBs only · Max BB weight 0.48 g only · You must know and respect the safety ranges.</span></caption>
+          <caption><span class="lang-he">כדורי פלסטיק בלבד · משקל כדור מרבי 0.48 גרם בלבד · חובה להכיר ולכבד את טווחי הבטיחות.</span><span class="lang-en">Plastic BBs only · Max BB weight 0.48 g only · You must know and respect the safety ranges.</span><span class="lang-ru">Только пластиковые шары · Макс. вес шара 0.48 г · Вы обязаны знать и соблюдать дистанции безопасности.</span></caption>
         </table>
       </div>
 
       <div class="callout">
-        <b><span class="lang-he">חוקי מחסניות:</span><span class="lang-en">Magazine rules:</span></b>
+        <b><span class="lang-he">חוקי מחסניות:</span><span class="lang-en">Magazine rules:</span><span class="lang-ru">Правила магазинов:</span></b>
         <ul class="clean" style="margin-top:8px">
-          <li><span class="lang-he">מחסניות <b>מיד-קאפ בלבד</b> — למעט מקלעים, להם מותרות מחסניות תוף.</span><span class="lang-en">Mid-cap magazines <b>only</b> — except for MGs, which may use drum magazines.</span></li>
-          <li><span class="lang-he">המחסנית חייבת להיות ריאליסטית לכלי שבו היא משמשת.</span><span class="lang-en">The magazine must be realistic for the weapon it is used in.</span></li>
+          <li><span class="lang-he">מחסניות <b>מיד-קאפ בלבד</b> — למעט מקלעים, להם מותרות מחסניות תוף.</span><span class="lang-en">Mid-cap magazines <b>only</b> — except for MGs, which may use drum magazines.</span><span class="lang-ru"><b>Только</b> мид-кап магазины — кроме пулемётов, которым разрешены барабанные магазины.</span></li>
+          <li><span class="lang-he">המחסנית חייבת להיות ריאליסטית לכלי שבו היא משמשת.</span><span class="lang-en">The magazine must be realistic for the weapon it is used in.</span><span class="lang-ru">Магазин должен быть реалистичным для оружия, в котором он используется.</span></li>
         </ul>
       </div>
 
       <div class="callout">
-        <b><span class="lang-he">דרישות סיווג וציוד:</span><span class="lang-en">Classification &amp; equipment requirements:</span></b>
+        <b><span class="lang-he">דרישות סיווג וציוד:</span><span class="lang-en">Classification &amp; equipment requirements:</span><span class="lang-ru">Требования к классам и снаряжению:</span></b>
         <ul class="clean" style="margin-top:8px">
-          <li><span class="lang-he">סיווג 3 — נדרש כלי שהוא רפליקה של מקלע כבד.</span><span class="lang-en">Class 3 — requires a weapon that is a replica of a support/heavy MG.</span></li>
-          <li><span class="lang-he">סיווג 4 ומעלה — נדרש כלי שהוא רפליקה של רובה קלע/צלף.</span><span class="lang-en">Class 4 and above — requires a weapon that is a replica of a marksman/sniper rifle.</span></li>
-          <li><span class="lang-he">רובה שיורה בקצב גבוה מהמותר יקבל תוספת של <b>10 מטר</b> לטווח הבטיחות.</span><span class="lang-en">A rifle firing above the allowed rate gets an added <b>10 m</b> to its safety range.</span></li>
-          <li><span class="lang-he">רובה צלפים בסיווג 5 חייב כוונת מגדילה עם זום של <b>לפחות ‎×3</b>.</span><span class="lang-en">A class 5 sniper rifle must have a magnifying optic with at least <b>×3</b> zoom.</span></li>
+          <li><span class="lang-he">סיווג 3 — נדרש כלי שהוא רפליקה של מקלע כבד.</span><span class="lang-en">Class 3 — requires a weapon that is a replica of a support/heavy MG.</span><span class="lang-ru">Класс 3 — требуется оружие, являющееся репликой пулемёта поддержки/тяжёлого пулемёта.</span></li>
+          <li><span class="lang-he">סיווג 4 ומעלה — נדרש כלי שהוא רפליקה של רובה קלע/צלף.</span><span class="lang-en">Class 4 and above — requires a weapon that is a replica of a marksman/sniper rifle.</span><span class="lang-ru">Класс 4 и выше — требуется оружие, являющееся репликой марксманской/снайперской винтовки.</span></li>
+          <li><span class="lang-he">רובה שיורה בקצב גבוה מהמותר יקבל תוספת של <b>10 מטר</b> לטווח הבטיחות.</span><span class="lang-en">A rifle firing above the allowed rate gets an added <b>10 m</b> to its safety range.</span><span class="lang-ru">Винтовке, стреляющей выше разрешённой скорострельности, добавляется <b>10 м</b> к дистанции безопасности.</span></li>
+          <li><span class="lang-he">רובה צלפים בסיווג 5 חייב כוונת מגדילה עם זום של <b>לפחות ‎×3</b>.</span><span class="lang-en">A class 5 sniper rifle must have a magnifying optic with at least <b>×3</b> zoom.</span><span class="lang-ru">Снайперская винтовка класса 5 должна иметь оптический прицел с увеличением не менее <b>×3</b>.</span></li>
         </ul>
       </div>
     </section>
 
     <!-- Story -->
     <section id="story">
-      <h2 class="sec-title"><span class="num">3</span> <span class="lang-he">הרקע לסיפור</span><span class="lang-en">Background Story</span></h2>
+      <h2 class="sec-title"><span class="num">3</span> <span class="lang-he">הרקע לסיפור</span><span class="lang-en">Background Story</span><span class="lang-ru">Предыстория</span></h2>
       <div class="story-grid">
         <div class="card intro-card">
-          <span class="year stencil"><span class="lang-he">קולומביה · 1984</span><span class="lang-en">Colombia · 1984</span></span>
+          <span class="year stencil"><span class="lang-he">קולומביה · 1984</span><span class="lang-en">Colombia · 1984</span><span class="lang-ru">Колумбия · 1984</span></span>
           <span class="lang-he">לאחר ההתנקשות במנהיג הקרטל השולט בעסקי הקוק בעיר: <b>חבייר אטאחסייר</b>.
           כל הקרטלים המתחרים מריחים הזדמנות לנשל את <b>קרטל חבייר</b> מהפסגה.
           הם מחליטים להתאחד מאחורי המנהיג של הקרטל מס 2 בעיר: <b>ראול פנים</b>.
           הם מחליטים להוציא כח מיוחד שיתקוף את המעבדות של חבייר במטרה לגנוב את כל הקוק.</span><span class="lang-en">After the assassination of the leader who controlled the city's coke business: <b>Javier AtaHasier</b>.
           All the rival cartels smell an opportunity to knock <b>Javier's Cartel</b> off the top.
           They decide to unite behind the leader of the city's #2 cartel: <b>Raúl Panim</b>.
-          They decide to deploy a special force to attack Javier's labs in order to steal all the coke.</span>
+          They decide to deploy a special force to attack Javier's labs in order to steal all the coke.</span><span class="lang-ru">После убийства лидера, контролировавшего кокаиновый бизнес города: <b>Хавьера АтаХасьера</b>. Все конкурирующие картели чуют возможность сбросить <b>картель Хавьера</b> с вершины. Они решают объединиться вокруг лидера картеля №2 в городе: <b>Рауля Паним</b>. Они решают отправить специальный отряд атаковать лаборатории Хавьера, чтобы украсть весь кокс.</span>
         </div>
         <div class="boss-stack">
         <figure class="figure boss-figure">
-          <img src="javier.jpg" class="clickable-img" alt="Javier AtaHasier — leader of Javier's Cartel" data-caption-he="חבייר, מסטול מהסחורה של עצמו" data-caption-en="Javier, getting high on his own supply" />
-          <figcaption><span class="lang-he">חבייר אטאחסייר · מנהיג קרטל חבייר ז"ל</span><span class="lang-en">Javier AtaHasier · Leader of Javier's Cartel</span></figcaption>
+          <img src="javier.jpg" class="clickable-img" alt="Javier AtaHasier — leader of Javier's Cartel" data-caption-he="חבייר, מסטול מהסחורה של עצמו" data-caption-en="Javier, getting high on his own supply" data-caption-ru="Хавьер, подсевший на собственный товар" />
+          <figcaption><span class="lang-he">חבייר אטאחסייר · מנהיג קרטל חבייר ז"ל</span><span class="lang-en">Javier AtaHasier · Leader of Javier's Cartel</span><span class="lang-ru">Хавьер АтаХасьер · Лидер картеля Хавьера</span></figcaption>
         </figure>
         <figure class="figure boss-figure">
-          <img src="raul.jpg" class="clickable-img" alt="Raúl Panim — leader of Raúl's Cartel" data-caption-he="ראול פנים, מתכנן את המתקפה שלו על חבייר" data-caption-en="Raúl Panim, planning his attack against Javier" />
-          <figcaption><span class="lang-he">ראול פנים · מתכנן את המתקפה על קרטל חבייר</span><span class="lang-en">Raúl Panim · Planning his attack against Javier's Cartel</span></figcaption>
+          <img src="raul.jpg" class="clickable-img" alt="Raúl Panim — leader of Raúl's Cartel" data-caption-he="ראול פנים, מתכנן את המתקפה שלו על חבייר" data-caption-en="Raúl Panim, planning his attack against Javier" data-caption-ru="Рауль Паним, планирующий атаку на Хавьера" />
+          <figcaption><span class="lang-he">ראול פנים · מתכנן את המתקפה על קרטל חבייר</span><span class="lang-en">Raúl Panim · Planning his attack against Javier's Cartel</span><span class="lang-ru">Рауль Паним · Планирует атаку на картель Хавьера</span></figcaption>
         </figure>
         </div>
       </div>
@@ -628,38 +639,38 @@
 
     <!-- Teams -->
     <section id="teams">
-      <h2 class="sec-title"><span class="num">4</span> <span class="lang-he">הכוחות &amp; תסריט</span><span class="lang-en">Forces &amp; Scenario</span></h2>
+      <h2 class="sec-title"><span class="num">4</span> <span class="lang-he">הכוחות &amp; תסריט</span><span class="lang-en">Forces &amp; Scenario</span><span class="lang-ru">Силы и сценарий</span></h2>
       <div class="teams">
         <div class="team defender">
-          <div class="role"><span class="lang-he">כוח מגן</span><span class="lang-en">Defending Force</span> 🟨</div>
-          <h3><span class="lang-he">קרטל חבייר</span><span class="lang-en">Javier Cartel</span></h3>
+          <div class="role"><span class="lang-he">כוח מגן</span><span class="lang-en">Defending Force</span><span class="lang-ru">Обороняющиеся силы</span> 🟨</div>
+          <h3><span class="lang-he">קרטל חבייר</span><span class="lang-en">Javier Cartel</span><span class="lang-ru">Картель Хавьера</span></h3>
           <ul>
-            <li><span class="lang-he">מתחיל את המשחק באחת המעבדות ושומר על <b>3 שקיות קוק</b>.</span><span class="lang-en">Starts the game in one of the labs and guards <b>3 coke bags</b>.</span></li>
-            <li><span class="lang-he">מטרתו לשמור על שקיות קוק כמה שיותר זמן.</span><span class="lang-en">Its goal is to protect the coke bags for as long as possible.</span></li>
-            <li><span class="lang-he">המטרה: לבלום את הכוח האויב ולשמור על מעבדת הקוק הנוכחית <b>30 דקות</b>.</span><span class="lang-en">The objective: hold off the enemy force and defend the current coke lab for <b>30 minutes</b>.</span></li>
-            <li><span class="lang-he">אם המגנים מצליחים להחזיק <b>30 דקות</b> — התוקפים והמגנים מתחלפים בתפקיד ומתחילים את הסיבוב מחדש.</span><span class="lang-en">If the defenders manage to hold for <b>30 minutes</b> — attackers and defenders switch roles and start the round over.</span></li>
+            <li><span class="lang-he">מתחיל את המשחק באחת המעבדות ושומר על <b>3 שקיות קוק</b>.</span><span class="lang-en">Starts the game in one of the labs and guards <b>3 coke bags</b>.</span><span class="lang-ru">Начинают игру в одной из лабораторий и охраняют <b>3 мешка с коксом</b>.</span></li>
+            <li><span class="lang-he">מטרתו לשמור על שקיות קוק כמה שיותר זמן.</span><span class="lang-en">Its goal is to protect the coke bags for as long as possible.</span><span class="lang-ru">Их цель — защищать мешки с коксом как можно дольше.</span></li>
+            <li><span class="lang-he">המטרה: לבלום את הכוח האויב ולשמור על מעבדת הקוק הנוכחית <b>30 דקות</b>.</span><span class="lang-en">The objective: hold off the enemy force and defend the current coke lab for <b>30 minutes</b>.</span><span class="lang-ru">Задача: сдерживать вражеские силы и оборонять текущую кокаиновую лабораторию в течение <b>30 минут</b>.</span></li>
+            <li><span class="lang-he">אם המגנים מצליחים להחזיק <b>30 דקות</b> — התוקפים והמגנים מתחלפים בתפקיד ומתחילים את הסיבוב מחדש.</span><span class="lang-en">If the defenders manage to hold for <b>30 minutes</b> — attackers and defenders switch roles and start the round over.</span><span class="lang-ru">Если обороняющимся удастся продержаться <b>30 минут</b> — атакующие и обороняющиеся меняются ролями, и раунд начинается заново.</span></li>
           </ul>
-          <h4>🔄 <span class="lang-he">חוקי ריספאון</span><span class="lang-en">Respawn Rules</span></h4>
+          <h4>🔄 <span class="lang-he">חוקי ריספאון</span><span class="lang-en">Respawn Rules</span><span class="lang-ru">Правила респауна</span></h4>
           <ul>
             <li><span class="lang-he">ריספאון מיידי אחרי הליכה של <b>לפחות 60 מ'</b> מחוץ לקרב לכיוון מנוגד
-                לריספאון של ראול.</span><span class="lang-en">Immediate respawn after walking <b>at least 60 m</b> away from the fight, in the direction opposite to Raúl's respawn.</span></li>
-            <li><span class="lang-he">לכל שחקן יש <b>2 ריספאונים</b> בהגנה על מעבדה.</span><span class="lang-en">Each player has <b>2 respawns</b> while defending a lab.</span></li>
-            <li><span class="lang-he">ריספאונים <b>לא</b> מצטברים במעבר בין מעבדות.</span><span class="lang-en">Respawns do <b>not</b> carry over between labs.</span></li>
+                לריספאון של ראול.</span><span class="lang-en">Immediate respawn after walking <b>at least 60 m</b> away from the fight, in the direction opposite to Raúl's respawn.</span><span class="lang-ru">Немедленный респаун после отхода <b>не менее чем на 60 м</b> от боя, в направлении, противоположном респауну Рауля.</span></li>
+            <li><span class="lang-he">לכל שחקן יש <b>2 ריספאונים</b> בהגנה על מעבדה.</span><span class="lang-en">Each player has <b>2 respawns</b> while defending a lab.</span><span class="lang-ru">У каждого игрока <b>2 респауна</b> во время обороны лаборатории.</span></li>
+            <li><span class="lang-he">ריספאונים <b>לא</b> מצטברים במעבר בין מעבדות.</span><span class="lang-en">Respawns do <b>not</b> carry over between labs.</span><span class="lang-ru">Респауны <b>не</b> переносятся между лабораториями.</span></li>
           </ul>
         </div>
         <div class="team attacker">
-          <div class="role"><span class="lang-he">כוח תוקף</span><span class="lang-en">Attacking Force</span> 🟩</div>
-          <h3><span class="lang-he">קרטל ראול</span><span class="lang-en">Raúl Cartel</span></h3>
+          <div class="role"><span class="lang-he">כוח תוקף</span><span class="lang-en">Attacking Force</span><span class="lang-ru">Атакующие силы</span> 🟩</div>
+          <h3><span class="lang-he">קרטל ראול</span><span class="lang-en">Raúl Cartel</span><span class="lang-ru">Картель Рауля</span></h3>
           <ul>
-            <li><span class="lang-he">מתחיל בנקודת הריספאון שלו ומטרתו להשתלט על המעבדות.</span><span class="lang-en">Starts at its respawn point and its goal is to seize the labs.</span></li>
-            <li><span class="lang-he">אם הכוח התוקף מצליח לכבוש מעבדה — הכוח המגן עובר למעבדה הבאה כדי להגן עליה.</span><span class="lang-en">If the attacking force manages to conquer a lab — the defending force moves to the next lab to defend it.</span></li>
-            <li><span class="lang-he">בכל פעם שהם מצליחים לגנוב שקית, הם משתמשים בקוק שבשקית וממשיכים לתקוף את המעבדה הבאה.</span><span class="lang-en">Each time they manage to steal a bag, they use the coke in it and continue attacking the next lab.</span></li>
+            <li><span class="lang-he">מתחיל בנקודת הריספאון שלו ומטרתו להשתלט על המעבדות.</span><span class="lang-en">Starts at its respawn point and its goal is to seize the labs.</span><span class="lang-ru">Начинают на своей точке респауна, их цель — захватить лаборатории.</span></li>
+            <li><span class="lang-he">אם הכוח התוקף מצליח לכבוש מעבדה — הכוח המגן עובר למעבדה הבאה כדי להגן עליה.</span><span class="lang-en">If the attacking force manages to conquer a lab — the defending force moves to the next lab to defend it.</span><span class="lang-ru">Если атакующим силам удаётся захватить лабораторию — обороняющиеся переходят в следующую лабораторию, чтобы оборонять её.</span></li>
+            <li><span class="lang-he">בכל פעם שהם מצליחים לגנוב שקית, הם משתמשים בקוק שבשקית וממשיכים לתקוף את המעבדה הבאה.</span><span class="lang-en">Each time they manage to steal a bag, they use the coke in it and continue attacking the next lab.</span><span class="lang-ru">Каждый раз, когда им удаётся украсть мешок, они употребляют кокс из него и продолжают атаку на следующую лабораторию.</span></li>
           </ul>
-          <h4>🔄 <span class="lang-he">חוקי ריספאון</span><span class="lang-en">Respawn Rules</span></h4>
+          <h4>🔄 <span class="lang-he">חוקי ריספאון</span><span class="lang-en">Respawn Rules</span><span class="lang-ru">Правила респауна</span></h4>
           <ul>
-            <li><span class="lang-he">ריספאון מיידי בהגעה לנקודת הריספאון.</span><span class="lang-en">Immediate respawn upon reaching the respawn point.</span></li>
-            <li><b><span class="lang-he">אין הגבלה</span><span class="lang-en">No limit</span></b> <span class="lang-he">על כמות הריספאונים.</span><span class="lang-en">on the number of respawns.</span></li>
-            <li><span class="lang-he">לאחר כיבוש מעבדה, נקודת הריספאון של הכוח התוקף זזה למיקום המעבדה שנכבשה.</span><span class="lang-en">After conquering a lab, the attacking force's respawn point moves to the location of the captured lab.</span></li>
+            <li><span class="lang-he">ריספאון מיידי בהגעה לנקודת הריספאון.</span><span class="lang-en">Immediate respawn upon reaching the respawn point.</span><span class="lang-ru">Немедленный респаун по прибытии на точку респауна.</span></li>
+            <li><b><span class="lang-he">אין הגבלה</span><span class="lang-en">No limit</span><span class="lang-ru">Без ограничений</span></b> <span class="lang-he">על כמות הריספאונים.</span><span class="lang-en">on the number of respawns.</span><span class="lang-ru">по количеству респаунов.</span></li>
+            <li><span class="lang-he">לאחר כיבוש מעבדה, נקודת הריספאון של הכוח התוקף זזה למיקום המעבדה שנכבשה.</span><span class="lang-en">After conquering a lab, the attacking force's respawn point moves to the location of the captured lab.</span><span class="lang-ru">После захвата лаборатории точка респауна атакующих сил переносится на место захваченной лаборатории.</span></li>
           </ul>
         </div>
       </div>
@@ -667,61 +678,61 @@
 
     <!-- Hit rules -->
     <section id="hits">
-      <h2 class="sec-title"><span class="num">5</span> <span class="lang-he">חוקי פגיעות</span><span class="lang-en">Hit Rules</span></h2>
+      <h2 class="sec-title"><span class="num">5</span> <span class="lang-he">חוקי פגיעות</span><span class="lang-en">Hit Rules</span><span class="lang-ru">Правила поражения</span></h2>
       <div class="card">
         <ul class="clean">
           <li><span class="lang-he">שחקן שנפגע נדרש להכריז בקול שהוא נפגע, לסמן עצמו בסימון ברור ונראה לעין,
-              ולהתקדם לנקודת הריספאון השייכת לכוח שלו.</span><span class="lang-en">A player who is hit must call out loud that he's hit, mark himself with a clear, visible marker, and move to the respawn point belonging to his force.</span></li>
+              ולהתקדם לנקודת הריספאון השייכת לכוח שלו.</span><span class="lang-en">A player who is hit must call out loud that he's hit, mark himself with a clear, visible marker, and move to the respawn point belonging to his force.</span><span class="lang-ru">Поражённый игрок обязан громко объявить, что он поражён, обозначить себя чётким видимым маркером и отправиться на точку респауна своей стороны.</span></li>
           <li><span class="lang-he">שחקן בדרכו לריספאון <b>אינו</b> יכול ליצור קשר עם הכוח שלו לשום מטרה
-              (למעט חירום), גם לא כדי לעדכן שהוא נפגע.</span><span class="lang-en">A player on his way to respawn <b>may not</b> contact his force for any purpose (except emergencies), not even to report that he was hit.</span></li>
-          <li><span class="lang-he">אין לעבור באזור שבו מתנהל קרב כדי להגיע לריספאון — אם נדרש, יש לעקוף את הקרב.</span><span class="lang-en">Don't pass through an area where a firefight is happening to reach respawn — if needed, go around the fight.</span></li>
+              (למעט חירום), גם לא כדי לעדכן שהוא נפגע.</span><span class="lang-en">A player on his way to respawn <b>may not</b> contact his force for any purpose (except emergencies), not even to report that he was hit.</span><span class="lang-ru">Игрок по пути на респаун <b>не может</b> связываться со своей стороной ни с какой целью (кроме экстренных случаев), даже чтобы сообщить, что он поражён.</span></li>
+          <li><span class="lang-he">אין לעבור באזור שבו מתנהל קרב כדי להגיע לריספאון — אם נדרש, יש לעקוף את הקרב.</span><span class="lang-en">Don't pass through an area where a firefight is happening to reach respawn — if needed, go around the fight.</span><span class="lang-ru">Не проходите через зону, где идёт перестрелка, чтобы добраться до респауна — при необходимости обойдите бой.</span></li>
           <li><span class="lang-he">פגיעה בכלי, או בכל ציוד אחר שהשחקן נושא (למשל תיק) — נחשבת כפגיעה בשחקן,
-              גם אם יש לו כלי נוסף.</span><span class="lang-en">A hit to the weapon, or any other gear the player carries (e.g., a bag) — counts as a hit on the player, even if he has another weapon.</span></li>
-          <li><span class="lang-he">פגיעה בכלי/תיק כשהם <b>אינם</b> על השחקן — אינה נחשבת (ואינה משביתה ציוד).</span><span class="lang-en">A hit to a weapon/bag when they are <b>not</b> on the player — does not count (and does not disable gear).</span></li>
-          <li><span class="lang-he">אש ידידותית — נחשבת כפגיעה.</span><span class="lang-en">Friendly fire — counts as a hit.</span></li>
+              גם אם יש לו כלי נוסף.</span><span class="lang-en">A hit to the weapon, or any other gear the player carries (e.g., a bag) — counts as a hit on the player, even if he has another weapon.</span><span class="lang-ru">Попадание в оружие или любое другое снаряжение, которое игрок несёт на себе (например, сумку), — считается попаданием в игрока, даже если у него есть другое оружие.</span></li>
+          <li><span class="lang-he">פגיעה בכלי/תיק כשהם <b>אינם</b> על השחקן — אינה נחשבת (ואינה משביתה ציוד).</span><span class="lang-en">A hit to a weapon/bag when they are <b>not</b> on the player — does not count (and does not disable gear).</span><span class="lang-ru">Попадание в оружие/сумку, когда они <b>не</b> на игроке, — не засчитывается (и не выводит снаряжение из строя).</span></li>
+          <li><span class="lang-he">אש ידידותית — נחשבת כפגיעה.</span><span class="lang-en">Friendly fire — counts as a hit.</span><span class="lang-ru">Огонь по своим — засчитывается как поражение.</span></li>
         </ul>
       </div>
     </section>
 
     <!-- Golden rule banner -->
-    <div class="golden-rule"><span class="lang-he">כל מה שלא נאסר במפורש — מותר.</span><span class="lang-en">Anything not explicitly prohibited — is allowed.</span></div>
+    <div class="golden-rule"><span class="lang-he">כל מה שלא נאסר במפורש — מותר.</span><span class="lang-en">Anything not explicitly prohibited — is allowed.</span><span class="lang-ru">Всё, что явно не запрещено, — разрешено.</span></div>
 
     <!-- Lab conquest -->
     <section id="conquest">
-      <h2 class="sec-title"><span class="num">6</span> <span class="lang-he">כיבוש מעבדה</span><span class="lang-en">Lab Conquest</span></h2>
+      <h2 class="sec-title"><span class="num">6</span> <span class="lang-he">כיבוש מעבדה</span><span class="lang-en">Lab Conquest</span><span class="lang-ru">Захват лаборатории</span></h2>
       <div class="steps">
-        <div class="step"><span class="lang-he">כל פעם שראול כובשים את המעבדה, הם זכאים לקחת <b>שקית קוק אחת.</b></span><span class="lang-en">Each time Raúl conquers the lab, they are entitled to take <b>one coke bag.</b></span></div>
-        <div class="step"><span class="lang-he">כיבוש מתבצע אחרי ניקוי המעבדה מאנשי כח חבייר וספירה של <b>60 שניות.</b></span><span class="lang-en">A conquest is completed after clearing the lab of Javier's force and a count of <b>60 seconds.</b></span></div>
-        <div class="step"><span class="lang-he">לאחר 60 שניות השקית נחשבת של כח ראול והוא רשאי לצרוך אותה.</span><span class="lang-en">After 60 seconds the bag is considered Raúl's force's and he may consume it.</span></div>
-        <div class="step"><span class="lang-he">כח ראול ממתין <b>5 דקות</b> במעבדה ואז יוצא לכיוון המעבדה הבאה.</span><span class="lang-en">Raúl's force waits <b>5 minutes</b> in the lab and then heads toward the next lab.</span></div>
+        <div class="step"><span class="lang-he">כל פעם שראול כובשים את המעבדה, הם זכאים לקחת <b>שקית קוק אחת.</b></span><span class="lang-en">Each time Raúl conquers the lab, they are entitled to take <b>one coke bag.</b></span><span class="lang-ru">Каждый раз, когда Рауль захватывает лабораторию, его силы имеют право забрать <b>один мешок с коксом.</b></span></div>
+        <div class="step"><span class="lang-he">כיבוש מתבצע אחרי ניקוי המעבדה מאנשי כח חבייר וספירה של <b>60 שניות.</b></span><span class="lang-en">A conquest is completed after clearing the lab of Javier's force and a count of <b>60 seconds.</b></span><span class="lang-ru">Захват завершается после зачистки лаборатории от сил Хавьера и отсчёта <b>60 секунд.</b></span></div>
+        <div class="step"><span class="lang-he">לאחר 60 שניות השקית נחשבת של כח ראול והוא רשאי לצרוך אותה.</span><span class="lang-en">After 60 seconds the bag is considered Raúl's force's and he may consume it.</span><span class="lang-ru">Через 60 секунд мешок считается принадлежащим силам Рауля, и он может его употребить.</span></div>
+        <div class="step"><span class="lang-he">כח ראול ממתין <b>5 דקות</b> במעבדה ואז יוצא לכיוון המעבדה הבאה.</span><span class="lang-en">Raúl's force waits <b>5 minutes</b> in the lab and then heads toward the next lab.</span><span class="lang-ru">Силы Рауля ждут <b>5 минут</b> в лаборатории, а затем направляются к следующей лаборатории.</span></div>
       </div>
     </section>
 
     <!-- Map legend -->
     <section id="legend">
-      <h2 class="sec-title"><span class="num">7</span> <span class="lang-he">מקרא המפה</span><span class="lang-en">Map Legend</span></h2>
+      <h2 class="sec-title"><span class="num">7</span> <span class="lang-he">מקרא המפה</span><span class="lang-en">Map Legend</span><span class="lang-ru">Легенда карты</span></h2>
       <figure class="figure map-figure">
-        <img src="game-map.png" class="clickable-img" alt="Battle zone map" data-caption-he="מפת הזירה · מעבדות, נקודות ריספאון וגבול הגזרה (קו אדום)" data-caption-en="Arena map · labs, respawn points and the zone boundary (red line)" />
-        <figcaption><span class="lang-he">מפת הזירה · מעבדות, נקודות ריספאון וגבול הגזרה (קו אדום)</span><span class="lang-en">Arena map · labs, respawn points and the zone boundary (red line)</span></figcaption>
+        <img src="game-map.png" class="clickable-img" alt="Battle zone map" data-caption-he="מפת הזירה · מעבדות, נקודות ריספאון וגבול הגזרה (קו אדום)" data-caption-en="Arena map · labs, respawn points and the zone boundary (red line)" data-caption-ru="Карта арены · лаборатории, точки респауна и граница зоны (красная линия)" />
+        <figcaption><span class="lang-he">מפת הזירה · מעבדות, נקודות ריספאון וגבול הגזרה (קו אדום)</span><span class="lang-en">Arena map · labs, respawn points and the zone boundary (red line)</span><span class="lang-ru">Карта арены · лаборатории, точки респауна и граница зоны (красная линия)</span></figcaption>
       </figure>
       <div class="map-actions">
-        <button type="button" class="map-btn" id="mapZoom"><span class="lang-he">הגדל מפה</span><span class="lang-en">View map</span></button>
-        <a class="map-btn" id="mapDownload" download="arena-map.png"><span class="lang-he">הורדת מפה</span><span class="lang-en">Download map</span></a>
+        <button type="button" class="map-btn" id="mapZoom"><span class="lang-he">הגדל מפה</span><span class="lang-en">View map</span><span class="lang-ru">Посмотреть карту</span></button>
+        <a class="map-btn" id="mapDownload" download="arena-map.png"><span class="lang-he">הורדת מפה</span><span class="lang-en">Download map</span><span class="lang-ru">Скачать карту</span></a>
       </div>
       <div class="rule-block card">
-        <h3><span class="dot"></span> <span class="lang-he">גבולות הגזרה</span><span class="lang-en">Zone Boundaries</span></h3>
+        <h3><span class="dot"></span> <span class="lang-he">גבולות הגזרה</span><span class="lang-en">Zone Boundaries</span><span class="lang-ru">Границы зоны</span></h3>
         <ul class="clean">
-          <li><span class="lang-he">אין לצאת מגבולות הגזרה (הקו האדום במפה).</span><span class="lang-en">Do not leave the zone boundaries (the red line on the map).</span></li>
-          <li><span class="lang-he">שחקן שחוצה את הקו האדום נחשב מחוץ למשחק ועליו ללכת לריספאון.</span><span class="lang-en">A player who crosses the red line is considered out of play and must go respawn.</span></li>
+          <li><span class="lang-he">אין לצאת מגבולות הגזרה (הקו האדום במפה).</span><span class="lang-en">Do not leave the zone boundaries (the red line on the map).</span><span class="lang-ru">Не выходите за границы зоны (красная линия на карте).</span></li>
+          <li><span class="lang-he">שחקן שחוצה את הקו האדום נחשב מחוץ למשחק ועליו ללכת לריספאון.</span><span class="lang-en">A player who crosses the red line is considered out of play and must go respawn.</span><span class="lang-ru">Игрок, пересёкший красную линию, считается выбывшим из игры и обязан идти на респаун.</span></li>
         </ul>
       </div>
       <div class="legend">
-        <div class="item"><span class="chip p">P</span><span><b><span class="lang-he">חניה</span><span class="lang-en">Parking</span></b><small><span class="lang-he">נקודת התכנסות / חניון</span><span class="lang-en">Gathering point / parking lot</span></small></span></div>
-        <div class="item"><span class="chip r">R</span><span><b><span class="lang-he">נקודת ריספאון</span><span class="lang-en">Respawn point</span></b><small><span class="lang-he">נקודת החזרה למשחק</span><span class="lang-en">Return-to-game point</span></small></span></div>
-        <div class="item"><span class="chip l">L</span><span><b><span class="lang-he">מעבדה</span><span class="lang-en">Lab</span></b><small><span class="lang-he">יעדי המשחק — L1 / L2 / L3</span><span class="lang-en">Game objectives — L1 / L2 / L3</span></small></span></div>
-        <div class="item"><span class="chip line"></span><span><b><span class="lang-he">קו אדום</span><span class="lang-en">Red line</span></b><small><span class="lang-he">גבול גזרה</span><span class="lang-en">Zone boundary</span></small></span></div>
-        <div class="item"><span class="chip attack"></span><span><b><span class="lang-he">ירוק</span><span class="lang-en">Green</span></b><small><span class="lang-he">תוקפים — קרטל ראול</span><span class="lang-en">Attackers — Raúl Cartel</span></small></span></div>
-        <div class="item"><span class="chip defend"></span><span><b><span class="lang-he">צהוב</span><span class="lang-en">Yellow</span></b><small><span class="lang-he">מגנים — קרטל חבייר</span><span class="lang-en">Defenders — Javier Cartel</span></small></span></div>
+        <div class="item"><span class="chip p">P</span><span><b><span class="lang-he">חניה</span><span class="lang-en">Parking</span><span class="lang-ru">Парковка</span></b><small><span class="lang-he">נקודת התכנסות / חניון</span><span class="lang-en">Gathering point / parking lot</span><span class="lang-ru">Точка сбора / парковка</span></small></span></div>
+        <div class="item"><span class="chip r">R</span><span><b><span class="lang-he">נקודת ריספאון</span><span class="lang-en">Respawn point</span><span class="lang-ru">Точка респауна</span></b><small><span class="lang-he">נקודת החזרה למשחק</span><span class="lang-en">Return-to-game point</span><span class="lang-ru">Точка возвращения в игру</span></small></span></div>
+        <div class="item"><span class="chip l">L</span><span><b><span class="lang-he">מעבדה</span><span class="lang-en">Lab</span><span class="lang-ru">Лаборатория</span></b><small><span class="lang-he">יעדי המשחק — L1 / L2 / L3</span><span class="lang-en">Game objectives — L1 / L2 / L3</span><span class="lang-ru">Игровые цели — L1 / L2 / L3</span></small></span></div>
+        <div class="item"><span class="chip line"></span><span><b><span class="lang-he">קו אדום</span><span class="lang-en">Red line</span><span class="lang-ru">Красная линия</span></b><small><span class="lang-he">גבול גזרה</span><span class="lang-en">Zone boundary</span><span class="lang-ru">Граница зоны</span></small></span></div>
+        <div class="item"><span class="chip attack"></span><span><b><span class="lang-he">ירוק</span><span class="lang-en">Green</span><span class="lang-ru">Зелёный</span></b><small><span class="lang-he">תוקפים — קרטל ראול</span><span class="lang-en">Attackers — Raúl Cartel</span><span class="lang-ru">Атакующие — картель Рауля</span></small></span></div>
+        <div class="item"><span class="chip defend"></span><span><b><span class="lang-he">צהוב</span><span class="lang-en">Yellow</span><span class="lang-ru">Жёлтый</span></b><small><span class="lang-he">מגנים — קרטל חבייר</span><span class="lang-en">Defenders — Javier Cartel</span><span class="lang-ru">Обороняющиеся — картель Хавьера</span></small></span></div>
       </div>
     </section>
 
@@ -729,7 +740,7 @@
 
   <footer>
     <div class="flag stencil">Brigade Airsoft Games · Javier Cartel</div>
-    <p><span class="lang-he">משחק תסריטי — נא לקרוא ולכבד את חוקי הבטיחות וטווחי האנרגיה לפני היציאה לשטח.</span><span class="lang-en">Scenario game — please read and respect the safety rules and energy ranges before heading into the field.</span></p>
+    <p><span class="lang-he">משחק תסריטי — נא לקרוא ולכבד את חוקי הבטיחות וטווחי האנרגיה לפני היציאה לשטח.</span><span class="lang-en">Scenario game — please read and respect the safety rules and energy ranges before heading into the field.</span><span class="lang-ru">Сценарная игра — пожалуйста, прочитайте и соблюдайте правила безопасности и ограничения энергии перед выходом на поле.</span></p>
   </footer>
 
   <div class="lightbox" id="lightbox" aria-hidden="true">
@@ -740,17 +751,23 @@
 
   <script>
     (function () {
-      var btn = document.getElementById('langToggle');
       var root = document.documentElement;
-      function apply(en) {
-        document.body.classList.toggle('en', en);
-        root.setAttribute('lang', en ? 'en' : 'he');
-        root.setAttribute('dir', en ? 'ltr' : 'rtl');
-        updateLightboxCaption();
-      }
-      btn.addEventListener('click', function () {
-        apply(!document.body.classList.contains('en'));
-      });
+	  var btns = document.querySelectorAll('#langSwitch button');
+	  function apply(lang) {
+		if (['he', 'en', 'ru'].indexOf(lang) < 0) lang = 'he';
+		document.body.classList.toggle('en', lang === 'en');
+		document.body.classList.toggle('ru', lang === 'ru');
+		root.setAttribute('lang', lang);
+		root.setAttribute('dir', lang === 'he' ? 'rtl' : 'ltr');
+		for (var i = 0; i < btns.length; i++) {
+		  btns[i].classList.toggle('active', btns[i].getAttribute('data-lang') === lang);
+		}
+		try { localStorage.setItem('siteLang', lang); } catch (e) {}
+		if (typeof updateLightboxCaption === 'function') updateLightboxCaption();
+	  }
+	  for (var i = 0; i < btns.length; i++) {
+		btns[i].addEventListener('click', function () { apply(this.getAttribute('data-lang')); });
+	  }
 
       // Lightbox
       var lightbox = document.getElementById('lightbox');
@@ -761,10 +778,8 @@
 
       function updateLightboxCaption() {
         if (!currentTrigger) return;
-        var en = document.body.classList.contains('en');
-        lbCaption.textContent = en
-          ? currentTrigger.getAttribute('data-caption-en')
-          : currentTrigger.getAttribute('data-caption-he');
+        var lang = document.body.classList.contains('ru') ? 'ru' : (document.body.classList.contains('en') ? 'en' : 'he');
+        lbCaption.textContent = currentTrigger.getAttribute('data-caption-' + lang);
       }
 
       function openLightbox(img) {
@@ -801,6 +816,8 @@
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') closeLightbox();
       });
+      var saved = null; try { saved = localStorage.getItem('siteLang'); } catch (e) {}
+      apply(saved || 'he');
     })();
   </script>
 
