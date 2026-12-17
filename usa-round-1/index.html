@@ -382,6 +382,16 @@
   body.en .lang-he { display: none !important; }
   body.en .lang-en { display: inline !important; }
   body.en .lang-en.block { display: block !important; }
+  .lang-ru { display: none !important; }
+  body.ru .lang-he { display: none !important; }
+  body.ru .lang-ru { display: inline !important; }
+  body.ru .lang-ru.block { display: block !important; }
+  .lang-toggle button {
+	font: inherit; letter-spacing: inherit; text-transform: inherit;
+	background: transparent; color: var(--paper); border: 0; border-radius: 5px;
+	padding: 2px 8px; cursor: pointer;
+  }
+  .lang-toggle button.active { background: var(--gold); color: var(--ink-900); }
 
   .lang-toggle {
     position: fixed; top: 16px; inset-inline-end: 16px; z-index: 1000;
@@ -456,69 +466,70 @@
 </style></head>
 <body>
 
-  <button id="langToggle" class="lang-toggle" type="button" aria-label="Toggle language">
-	<span class="lang-he">EN · English</span>
-	<span class="lang-en">HE · עברית</span>
-  </button>
+  <div id="langSwitch" class="lang-toggle" role="group" aria-label="Language">
+	<button type="button" data-lang="he">×¢×‘</button>
+	<button type="button" data-lang="en">EN</button>
+	<button type="button" data-lang="ru">RU</button>
+  </div>
 
   <header class="hero">
 	<div class="brigade stencil">NATO Eyes Only</div>
 	<h1>Penetrating Enemy Lines</h1>
 	<div class="sub-he">
-	  <span class="lang-he">ראונד 1 · ראש המשלחת האבוד</span><span class="lang-en">Round 1 · The Lost Delegation Head</span>
+	  <span class="lang-he">ראונד 1 · ראש המשלחת האבוד</span><span class="lang-en">Round 1 · The Lost Delegation Head</span><span class="lang-ru">Раунд 1 · Пропавший глава делегации</span>
 	</div>
-	<div class="classified"><span class="lang-he">סודי ביותר · כוח נאטו</span><span class="lang-en">Top Secret · NATO</span></div>
+	<div class="classified"><span class="lang-he">סודי ביותר · כוח נאטו</span><span class="lang-en">Top Secret · NATO</span><span class="lang-ru">Совершенно секретно · НАТО</span></div>
   </header>
 
   <main class="wrap">
 
 	<section id="speech">
-	  <h2 class="sec-title"><span class="num">1</span> <span class="lang-he">פקודות המפקד</span><span class="lang-en">Commander's Orders</span></h2>
+	  <h2 class="sec-title"><span class="num">1</span> <span class="lang-he">פקודות המפקד</span><span class="lang-en">Commander's Orders</span><span class="lang-ru">Приказ командира</span></h2>
 <div class="speech us">
 		<figure class="portrait">
-		  <img src="../johnson-mcmerica.png" class="clickable-img" alt="Major General Johnson McMerica" data-caption-he="מייג'ור ג'נרל ג'ונסון מק'מריקה" data-caption-en="Major General Johnson McMerica" />
-		  <figcaption><span class="lang-he">מייג'ור ג'נרל ג'ונסון מק'מריקה</span><span class="lang-en">Maj. Gen. Johnson McMerica</span></figcaption>
+		  <img src="../johnson-mcmerica.png" class="clickable-img" alt="Major General Johnson McMerica" data-caption-he="מייג'ור ג'נרל ג'ונסון מק'מריקה" data-caption-en="Major General Johnson McMerica" data-caption-ru="Генерал-майор Джонсон МакМерика" />
+		  <figcaption><span class="lang-he">מייג'ור ג'נרל ג'ונסון מק'מריקה</span><span class="lang-en">Maj. Gen. Johnson McMerica</span><span class="lang-ru">Ген.-майор Джонсон МакМерика</span></figcaption>
 		</figure>
 		<div class="speech-body">
-        <h3>🟦 <span class="lang-he">פקודות מבצע — משימה 1, ארה״ב</span><span class="lang-en">Operation Orders — Mission 1, USA</span></h3>
+        <h3>🟦 <span class="lang-he">פקודות מבצע — משימה 1, ארה״ב</span><span class="lang-en">Operation Orders — Mission 1, USA</span><span class="lang-ru">Боевой приказ — Миссия 1, США</span></h3>
         <p>
           <span class="lang-he">גברים! קיבלנו אות חיים מראש המשלחת. לצערנו, הוא ככל הנראה השורד היחיד. נזכור את כל שאר חברי המשלחת כפטריוטים שקיפחו את חייהם!</span>
-          <span class="lang-en block">Men! We've received a sign of life from the head of the delegation. Sadly, he is most likely the only survivor. We will remember all the other delegation members as patriots who gave their lives!</span>
+          <span class="lang-en block">Men! We've received a sign of life from the head of the delegation. Sadly, he is most likely the only survivor. We will remember all the other delegation members as patriots who gave their lives!</span><span class="lang-ru block">Бойцы! Мы получили признаки жизни от главы делегации. К сожалению, он, скорее всего, единственный выживший. Мы будем помнить всех остальных членов делегации как патриотов, отдавших свои жизни!</span>
         </p>
         <p>
           <span class="lang-he">אתם העילית, הטובים מבין בנינו. כל אמריקה צופה בנו. אנחנו נלמד את הקומוניסטים המלוכסנים את המחיר של הטעות הפאטאלית להתעסק עם 'מריקה. נחנך אותם עם 6 מ"מ שנושאים מטען של חופש ודמוקרטיה!</span>
-          <span class="lang-en block">You are the elite, the best among our sons. All of America is watching us. We will teach the slant-eyed communists the price of the fatal mistake of messing with 'Merica. We'll educate them with 6mm rounds carrying a payload of freedom and democracy!</span>
+          <span class="lang-en block">You are the elite, the best among our sons. All of America is watching us. We will teach the slant-eyed communists the price of the fatal mistake of messing with 'Merica. We'll educate them with 6mm rounds carrying a payload of freedom and democracy!</span><span class="lang-ru block">Вы — элита, лучшие из наших сыновей. Вся Америка смотрит на нас. Мы научим узкоглазых коммунистов, какова цена роковой ошибки — связываться с Мерикой. Мы воспитаем их 6-мм шарами, несущими груз свободы и демократии!</span>
         </p>
         <p>
-          <b><span class="lang-he">משימה ראשית:</span><span class="lang-en">Primary mission:</span></b>
+          <b><span class="lang-he">משימה ראשית:</span><span class="lang-en">Primary mission:</span><span class="lang-ru">Основная задача:</span></b>
           <span class="lang-he">לאתר את ראש המשלחת בחיים וללוות אותו חזרה לעבר הבסיס הקדמי.</span>
-          <span class="lang-en block">Locate the head of the delegation alive and escort him back toward the forward base.</span>
+          <span class="lang-en block">Locate the head of the delegation alive and escort him back toward the forward base.</span><span class="lang-ru block">Найти главу делегации живым и сопроводить его обратно в сторону передовой базы.</span>
         </p>
         <p>
-          <b><span class="lang-he">משימה משנית:</span><span class="lang-en">Secondary mission:</span></b>
+          <b><span class="lang-he">משימה משנית:</span><span class="lang-en">Secondary mission:</span><span class="lang-ru">Второстепенная задача:</span></b>
           <span class="lang-he">לאתר כל ציוד רגיש שנשכח ע״י ראש המשלחת או אחד מאנשיה (בתלות במידע שנשיג מראש המשלחת).</span>
-          <span class="lang-en block">Locate any sensitive equipment left behind by the head of the delegation or one of his people (depending on intel obtained from the delegation head).</span>
+          <span class="lang-en block">Locate any sensitive equipment left behind by the head of the delegation or one of his people (depending on intel obtained from the delegation head).</span><span class="lang-ru block">Найти любое секретное снаряжение, забытое главой делегации или кем-то из его людей (в зависимости от сведений, полученных от главы делегации).</span>
         </p>
-        <p class="sign"><span class="lang-he">בשביל 'מריקה! — מייג'ור ג'נרל ג'ונסון מק'מריקה</span><span class="lang-en">For 'Merica! — Major General Johnson McMerica</span></p>
+        <p class="sign"><span class="lang-he">בשביל 'מריקה! — מייג'ור ג'נרל ג'ונסון מק'מריקה</span><span class="lang-en">For 'Merica! — Major General Johnson McMerica</span><span class="lang-ru">За Мерику! — Генерал-майор Джонсон МакМерика</span></p>
         </div>
       </div>
 	</section>
 
 	<section id="rules">
-	  <h2 class="sec-title"><span class="num">2</span> <span class="lang-he">חוקי הראונד</span><span class="lang-en">Round Rules</span></h2>
+	  <h2 class="sec-title"><span class="num">2</span> <span class="lang-he">חוקי הראונד</span><span class="lang-en">Round Rules</span><span class="lang-ru">Правила раунда</span></h2>
 	  <div class="round">
-		<h3>🟦 <span class="lang-he">ראונד 1 — ראש המשלחת האבוד</span><span class="lang-en">Round 1 — The Lost Delegation Head</span></h3>
+		<h3>🟦 <span class="lang-he">ראונד 1 — ראש המשלחת האבוד</span><span class="lang-en">Round 1 — The Lost Delegation Head</span><span class="lang-ru">Раунд 1 — Пропавший глава делегации</span></h3>
 		<ul>
-          <li><span class="lang-he">ריספאון כל 5 דקות עגולות.</span><span class="lang-en">Respawn every round 5 minutes (on the :00 / :05 / :10...).</span></li>
-          <li><span class="lang-he">עיגול כתום על המפה — המודיעין שלכם.</span><span class="lang-en">Orange circle on the map — your intel.</span></li>
-          <li><span class="lang-he">המטרה: להביא את חבר המשלחת למלבן הורוד.</span><span class="lang-en">Objective: bring the delegation member to the pink rectangle.</span></li>
-          <li><span class="lang-he">יש להחזיק את חבר המשלחת 10 דקות בנקודה המיועדת כדי לנצח.</span><span class="lang-en">Hold the delegation member at the designated point for 10 minutes to win.</span></li>
-          <li><span class="lang-he">לפחות 2 אנשים מזיזים את חבר המשלחת — חבר המשלחת רשאי לדרוש יותר לפי שיקולו.</span><span class="lang-en">At least 2 people must move the delegation member — the delegation member may require more at his discretion.</span></li>
-          <li><span class="lang-he">חבר המשלחת INVINCIBLE — לא ניתן לפגוע בו.</span><span class="lang-en">The delegation member is INVINCIBLE — he cannot be hit.</span></li>
+          <li><span class="lang-he">ריספאון כל 5 דקות עגולות.</span><span class="lang-en">Respawn every round 5 minutes (on the :00 / :05 / :10...).</span><span class="lang-ru">Респаун каждые ровные 5 минут (в :00 / :05 / :10...).</span></li>
+          <li><span class="lang-he">עיגול כתום על המפה — המודיעין שלכם.</span><span class="lang-en">Orange circle on the map — your intel.</span><span class="lang-ru">Оранжевый круг на карте — ваши разведданные.</span></li>
+          <li><span class="lang-he">המטרה: להביא את חבר המשלחת למלבן הורוד.</span><span class="lang-en">Objective: bring the delegation member to the pink rectangle.</span><span class="lang-ru">Цель: доставить члена делегации в розовый прямоугольник.</span></li>
+          <li><span class="lang-he">יש להחזיק את חבר המשלחת 10 דקות בנקודה המיועדת כדי לנצח.</span><span class="lang-en">Hold the delegation member at the designated point for 10 minutes to win.</span><span class="lang-ru">Удерживайте члена делегации в назначенной точке 10 минут, чтобы победить.</span></li>
+          <li><span class="lang-he">לפחות 2 אנשים מזיזים את חבר המשלחת — חבר המשלחת רשאי לדרוש יותר לפי שיקולו.</span><span class="lang-en">At least 2 people must move the delegation member — the delegation member may require more at his discretion.</span><span class="lang-ru">Перемещать члена делегации должны минимум 2 человека — член делегации может потребовать больше на своё усмотрение.</span></li>
+          <li><span class="lang-he">חבר המשלחת INVINCIBLE — לא ניתן לפגוע בו.</span><span class="lang-en">The delegation member is INVINCIBLE — he cannot be hit.</span><span class="lang-ru">Член делегации НЕУЯЗВИМ — в него нельзя попасть.</span></li>
 		</ul>
 	  <figure class="figure map-figure" style="margin-top:16px">
-		<img src="../field-map.png?v=dark" class="clickable-img" alt="Field map" data-caption-he="מפת השטח" data-caption-en="Field map" />
-		<figcaption><span class="lang-he">מפת השטח — לחצו להגדלה</span><span class="lang-en">Field map — tap to enlarge</span></figcaption>
+		<img src="../field-map.png?v=dark" class="clickable-img" alt="Field map" data-caption-he="מפת השטח" data-caption-en="Field map" data-caption-ru="Карта местности" />
+		<figcaption><span class="lang-he">מפת השטח — לחצו להגדלה</span><span class="lang-en">Field map — tap to enlarge</span><span class="lang-ru">Карта местности — нажмите, чтобы увеличить</span></figcaption>
 	  </figure>
 	  </div>
 	</section>
@@ -534,18 +545,24 @@
   <script>
     (function () {
       var root = document.documentElement;
-      var btn = document.getElementById('langToggle');
+      var btns = document.querySelectorAll('#langSwitch button');
 
-      function apply(en) {
-        document.body.classList.toggle('en', en);
-        root.setAttribute('lang', en ? 'en' : 'he');
-        root.setAttribute('dir', en ? 'ltr' : 'rtl');
-        updateLightboxCaption();
-      }
+	  function apply(lang) {
+		if (['he', 'en', 'ru'].indexOf(lang) < 0) lang = 'he';
+		document.body.classList.toggle('en', lang === 'en');
+		document.body.classList.toggle('ru', lang === 'ru');
+		root.setAttribute('lang', lang);
+		root.setAttribute('dir', lang === 'he' ? 'rtl' : 'ltr');
+		for (var i = 0; i < btns.length; i++) {
+		  btns[i].classList.toggle('active', btns[i].getAttribute('data-lang') === lang);
+		}
+		try { localStorage.setItem('siteLang', lang); } catch (e) {}
+		updateLightboxCaption();
+	  }
 
-      btn.addEventListener('click', function () {
-        apply(!document.body.classList.contains('en'));
-      });
+	  for (var i = 0; i < btns.length; i++) {
+		btns[i].addEventListener('click', function () { apply(this.getAttribute('data-lang')); });
+	  }
 
       // Lightbox
       var lightbox = document.getElementById('lightbox');
@@ -556,10 +573,8 @@
 
       function updateLightboxCaption() {
         if (!currentTrigger) return;
-        var en = document.body.classList.contains('en');
-        lbCaption.textContent = en
-          ? currentTrigger.getAttribute('data-caption-en')
-          : currentTrigger.getAttribute('data-caption-he');
+        var lang = document.body.classList.contains('ru') ? 'ru' : (document.body.classList.contains('en') ? 'en' : 'he');
+		lbCaption.textContent = currentTrigger.getAttribute('data-caption-' + lang);
       }
 
       function openLightbox(img) {
@@ -585,7 +600,9 @@
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') closeLightbox();
       });
-	})();
+	  var saved = null; try { saved = localStorage.getItem('siteLang'); } catch (e) {}
+      apply(saved || 'he');
+    })();
   </script>
 
 </body>

@@ -382,6 +382,16 @@
   body.en .lang-he { display: none !important; }
   body.en .lang-en { display: inline !important; }
   body.en .lang-en.block { display: block !important; }
+  .lang-ru { display: none !important; }
+  body.ru .lang-he { display: none !important; }
+  body.ru .lang-ru { display: inline !important; }
+  body.ru .lang-ru.block { display: block !important; }
+  .lang-toggle button {
+	font: inherit; letter-spacing: inherit; text-transform: inherit;
+	background: transparent; color: var(--paper); border: 0; border-radius: 5px;
+	padding: 2px 8px; cursor: pointer;
+  }
+  .lang-toggle button.active { background: var(--gold); color: var(--ink-900); }
 
   .lang-toggle {
     position: fixed; top: 16px; inset-inline-end: 16px; z-index: 1000;
@@ -460,54 +470,55 @@
 </head>
 <body>
 
-  <button id="langToggle" class="lang-toggle" type="button" aria-label="Toggle language">
-	<span class="lang-he">EN · English</span>
-	<span class="lang-en">HE · עברית</span>
-  </button>
+  <div id="langSwitch" class="lang-toggle" role="group" aria-label="Language">
+	<button type="button" data-lang="he">×¢×‘</button>
+	<button type="button" data-lang="en">EN</button>
+	<button type="button" data-lang="ru">RU</button>
+  </div>
 
   <header class="hero">
 	<div class="brigade stencil">NATO Eyes Only</div>
 	<h1>Penetrating Enemy Lines</h1>
 	<div class="sub-he">
-	  <span class="lang-he">ראונד 2א · סיבוב הניצחון</span><span class="lang-en">Round 2A · The Victory Lap</span>
+	  <span class="lang-he">ראונד 2א · סיבוב הניצחון</span><span class="lang-en">Round 2A · The Victory Lap</span><span class="lang-ru">Раунд 2А · Круг почёта</span>
 	</div>
-	<div class="classified"><span class="lang-he">סודי ביותר · כוח נאטו</span><span class="lang-en">Top Secret · NATO</span></div>
+	<div class="classified"><span class="lang-he">סודי ביותר · כוח נאטו</span><span class="lang-en">Top Secret · NATO</span><span class="lang-ru">Совершенно секретно · НАТО</span></div>
   </header>
 
   <main class="wrap">
 
 	<section id="speech">
-	  <h2 class="sec-title"><span class="num">1</span> <span class="lang-he">פקודות המפקד</span><span class="lang-en">Commander's Orders</span></h2>
+	  <h2 class="sec-title"><span class="num">1</span> <span class="lang-he">פקודות המפקד</span><span class="lang-en">Commander's Orders</span><span class="lang-ru">Приказ командира</span></h2>
 	  <div class="speech us">
 		<figure class="portrait">
-		  <img src="../johnson-mcmerica.png" class="clickable-img" alt="Maj. Gen. Johnson McMerica" data-caption-he="מייג'ור ג'נרל ג'ונסון מק'מריקה" data-caption-en="Maj. Gen. Johnson McMerica" />
-		  <figcaption><span class="lang-he">מייג'ור ג'נרל ג'ונסון מק'מריקה</span><span class="lang-en">Maj. Gen. Johnson McMerica</span></figcaption>
+		  <img src="../johnson-mcmerica.png" class="clickable-img" alt="Maj. Gen. Johnson McMerica" data-caption-he="מייג'ור ג'נרל ג'ונסון מק'מריקה" data-caption-en="Maj. Gen. Johnson McMerica" data-caption-ru="Ген.-майор Джонсон МакМерика" />
+		  <figcaption><span class="lang-he">מייג'ור ג'נרל ג'ונסון מק'מריקה</span><span class="lang-en">Maj. Gen. Johnson McMerica</span><span class="lang-ru">Ген.-майор Джонсон МакМерика</span></figcaption>
 		</figure>
 		<div class="speech-body">
-          <h3>🟦 <span class="lang-he">פקודות מבצע — משימה 2א, ארה״ב</span><span class="lang-en">Operation Orders — Mission 2A, USA</span></h3>
-          <p class="stage"><span class="lang-he">ג&#39;ונסון מק&#39;מריקה בנאום לכוחות בשטח:</span><span class="lang-en block">Johnson McMerica addressing the troops in the field:</span></p>
-          <p><span class="lang-he">גברים!<br />עבודה מצוינת. הנשיא בידינו!<br />ברגע זה, מסוק חילוץ בדרך אלינו ואין כל סימן התנגדות מהמלוכסנים.<br />כמה דקות מפרידות ביננו לבין עוד משימה מוצלחת.</span><span class="lang-en block">Men!<br />Excellent work. The President is in our hands!<br />As we speak, an extraction helicopter is on its way and there is no sign of resistance from the slant-eyes.<br />A few minutes separate us from another successful mission.</span></p>
-          <p class="stage"><span class="lang-he">(המזכירה האישית של ג&#39;ונסון נוגעת בכתפו) סלחו לי רגע... מה? הוא לא רציני!!!<br />(ג&#39;ונסון מכחכח בגרונו)</span><span class="lang-en block">(Johnson&#39;s personal secretary taps him on the shoulder) Excuse me a moment... What? He can&#39;t be serious!!!<br />(Johnson clears his throat)</span></p>
-          <p><span class="lang-he">שינוי בפקודות. אני רוצה להקריא לכולכם את ההודעה האחרונה של הנשיא טראמפ ברשת החברתית שלו “שטות סושיאל”.</span><span class="lang-en block">Change of orders. I want to read you all President Trump&#39;s latest post on his social network, “Nonsense Social”.</span></p>
-          <div class="quote"><span class="lang-he">פטריוטים אמריקאים!<br />האיכרים הצפון קוראנים חשבו שהם יכולים לחטוף את המנהיג של העולם החופשי עם כמה קילשונים ומעדרים?<br />כל העוצמה של השלונג הארוך בעולם הקרוי צבא ארה״ב נחתה עליהם.<br />אין להם חיל אוויר, אין להם חיל ים, אין חי״ר. הכל הושמד.<br />וכדי להוכיח את העוצמה שלנו, החלטתי לערוך את הסיור התיירותי בעיר הציורית שבה אני מתארח עם כוחות הצבא.<br />זה ישאיר לי מספיק זמן עד הערב להגיע למגרש הגולף.<br />תודה על תשומת לבכם לעניין הזה.<br />דונלד ג&#39; טראמפ.<br />נשיא ארה״ב ומנהיג העולם החופשי.</span><span class="lang-en block">American patriots!<br />The North Korean peasants thought they could kidnap the leader of the free world with a few pitchforks and hoes?<br />The full might of the longest schlong in the world, known as the US Army, has landed on them.<br />They have no air force, no navy, no infantry. Everything has been destroyed.<br />And to prove our strength, I&#39;ve decided to take the sightseeing tour of the picturesque town I&#39;m visiting — with the army.<br />That will leave me enough time to make it to the golf course by evening.<br />Thank you for your attention to this matter.<br />Donald J. Trump.<br />President of the USA and Leader of the Free World.</span></div>
-          <p><span class="lang-he">מממ... נראה שהנשיא, ובצדק, חושב שהם זקוקים שם לעוד קצת 6מ״מ של חופש ודמוקרטיה!</span><span class="lang-en block">Hmm... it seems the President rightly thinks they need a little more 6mm of freedom and democracy over there!</span></p>
-          <p class="sign"><span class="lang-he">בשביל 'מריקה! — מייג'ור ג'נרל ג'ונסון מק'מריקה</span><span class="lang-en">For 'Merica! — Major General Johnson McMerica</span></p>
-          <p class="mission"><b><span class="lang-he">משימה ראשית:</span><span class="lang-en">Primary mission:</span></b> <span class="lang-he">הוצאת קונבוי שעובר במסלול ידוע מראש עד לנקודת החילוץ. איבטוח של נקודת החילוץ עד הגעת כוח החילוץ.</span><span class="lang-en block">Run a convoy along a pre-set route to the extraction point. Secure the extraction point until the extraction force arrives.</span></p>
-          <p class="mission"><b><span class="lang-he">משימה משנית:</span><span class="lang-en">Secondary mission:</span></b> <span class="lang-he">ריקון בסמוך לנקודה לפני הגעת הכוח הראשי עם הנשיא.</span><span class="lang-en block">Recon near the point before the main force arrives with the President.</span></p>
+          <h3>🟦 <span class="lang-he">פקודות מבצע — משימה 2א, ארה״ב</span><span class="lang-en">Operation Orders — Mission 2A, USA</span><span class="lang-ru">Боевой приказ — Миссия 2А, США</span></h3>
+          <p class="stage"><span class="lang-he">ג&#39;ונסון מק&#39;מריקה בנאום לכוחות בשטח:</span><span class="lang-en block">Johnson McMerica addressing the troops in the field:</span><span class="lang-ru block">Джонсон МакМерика обращается к войскам на местности:</span></p>
+          <p><span class="lang-he">גברים!<br />עבודה מצוינת. הנשיא בידינו!<br />ברגע זה, מסוק חילוץ בדרך אלינו ואין כל סימן התנגדות מהמלוכסנים.<br />כמה דקות מפרידות ביננו לבין עוד משימה מוצלחת.</span><span class="lang-en block">Men!<br />Excellent work. The President is in our hands!<br />As we speak, an extraction helicopter is on its way and there is no sign of resistance from the slant-eyes.<br />A few minutes separate us from another successful mission.</span><span class="lang-ru block">Бойцы!<br />Отличная работа. Президент у нас в руках!<br />В этот самый момент к нам летит вертолёт эвакуации, и нет никаких признаков сопротивления со стороны узкоглазых.<br />Всего несколько минут отделяют нас от очередной успешной миссии.</span></p>
+          <p class="stage"><span class="lang-he">(המזכירה האישית של ג&#39;ונסון נוגעת בכתפו) סלחו לי רגע... מה? הוא לא רציני!!!<br />(ג&#39;ונסון מכחכח בגרונו)</span><span class="lang-en block">(Johnson&#39;s personal secretary taps him on the shoulder) Excuse me a moment... What? He can&#39;t be serious!!!<br />(Johnson clears his throat)</span><span class="lang-ru block">(Личная секретарша Джонсона касается его плеча) Простите, одну минуту... Что? Он это не всерьёз!!!<br />(Джонсон откашливается)</span></p>
+          <p><span class="lang-he">שינוי בפקודות. אני רוצה להקריא לכולכם את ההודעה האחרונה של הנשיא טראמפ ברשת החברתית שלו “שטות סושיאל”.</span><span class="lang-en block">Change of orders. I want to read you all President Trump&#39;s latest post on his social network, “Nonsense Social”.</span><span class="lang-ru block">Изменение приказа. Я хочу зачитать вам всем последний пост президента Трампа в его социальной сети «Чушь Соушиал».</span></p>
+          <div class="quote"><span class="lang-he">פטריוטים אמריקאים!<br />האיכרים הצפון קוראנים חשבו שהם יכולים לחטוף את המנהיג של העולם החופשי עם כמה קילשונים ומעדרים?<br />כל העוצמה של השלונג הארוך בעולם הקרוי צבא ארה״ב נחתה עליהם.<br />אין להם חיל אוויר, אין להם חיל ים, אין חי״ר. הכל הושמד.<br />וכדי להוכיח את העוצמה שלנו, החלטתי לערוך את הסיור התיירותי בעיר הציורית שבה אני מתארח עם כוחות הצבא.<br />זה ישאיר לי מספיק זמן עד הערב להגיע למגרש הגולף.<br />תודה על תשומת לבכם לעניין הזה.<br />דונלד ג&#39; טראמפ.<br />נשיא ארה״ב ומנהיג העולם החופשי.</span><span class="lang-en block">American patriots!<br />The North Korean peasants thought they could kidnap the leader of the free world with a few pitchforks and hoes?<br />The full might of the longest schlong in the world, known as the US Army, has landed on them.<br />They have no air force, no navy, no infantry. Everything has been destroyed.<br />And to prove our strength, I&#39;ve decided to take the sightseeing tour of the picturesque town I&#39;m visiting — with the army.<br />That will leave me enough time to make it to the golf course by evening.<br />Thank you for your attention to this matter.<br />Donald J. Trump.<br />President of the USA and Leader of the Free World.</span><span class="lang-ru block">Американские патриоты!<br />Северокорейские крестьяне думали, что смогут похитить лидера свободного мира с помощью пары вил и мотыг?<br />Вся мощь самого длинного шланга в мире, именуемого армией США, обрушилась на них.<br />У них нет ВВС, нет флота, нет пехоты. Всё уничтожено.<br />И чтобы доказать нашу мощь, я решил устроить экскурсию по живописному городку, где я гощу, — вместе с армией.<br />Это оставит мне достаточно времени, чтобы к вечеру успеть на поле для гольфа.<br />Спасибо за внимание к этому вопросу.<br />Дональд Дж. Трамп.<br />Президент США и лидер свободного мира.</span></div>
+          <p><span class="lang-he">מממ... נראה שהנשיא, ובצדק, חושב שהם זקוקים שם לעוד קצת 6מ״מ של חופש ודמוקרטיה!</span><span class="lang-en block">Hmm... it seems the President rightly thinks they need a little more 6mm of freedom and democracy over there!</span><span class="lang-ru block">Хмм... похоже, президент справедливо считает, что им там не хватает ещё немного 6 мм свободы и демократии!</span></p>
+          <p class="sign"><span class="lang-he">בשביל 'מריקה! — מייג'ור ג'נרל ג'ונסון מק'מריקה</span><span class="lang-en">For 'Merica! — Major General Johnson McMerica</span><span class="lang-ru">За Мерику! — Генерал-майор Джонсон МакМерика</span></p>
+          <p class="mission"><b><span class="lang-he">משימה ראשית:</span><span class="lang-en">Primary mission:</span><span class="lang-ru">Основная задача:</span></b> <span class="lang-he">הוצאת קונבוי שעובר במסלול ידוע מראש עד לנקודת החילוץ. איבטוח של נקודת החילוץ עד הגעת כוח החילוץ.</span><span class="lang-en block">Run a convoy along a pre-set route to the extraction point. Secure the extraction point until the extraction force arrives.</span><span class="lang-ru block">Провести конвой по заранее известному маршруту до точки эвакуации. Удерживать точку эвакуации до прибытия сил эвакуации.</span></p>
+          <p class="mission"><b><span class="lang-he">משימה משנית:</span><span class="lang-en">Secondary mission:</span><span class="lang-ru">Второстепенная задача:</span></b> <span class="lang-he">ריקון בסמוך לנקודה לפני הגעת הכוח הראשי עם הנשיא.</span><span class="lang-en block">Recon near the point before the main force arrives with the President.</span><span class="lang-ru block">Разведка вблизи точки до прибытия основных сил с президентом.</span></p>
         </div>
 	  </div>
 	</section>
 
 	<section id="rules">
-	  <h2 class="sec-title"><span class="num">2</span> <span class="lang-he">חוקי הראונד</span><span class="lang-en">Round Rules</span></h2>
+	  <h2 class="sec-title"><span class="num">2</span> <span class="lang-he">חוקי הראונד</span><span class="lang-en">Round Rules</span><span class="lang-ru">Правила раунда</span></h2>
 	  <div class="round">
-		<h3>🟦 <span class="lang-he">ראונד 2א — סיבוב הניצחון</span><span class="lang-en">Round 2A — The Victory Lap</span></h3>
+		<h3>🟦 <span class="lang-he">ראונד 2א — סיבוב הניצחון</span><span class="lang-en">Round 2A — The Victory Lap</span><span class="lang-ru">Раунд 2А — Круг почёта</span></h3>
 		<ul>
-          <li><span class="lang-he">במקום חילוץ מיידי, טראמפ החליט שהוא רוצה לעשות סיבוב ניצחון בשטח.</span><span class="lang-en">Instead of an immediate extraction, Trump has decided he wants a victory lap around the field.</span></li>
-          <li><span class="lang-he">חובה מינימום 15 איש בקונבוי שמלווה את טראמפ.</span><span class="lang-en">A minimum of 15 people must escort Trump in the convoy.</span></li>
-          <li><span class="lang-he">טראמפ יכול לדרוש יותר מלווים בכל שלב.</span><span class="lang-en">Trump may demand more escorts at any point.</span></li>
-          <li><span class="lang-he">טראמפ יעזור לכם במידה ואתם תקועים.</span><span class="lang-en">Trump will help you if you get stuck.</span></li>
-          <li><span class="lang-he">הצפון קוריאנים מנצחים אם הם נוגעים בטראמפ — אל תתנו להם להתקרב.</span><span class="lang-en">North Korea wins if they touch Trump — do not let them get close.</span></li>
+          <li><span class="lang-he">במקום חילוץ מיידי, טראמפ החליט שהוא רוצה לעשות סיבוב ניצחון בשטח.</span><span class="lang-en">Instead of an immediate extraction, Trump has decided he wants a victory lap around the field.</span><span class="lang-ru">Вместо немедленной эвакуации Трамп решил, что хочет проехать по полигону кругом почёта.</span></li>
+          <li><span class="lang-he">חובה מינימום 15 איש בקונבוי שמלווה את טראמפ.</span><span class="lang-en">A minimum of 15 people must escort Trump in the convoy.</span><span class="lang-ru">Трампа в конвое обязаны сопровождать минимум 15 человек.</span></li>
+          <li><span class="lang-he">טראמפ יכול לדרוש יותר מלווים בכל שלב.</span><span class="lang-en">Trump may demand more escorts at any point.</span><span class="lang-ru">Трамп может в любой момент потребовать больше сопровождающих.</span></li>
+          <li><span class="lang-he">טראמפ יעזור לכם במידה ואתם תקועים.</span><span class="lang-en">Trump will help you if you get stuck.</span><span class="lang-ru">Трамп поможет вам, если вы застрянете.</span></li>
+          <li><span class="lang-he">הצפון קוריאנים מנצחים אם הם נוגעים בטראמפ — אל תתנו להם להתקרב.</span><span class="lang-en">North Korea wins if they touch Trump — do not let them get close.</span><span class="lang-ru">Северная Корея побеждает, если коснётся Трампа — не подпускайте их близко.</span></li>
 		</ul>
 
 	  </div>
@@ -524,18 +535,24 @@
   <script>
     (function () {
       var root = document.documentElement;
-      var btn = document.getElementById('langToggle');
+      var btns = document.querySelectorAll('#langSwitch button');
 
-      function apply(en) {
-        document.body.classList.toggle('en', en);
-        root.setAttribute('lang', en ? 'en' : 'he');
-        root.setAttribute('dir', en ? 'ltr' : 'rtl');
-        updateLightboxCaption();
-      }
+	  function apply(lang) {
+		if (['he', 'en', 'ru'].indexOf(lang) < 0) lang = 'he';
+		document.body.classList.toggle('en', lang === 'en');
+		document.body.classList.toggle('ru', lang === 'ru');
+		root.setAttribute('lang', lang);
+		root.setAttribute('dir', lang === 'he' ? 'rtl' : 'ltr');
+		for (var i = 0; i < btns.length; i++) {
+		  btns[i].classList.toggle('active', btns[i].getAttribute('data-lang') === lang);
+		}
+		try { localStorage.setItem('siteLang', lang); } catch (e) {}
+		updateLightboxCaption();
+	  }
 
-      btn.addEventListener('click', function () {
-        apply(!document.body.classList.contains('en'));
-      });
+	  for (var i = 0; i < btns.length; i++) {
+		btns[i].addEventListener('click', function () { apply(this.getAttribute('data-lang')); });
+	  }
 
       // Lightbox
       var lightbox = document.getElementById('lightbox');
@@ -546,10 +563,8 @@
 
       function updateLightboxCaption() {
         if (!currentTrigger) return;
-        var en = document.body.classList.contains('en');
-        lbCaption.textContent = en
-          ? currentTrigger.getAttribute('data-caption-en')
-          : currentTrigger.getAttribute('data-caption-he');
+        var lang = document.body.classList.contains('ru') ? 'ru' : (document.body.classList.contains('en') ? 'en' : 'he');
+		lbCaption.textContent = currentTrigger.getAttribute('data-caption-' + lang);
       }
 
       function openLightbox(img) {
@@ -575,7 +590,9 @@
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') closeLightbox();
       });
-	})();
+	  var saved = null; try { saved = localStorage.getItem('siteLang'); } catch (e) {}
+      apply(saved || 'he');
+    })();
   </script>
 
 </body>

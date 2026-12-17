@@ -382,6 +382,16 @@
   body.en .lang-he { display: none !important; }
   body.en .lang-en { display: inline !important; }
   body.en .lang-en.block { display: block !important; }
+  .lang-ru { display: none !important; }
+  body.ru .lang-he { display: none !important; }
+  body.ru .lang-ru { display: inline !important; }
+  body.ru .lang-ru.block { display: block !important; }
+  .lang-toggle button {
+	font: inherit; letter-spacing: inherit; text-transform: inherit;
+	background: transparent; color: var(--paper); border: 0; border-radius: 5px;
+	padding: 2px 8px; cursor: pointer;
+  }
+  .lang-toggle button.active { background: var(--gold); color: var(--ink-900); }
 
   .lang-toggle {
     position: fixed; top: 16px; inset-inline-end: 16px; z-index: 1000;
@@ -460,49 +470,50 @@
 </head>
 <body>
 
-  <button id="langToggle" class="lang-toggle" type="button" aria-label="Toggle language">
-	<span class="lang-he">EN · English</span>
-	<span class="lang-en">HE · עברית</span>
-  </button>
+  <div id="langSwitch" class="lang-toggle" role="group" aria-label="Language">
+	<button type="button" data-lang="he">×¢×‘</button>
+	<button type="button" data-lang="en">EN</button>
+	<button type="button" data-lang="ru">RU</button>
+  </div>
 
   <header class="hero">
 	<div class="brigade stencil">NATO Eyes Only</div>
 	<h1>Penetrating Enemy Lines</h1>
 	<div class="sub-he">
-	  <span class="lang-he">ראונד 2ב · הסתערות על המבצר</span><span class="lang-en">Round 2B · Storming the Fortress</span>
+	  <span class="lang-he">ראונד 2ב · הסתערות על המבצר</span><span class="lang-en">Round 2B · Storming the Fortress</span><span class="lang-ru">Раунд 2Б · Штурм крепости</span>
 	</div>
-	<div class="classified"><span class="lang-he">סודי ביותר · כוח נאטו</span><span class="lang-en">Top Secret · NATO</span></div>
+	<div class="classified"><span class="lang-he">סודי ביותר · כוח נאטו</span><span class="lang-en">Top Secret · NATO</span><span class="lang-ru">Совершенно секретно · НАТО</span></div>
   </header>
 
   <main class="wrap">
 
 	<section id="speech">
-	  <h2 class="sec-title"><span class="num">1</span> <span class="lang-he">פקודות המפקד</span><span class="lang-en">Commander's Orders</span></h2>
+	  <h2 class="sec-title"><span class="num">1</span> <span class="lang-he">פקודות המפקד</span><span class="lang-en">Commander's Orders</span><span class="lang-ru">Приказ командира</span></h2>
 	  <div class="speech us">
 		<figure class="portrait">
-		  <img src="../johnson-mcmerica.png" class="clickable-img" alt="Maj. Gen. Johnson McMerica" data-caption-he="מייג'ור ג'נרל ג'ונסון מק'מריקה" data-caption-en="Maj. Gen. Johnson McMerica" />
-		  <figcaption><span class="lang-he">מייג'ור ג'נרל ג'ונסון מק'מריקה</span><span class="lang-en">Maj. Gen. Johnson McMerica</span></figcaption>
+		  <img src="../johnson-mcmerica.png" class="clickable-img" alt="Maj. Gen. Johnson McMerica" data-caption-he="מייג'ור ג'נרל ג'ונסון מק'מריקה" data-caption-en="Maj. Gen. Johnson McMerica" data-caption-ru="Ген.-майор Джонсон МакМерика" />
+		  <figcaption><span class="lang-he">מייג'ור ג'נרל ג'ונסון מק'מריקה</span><span class="lang-en">Maj. Gen. Johnson McMerica</span><span class="lang-ru">Ген.-майор Джонсон МакМерика</span></figcaption>
 		</figure>
 		<div class="speech-body">
-          <h3>🟦 <span class="lang-he">פקודות מבצע — משימה 2ב, ארה״ב</span><span class="lang-en">Operation Orders — Mission 2B, USA</span></h3>
-          <p><span class="lang-he">גיבורים!<br />המלוכסנים הגיעו לנשיא לפנינו.<br />למזלנו, הם לא טרחו לבצע חיפושים עליו והוא הצליח לרשום מסר ברשת החברתית שלו “שטות סושיאל”.<br />המסר מהנשיא כפי שפורסם:</span><span class="lang-en block">Heroes!<br />The slant-eyes got to the President before us.<br />Luckily, they didn&#39;t bother to search him, and he managed to post a message on his social network, “Nonsense Social”.<br />The President&#39;s message, as posted:</span></p>
-          <div class="quote"><span class="lang-he">פטריוטים אמריקאים!<br />האיכרים הצפון קוראנים חשבו שהם יכולים לחטוף את המנהיג של העולם החופשי עם כמה קילשונים ומעדרים?<br />כל העוצמה של השלונג הארוך בעולם הקרוי צבא ארה״ב תנחת עליהם.<br />אין להם חיל אוויר, אין להם חיל ים, אין חי״ר. הכל הושמד.<br />וכדי להוכיח את העוצמה שלנו, החלטתי להתארח מיוזמתי אצל הגנרל הצפון קוראני נו פארק אינג לכמה שעות.<br />בכל זאת, היה בא לי לנשנש איזה קימצ&#39;י טוב.<br />כעת, כוחותיו כבר בדרך לכאן ללוות אותי חזרה לוושינגטון.<br />זה ישאיר לי מספיק זמן עד הערב להגיע למגרש הגולף.<br />תודה על תשומת לבכם לעניין הזה.<br />דונלד ג&#39; טראמפ.<br />נשיא ארה״ב ומנהיג העולם החופשי.</span><span class="lang-en block">American patriots!<br />The North Korean peasants thought they could kidnap the leader of the free world with a few pitchforks and hoes?<br />The full might of the longest schlong in the world, known as the US Army, will land on them.<br />They have no air force, no navy, no infantry. Everything has been destroyed.<br />And to prove our strength, I&#39;ve decided, on my own initiative, to be the guest of North Korean General No Park Ing for a few hours.<br />After all, I was in the mood to snack on some good kimchi.<br />Now his forces are already on their way here to escort me back to Washington.<br />That will leave me enough time to make it to the golf course by evening.<br />Thank you for your attention to this matter.<br />Donald J. Trump.<br />President of the USA and Leader of the Free World.</span></div>
-          <p><span class="lang-he">למזלנו, עם שידור המסר הזה, הצלחנו לאכן את מיקום הנשיא — המפקדה הקדמית של המלוכסנים.<br />לא יודע מה איתכם, אבל לי נראה שהם זקוקים שם לעוד קצת 6מ״מ של חופש ודמוקרטיה!</span><span class="lang-en block">Luckily, when that message went out, we managed to locate the President — at the slant-eyes&#39; forward HQ.<br />I don&#39;t know about you, but it looks to me like they need a little more 6mm of freedom and democracy over there!</span></p>
-          <p class="sign"><span class="lang-he">בשביל 'מריקה! — מייג'ור ג'נרל ג'ונסון מק'מריקה</span><span class="lang-en">For 'Merica! — Major General Johnson McMerica</span></p>
-          <p class="mission"><b><span class="lang-he">משימה ראשית:</span><span class="lang-en">Primary mission:</span></b> <span class="lang-he">השתלטות על מבני המפקדה של הצפון קוריאנים לפני שהם מצליחים למלכד אותם.</span><span class="lang-en block">Take over the North Korean HQ buildings before they manage to booby-trap them.</span></p>
-          <p class="mission"><b><span class="lang-he">משימה משנית:</span><span class="lang-en">Secondary mission:</span></b> <span class="lang-he">קבלת מודיעין על מקום הימצאו של הנשיא.</span><span class="lang-en block">Obtain intel on the President&#39;s whereabouts.</span></p>
+          <h3>🟦 <span class="lang-he">פקודות מבצע — משימה 2ב, ארה״ב</span><span class="lang-en">Operation Orders — Mission 2B, USA</span><span class="lang-ru">Боевой приказ — Миссия 2Б, США</span></h3>
+          <p><span class="lang-he">גיבורים!<br />המלוכסנים הגיעו לנשיא לפנינו.<br />למזלנו, הם לא טרחו לבצע חיפושים עליו והוא הצליח לרשום מסר ברשת החברתית שלו “שטות סושיאל”.<br />המסר מהנשיא כפי שפורסם:</span><span class="lang-en block">Heroes!<br />The slant-eyes got to the President before us.<br />Luckily, they didn&#39;t bother to search him, and he managed to post a message on his social network, “Nonsense Social”.<br />The President&#39;s message, as posted:</span><span class="lang-ru block">Герои!<br />Узкоглазые добрались до президента раньше нас.<br />К счастью, они не удосужились его обыскать, и ему удалось написать пост в своей социальной сети «Чушь Соушиал».<br />Послание президента в том виде, в каком оно было опубликовано:</span></p>
+          <div class="quote"><span class="lang-he">פטריוטים אמריקאים!<br />האיכרים הצפון קוראנים חשבו שהם יכולים לחטוף את המנהיג של העולם החופשי עם כמה קילשונים ומעדרים?<br />כל העוצמה של השלונג הארוך בעולם הקרוי צבא ארה״ב תנחת עליהם.<br />אין להם חיל אוויר, אין להם חיל ים, אין חי״ר. הכל הושמד.<br />וכדי להוכיח את העוצמה שלנו, החלטתי להתארח מיוזמתי אצל הגנרל הצפון קוראני נו פארק אינג לכמה שעות.<br />בכל זאת, היה בא לי לנשנש איזה קימצ&#39;י טוב.<br />כעת, כוחותיו כבר בדרך לכאן ללוות אותי חזרה לוושינגטון.<br />זה ישאיר לי מספיק זמן עד הערב להגיע למגרש הגולף.<br />תודה על תשומת לבכם לעניין הזה.<br />דונלד ג&#39; טראמפ.<br />נשיא ארה״ב ומנהיג העולם החופשי.</span><span class="lang-en block">American patriots!<br />The North Korean peasants thought they could kidnap the leader of the free world with a few pitchforks and hoes?<br />The full might of the longest schlong in the world, known as the US Army, will land on them.<br />They have no air force, no navy, no infantry. Everything has been destroyed.<br />And to prove our strength, I&#39;ve decided, on my own initiative, to be the guest of North Korean General No Park Ing for a few hours.<br />After all, I was in the mood to snack on some good kimchi.<br />Now his forces are already on their way here to escort me back to Washington.<br />That will leave me enough time to make it to the golf course by evening.<br />Thank you for your attention to this matter.<br />Donald J. Trump.<br />President of the USA and Leader of the Free World.</span><span class="lang-ru block">Американские патриоты!<br />Северокорейские крестьяне думали, что смогут похитить лидера свободного мира с помощью пары вил и мотыг?<br />Вся мощь самого длинного шланга в мире, именуемого армией США, обрушится на них.<br />У них нет ВВС, нет флота, нет пехоты. Всё уничтожено.<br />И чтобы доказать нашу мощь, я решил по собственной инициативе погостить несколько часов у северокорейского генерала Но Парк Инга.<br />Всё-таки мне захотелось перекусить хорошим кимчи.<br />Сейчас его силы уже направляются сюда, чтобы сопроводить меня обратно в Вашингтон.<br />Это оставит мне достаточно времени, чтобы к вечеру успеть на поле для гольфа.<br />Спасибо за внимание к этому вопросу.<br />Дональд Дж. Трамп.<br />Президент США и лидер свободного мира.</span></div>
+          <p><span class="lang-he">למזלנו, עם שידור המסר הזה, הצלחנו לאכן את מיקום הנשיא — המפקדה הקדמית של המלוכסנים.<br />לא יודע מה איתכם, אבל לי נראה שהם זקוקים שם לעוד קצת 6מ״מ של חופש ודמוקרטיה!</span><span class="lang-en block">Luckily, when that message went out, we managed to locate the President — at the slant-eyes&#39; forward HQ.<br />I don&#39;t know about you, but it looks to me like they need a little more 6mm of freedom and democracy over there!</span><span class="lang-ru block">К счастью, когда это сообщение вышло в эфир, нам удалось определить местонахождение президента — передовой штаб узкоглазых.<br />Не знаю, как вам, а мне кажется, что им там не хватает ещё немного 6 мм свободы и демократии!</span></p>
+          <p class="sign"><span class="lang-he">בשביל 'מריקה! — מייג'ור ג'נרל ג'ונסון מק'מריקה</span><span class="lang-en">For 'Merica! — Major General Johnson McMerica</span><span class="lang-ru">За Мерику! — Генерал-майор Джонсон МакМерика</span></p>
+          <p class="mission"><b><span class="lang-he">משימה ראשית:</span><span class="lang-en">Primary mission:</span><span class="lang-ru">Основная задача:</span></b> <span class="lang-he">השתלטות על מבני המפקדה של הצפון קוריאנים לפני שהם מצליחים למלכד אותם.</span><span class="lang-en block">Take over the North Korean HQ buildings before they manage to booby-trap them.</span><span class="lang-ru block">Захватить здания северокорейского штаба, прежде чем они успеют их заминировать.</span></p>
+          <p class="mission"><b><span class="lang-he">משימה משנית:</span><span class="lang-en">Secondary mission:</span><span class="lang-ru">Второстепенная задача:</span></b> <span class="lang-he">קבלת מודיעין על מקום הימצאו של הנשיא.</span><span class="lang-en block">Obtain intel on the President&#39;s whereabouts.</span><span class="lang-ru block">Получить разведданные о местонахождении президента.</span></p>
         </div>
 	  </div>
 	</section>
 
 	<section id="rules">
-	  <h2 class="sec-title"><span class="num">2</span> <span class="lang-he">חוקי הראונד</span><span class="lang-en">Round Rules</span></h2>
+	  <h2 class="sec-title"><span class="num">2</span> <span class="lang-he">חוקי הראונד</span><span class="lang-en">Round Rules</span><span class="lang-ru">Правила раунда</span></h2>
 	  <div class="round">
-		<h3>🟦 <span class="lang-he">ראונד 2ב — הסתערות על המבצר</span><span class="lang-en">Round 2B — Storming the Fortress</span></h3>
+		<h3>🟦 <span class="lang-he">ראונד 2ב — הסתערות על המבצר</span><span class="lang-en">Round 2B — Storming the Fortress</span><span class="lang-ru">Раунд 2Б — Штурм крепости</span></h3>
 		<ul>
-          <li><span class="lang-he">הצפון קוריאנים ביצרו את כל המבנים.</span><span class="lang-en">North Korea has fortified all the buildings.</span></li>
-          <li><span class="lang-he">באחד המבנים נמצא הפרופ "הראשי" — עליכם לאתר אותו.</span><span class="lang-en">The "main" prop is in one of the buildings — you must find it.</span></li>
-          <li><span class="lang-he">צפו להתנגדות כבדה — המטרה שלהם היא לדלל את הכוחות שלכם.</span><span class="lang-en">Expect heavy resistance — their aim is to wear your forces down.</span></li>
+          <li><span class="lang-he">הצפון קוריאנים ביצרו את כל המבנים.</span><span class="lang-en">North Korea has fortified all the buildings.</span><span class="lang-ru">Северная Корея укрепила все здания.</span></li>
+          <li><span class="lang-he">באחד המבנים נמצא הפרופ "הראשי" — עליכם לאתר אותו.</span><span class="lang-en">The "main" prop is in one of the buildings — you must find it.</span><span class="lang-ru">«Главный» реквизит находится в одном из зданий — вы должны его найти.</span></li>
+          <li><span class="lang-he">צפו להתנגדות כבדה — המטרה שלהם היא לדלל את הכוחות שלכם.</span><span class="lang-en">Expect heavy resistance — their aim is to wear your forces down.</span><span class="lang-ru">Ожидайте сильного сопротивления — их цель измотать ваши силы.</span></li>
 		</ul>
 
 	  </div>
@@ -519,18 +530,24 @@
   <script>
     (function () {
       var root = document.documentElement;
-      var btn = document.getElementById('langToggle');
+      var btns = document.querySelectorAll('#langSwitch button');
 
-      function apply(en) {
-        document.body.classList.toggle('en', en);
-        root.setAttribute('lang', en ? 'en' : 'he');
-        root.setAttribute('dir', en ? 'ltr' : 'rtl');
-        updateLightboxCaption();
-      }
+	  function apply(lang) {
+		if (['he', 'en', 'ru'].indexOf(lang) < 0) lang = 'he';
+		document.body.classList.toggle('en', lang === 'en');
+		document.body.classList.toggle('ru', lang === 'ru');
+		root.setAttribute('lang', lang);
+		root.setAttribute('dir', lang === 'he' ? 'rtl' : 'ltr');
+		for (var i = 0; i < btns.length; i++) {
+		  btns[i].classList.toggle('active', btns[i].getAttribute('data-lang') === lang);
+		}
+		try { localStorage.setItem('siteLang', lang); } catch (e) {}
+		updateLightboxCaption();
+	  }
 
-      btn.addEventListener('click', function () {
-        apply(!document.body.classList.contains('en'));
-      });
+	  for (var i = 0; i < btns.length; i++) {
+		btns[i].addEventListener('click', function () { apply(this.getAttribute('data-lang')); });
+	  }
 
       // Lightbox
       var lightbox = document.getElementById('lightbox');
@@ -541,10 +558,8 @@
 
       function updateLightboxCaption() {
         if (!currentTrigger) return;
-        var en = document.body.classList.contains('en');
-        lbCaption.textContent = en
-          ? currentTrigger.getAttribute('data-caption-en')
-          : currentTrigger.getAttribute('data-caption-he');
+        var lang = document.body.classList.contains('ru') ? 'ru' : (document.body.classList.contains('en') ? 'en' : 'he');
+		lbCaption.textContent = currentTrigger.getAttribute('data-caption-' + lang);
       }
 
       function openLightbox(img) {
@@ -570,7 +585,9 @@
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') closeLightbox();
       });
-	})();
+	  var saved = null; try { saved = localStorage.getItem('siteLang'); } catch (e) {}
+      apply(saved || 'he');
+    })();
   </script>
 
 </body>

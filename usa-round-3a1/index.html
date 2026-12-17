@@ -382,6 +382,16 @@
   body.en .lang-he { display: none !important; }
   body.en .lang-en { display: inline !important; }
   body.en .lang-en.block { display: block !important; }
+  .lang-ru { display: none !important; }
+  body.ru .lang-he { display: none !important; }
+  body.ru .lang-ru { display: inline !important; }
+  body.ru .lang-ru.block { display: block !important; }
+  .lang-toggle button {
+	font: inherit; letter-spacing: inherit; text-transform: inherit;
+	background: transparent; color: var(--paper); border: 0; border-radius: 5px;
+	padding: 2px 8px; cursor: pointer;
+  }
+  .lang-toggle button.active { background: var(--gold); color: var(--ink-900); }
 
   .lang-toggle {
     position: fixed; top: 16px; inset-inline-end: 16px; z-index: 1000;
@@ -460,49 +470,50 @@
 </head>
 <body>
 
-  <button id="langToggle" class="lang-toggle" type="button" aria-label="Toggle language">
-	<span class="lang-he">EN · English</span>
-	<span class="lang-en">HE · עברית</span>
-  </button>
+  <div id="langSwitch" class="lang-toggle" role="group" aria-label="Language">
+	<button type="button" data-lang="he">×¢×‘</button>
+	<button type="button" data-lang="en">EN</button>
+	<button type="button" data-lang="ru">RU</button>
+  </div>
 
   <header class="hero">
 	<div class="brigade stencil">NATO Eyes Only</div>
 	<h1>Penetrating Enemy Lines</h1>
 	<div class="sub-he">
-	  <span class="lang-he">ראונד 3א1 · שיירת האויב</span><span class="lang-en">Round 3A-1 · The Enemy Convoy</span>
+	  <span class="lang-he">ראונד 3א1 · שיירת האויב</span><span class="lang-en">Round 3A-1 · The Enemy Convoy</span><span class="lang-ru">Раунд 3А-1 · Вражеский конвой</span>
 	</div>
-	<div class="classified"><span class="lang-he">סודי ביותר · כוח נאטו</span><span class="lang-en">Top Secret · NATO</span></div>
+	<div class="classified"><span class="lang-he">סודי ביותר · כוח נאטו</span><span class="lang-en">Top Secret · NATO</span><span class="lang-ru">Совершенно секретно · НАТО</span></div>
   </header>
 
   <main class="wrap">
 
 	<section id="speech">
-	  <h2 class="sec-title"><span class="num">1</span> <span class="lang-he">פקודות המפקד</span><span class="lang-en">Commander's Orders</span></h2>
+	  <h2 class="sec-title"><span class="num">1</span> <span class="lang-he">פקודות המפקד</span><span class="lang-en">Commander's Orders</span><span class="lang-ru">Приказ командира</span></h2>
 	  <div class="speech us">
 		<figure class="portrait">
-		  <img src="../johnson-mcmerica.png" class="clickable-img" alt="Maj. Gen. Johnson McMerica" data-caption-he="מייג'ור ג'נרל ג'ונסון מק'מריקה" data-caption-en="Maj. Gen. Johnson McMerica" />
-		  <figcaption><span class="lang-he">מייג'ור ג'נרל ג'ונסון מק'מריקה</span><span class="lang-en">Maj. Gen. Johnson McMerica</span></figcaption>
+		  <img src="../johnson-mcmerica.png" class="clickable-img" alt="Maj. Gen. Johnson McMerica" data-caption-he="מייג'ור ג'נרל ג'ונסון מק'מריקה" data-caption-en="Maj. Gen. Johnson McMerica" data-caption-ru="Ген.-майор Джонсон МакМерика" />
+		  <figcaption><span class="lang-he">מייג'ור ג'נרל ג'ונסון מק'מריקה</span><span class="lang-en">Maj. Gen. Johnson McMerica</span><span class="lang-ru">Ген.-майор Джонсон МакМерика</span></figcaption>
 		</figure>
 		<div class="speech-body">
-          <h3>🟦 <span class="lang-he">פקודות מבצע — משימה 3א1, ארה״ב</span><span class="lang-en">Operation Orders — Mission 3A1, USA</span></h3>
-          <p><span class="lang-he">בחורות עם חצאית!<br />נפלנו למלכודת של המלוכסנים, אבל למזלנו הם ממשיכים להיות זחוחים ונתנו לנשיא לצייץ שוב ב“שטות סושיאל”:</span><span class="lang-en block">Girls in skirts!<br />We fell into the slant-eyes&#39; trap, but luckily they&#39;re still smug and let the President post again on “Nonsense Social”:</span></p>
-          <div class="quote"><span class="lang-he">בצער רב וביגון קודר אני נאלץ להודיע שמשחק הגולף שהיה מתוכנן להערב יתבטל.<br />שכחתי לגמרי, אבל אני מוזמן לארוחת ערב חגיגית אצל קימוש בארמון בפיונגיאנג.<br />סורי אילון, זאק, ג&#39;נסן. נשחק בהזדמנות אחרת כשיהיה לי זמן פנוי מעיסוקיי הנשיאותיים החשובים. מחר.<br />נ.ב, ג&#39;נסן, אם אתה מחפש מה לעשות הערב במקום הגולף, לקים יש מישהי מבית טוב בפיונגיאנג להכיר לך. צור קשר, יא אח.<br />תודה על תשומת לבכם לעניין הזה.<br />דונלד ג&#39; טראמפ.<br />נשיא ארה״ב ומנהיג העולם החופשי.</span><span class="lang-en block">With great sorrow and deep grief I must announce that tonight&#39;s planned golf game is cancelled.<br />I completely forgot, but I&#39;m invited to a festive dinner at Kimmy&#39;s palace in Pyongyang.<br />Sorry Elon, Zuck, Jensen. We&#39;ll play another time when I&#39;m free from my important presidential duties. Tomorrow.<br />P.S. Jensen, if you&#39;re looking for something to do tonight instead of golf, Kim has a girl from a good family in Pyongyang to introduce you to. Get in touch, bro.<br />Thank you for your attention to this matter.<br />Donald J. Trump.<br />President of the USA and Leader of the Free World.</span></div>
-          <p><span class="lang-he">זוהי ההזדמנות האחרונה שלנו להגיע לנשיא.<br />חייבים לעצור את המלוכסנים בכל מחיר.</span><span class="lang-en block">This is our last chance to reach the President.<br />We must stop the slant-eyes at all costs.</span></p>
-          <p class="sign"><span class="lang-he">בשביל 'מריקה! — מייג'ור ג'נרל ג'ונסון מק'מריקה</span><span class="lang-en">For 'Merica! — Major General Johnson McMerica</span></p>
-          <p class="mission"><b><span class="lang-he">משימה ראשית:</span><span class="lang-en">Primary mission:</span></b> <span class="lang-he">הצפון קוריאנים מנסים להבריח את הנשיא והמסמך הסודי חזרה לצפון קוריאה. המטרה: למנוע מהקונבוי להגיע לנקודת החילוץ ולסכל את ההברחה.</span><span class="lang-en block">The North Koreans are trying to smuggle the President and the secret document back to North Korea. Objective: stop the convoy from reaching the extraction point and foil the smuggling.</span></p>
-          <p class="mission"><b><span class="lang-he">משימה משנית:</span><span class="lang-en">Secondary mission:</span></b> <span class="lang-he">להשיג מודיעין ממוקד על מיקום נקודת חציית הגבול בטרם הגעת הקונבוי לשם.</span><span class="lang-en block">Obtain precise intel on the border-crossing point&#39;s location before the convoy gets there.</span></p>
+          <h3>🟦 <span class="lang-he">פקודות מבצע — משימה 3א1, ארה״ב</span><span class="lang-en">Operation Orders — Mission 3A1, USA</span><span class="lang-ru">Боевой приказ — Миссия 3А1, США</span></h3>
+          <p><span class="lang-he">בחורות עם חצאית!<br />נפלנו למלכודת של המלוכסנים, אבל למזלנו הם ממשיכים להיות זחוחים ונתנו לנשיא לצייץ שוב ב“שטות סושיאל”:</span><span class="lang-en block">Girls in skirts!<br />We fell into the slant-eyes&#39; trap, but luckily they&#39;re still smug and let the President post again on “Nonsense Social”:</span><span class="lang-ru block">Девочки в юбочках!<br />Мы попали в ловушку узкоглазых, но, к счастью, они по-прежнему самодовольны и снова позволили президенту написать в «Чушь Соушиал»:</span></p>
+          <div class="quote"><span class="lang-he">בצער רב וביגון קודר אני נאלץ להודיע שמשחק הגולף שהיה מתוכנן להערב יתבטל.<br />שכחתי לגמרי, אבל אני מוזמן לארוחת ערב חגיגית אצל קימוש בארמון בפיונגיאנג.<br />סורי אילון, זאק, ג&#39;נסן. נשחק בהזדמנות אחרת כשיהיה לי זמן פנוי מעיסוקיי הנשיאותיים החשובים. מחר.<br />נ.ב, ג&#39;נסן, אם אתה מחפש מה לעשות הערב במקום הגולף, לקים יש מישהי מבית טוב בפיונגיאנג להכיר לך. צור קשר, יא אח.<br />תודה על תשומת לבכם לעניין הזה.<br />דונלד ג&#39; טראמפ.<br />נשיא ארה״ב ומנהיג העולם החופשי.</span><span class="lang-en block">With great sorrow and deep grief I must announce that tonight&#39;s planned golf game is cancelled.<br />I completely forgot, but I&#39;m invited to a festive dinner at Kimmy&#39;s palace in Pyongyang.<br />Sorry Elon, Zuck, Jensen. We&#39;ll play another time when I&#39;m free from my important presidential duties. Tomorrow.<br />P.S. Jensen, if you&#39;re looking for something to do tonight instead of golf, Kim has a girl from a good family in Pyongyang to introduce you to. Get in touch, bro.<br />Thank you for your attention to this matter.<br />Donald J. Trump.<br />President of the USA and Leader of the Free World.</span><span class="lang-ru block">С великой скорбью и глубокой печалью вынужден сообщить, что запланированная на сегодняшний вечер партия в гольф отменяется.<br />Совсем забыл, но я приглашён на праздничный ужин к Кимуле во дворец в Пхеньяне.<br />Сорри, Илон, Цук, Дженсен. Сыграем в другой раз, когда у меня будет время, свободное от важных президентских дел. Завтра.<br />P.S. Дженсен, если ищешь, чем заняться сегодня вечером вместо гольфа, у Кима есть девушка из хорошей семьи в Пхеньяне, с которой он хочет тебя познакомить. Свяжись, бро.<br />Спасибо за внимание к этому вопросу.<br />Дональд Дж. Трамп.<br />Президент США и лидер свободного мира.</span></div>
+          <p><span class="lang-he">זוהי ההזדמנות האחרונה שלנו להגיע לנשיא.<br />חייבים לעצור את המלוכסנים בכל מחיר.</span><span class="lang-en block">This is our last chance to reach the President.<br />We must stop the slant-eyes at all costs.</span><span class="lang-ru block">Это наш последний шанс добраться до президента.<br />Мы должны остановить узкоглазых любой ценой.</span></p>
+          <p class="sign"><span class="lang-he">בשביל 'מריקה! — מייג'ור ג'נרל ג'ונסון מק'מריקה</span><span class="lang-en">For 'Merica! — Major General Johnson McMerica</span><span class="lang-ru">За Мерику! — Генерал-майор Джонсон МакМерика</span></p>
+          <p class="mission"><b><span class="lang-he">משימה ראשית:</span><span class="lang-en">Primary mission:</span><span class="lang-ru">Основная задача:</span></b> <span class="lang-he">הצפון קוריאנים מנסים להבריח את הנשיא והמסמך הסודי חזרה לצפון קוריאה. המטרה: למנוע מהקונבוי להגיע לנקודת החילוץ ולסכל את ההברחה.</span><span class="lang-en block">The North Koreans are trying to smuggle the President and the secret document back to North Korea. Objective: stop the convoy from reaching the extraction point and foil the smuggling.</span><span class="lang-ru block">Северокорейцы пытаются тайно вывезти президента и секретный документ обратно в Северную Корею. Цель: не дать конвою добраться до точки эвакуации и сорвать вывоз.</span></p>
+          <p class="mission"><b><span class="lang-he">משימה משנית:</span><span class="lang-en">Secondary mission:</span><span class="lang-ru">Второстепенная задача:</span></b> <span class="lang-he">להשיג מודיעין ממוקד על מיקום נקודת חציית הגבול בטרם הגעת הקונבוי לשם.</span><span class="lang-en block">Obtain precise intel on the border-crossing point&#39;s location before the convoy gets there.</span><span class="lang-ru block">Добыть точные разведданные о местонахождении точки пересечения границы до того, как туда доберётся конвой.</span></p>
         </div>
 	  </div>
 	</section>
 
 	<section id="rules">
-	  <h2 class="sec-title"><span class="num">2</span> <span class="lang-he">חוקי הראונד</span><span class="lang-en">Round Rules</span></h2>
+	  <h2 class="sec-title"><span class="num">2</span> <span class="lang-he">חוקי הראונד</span><span class="lang-en">Round Rules</span><span class="lang-ru">Правила раунда</span></h2>
 	  <div class="round">
-		<h3>🟦 <span class="lang-he">ראונד 3א1 — שיירת האויב</span><span class="lang-en">Round 3A-1 — The Enemy Convoy</span></h3>
+		<h3>🟦 <span class="lang-he">ראונד 3א1 — שיירת האויב</span><span class="lang-en">Round 3A-1 — The Enemy Convoy</span><span class="lang-ru">Раунд 3А-1 — Вражеский конвой</span></h3>
 		<ul>
-          <li><span class="lang-he">הצפון קוריאנים מובילים קונבוי — אותם חוקים כמו הקונבוי האמריקאי.</span><span class="lang-en">North Korea is running a convoy — same rules as the American convoy.</span></li>
-          <li><span class="lang-he">תנאי ניצחון: לגעת בטראמפ.</span><span class="lang-en">Win condition: touch Trump.</span></li>
-          <li><span class="lang-he">נקודות הספאון מתחלפות.</span><span class="lang-en">Spawn points are swapped.</span></li>
+          <li><span class="lang-he">הצפון קוריאנים מובילים קונבוי — אותם חוקים כמו הקונבוי האמריקאי.</span><span class="lang-en">North Korea is running a convoy — same rules as the American convoy.</span><span class="lang-ru">Северная Корея ведёт конвой — те же правила, что и для американского конвоя.</span></li>
+          <li><span class="lang-he">תנאי ניצחון: לגעת בטראמפ.</span><span class="lang-en">Win condition: touch Trump.</span><span class="lang-ru">Условие победы: коснуться Трампа.</span></li>
+          <li><span class="lang-he">נקודות הספאון מתחלפות.</span><span class="lang-en">Spawn points are swapped.</span><span class="lang-ru">Точки респауна меняются местами.</span></li>
 		</ul>
 
 	  </div>
@@ -519,18 +530,24 @@
   <script>
     (function () {
       var root = document.documentElement;
-      var btn = document.getElementById('langToggle');
+      var btns = document.querySelectorAll('#langSwitch button');
 
-      function apply(en) {
-        document.body.classList.toggle('en', en);
-        root.setAttribute('lang', en ? 'en' : 'he');
-        root.setAttribute('dir', en ? 'ltr' : 'rtl');
-        updateLightboxCaption();
-      }
+	  function apply(lang) {
+		if (['he', 'en', 'ru'].indexOf(lang) < 0) lang = 'he';
+		document.body.classList.toggle('en', lang === 'en');
+		document.body.classList.toggle('ru', lang === 'ru');
+		root.setAttribute('lang', lang);
+		root.setAttribute('dir', lang === 'he' ? 'rtl' : 'ltr');
+		for (var i = 0; i < btns.length; i++) {
+		  btns[i].classList.toggle('active', btns[i].getAttribute('data-lang') === lang);
+		}
+		try { localStorage.setItem('siteLang', lang); } catch (e) {}
+		updateLightboxCaption();
+	  }
 
-      btn.addEventListener('click', function () {
-        apply(!document.body.classList.contains('en'));
-      });
+	  for (var i = 0; i < btns.length; i++) {
+		btns[i].addEventListener('click', function () { apply(this.getAttribute('data-lang')); });
+	  }
 
       // Lightbox
       var lightbox = document.getElementById('lightbox');
@@ -541,10 +558,8 @@
 
       function updateLightboxCaption() {
         if (!currentTrigger) return;
-        var en = document.body.classList.contains('en');
-        lbCaption.textContent = en
-          ? currentTrigger.getAttribute('data-caption-en')
-          : currentTrigger.getAttribute('data-caption-he');
+        var lang = document.body.classList.contains('ru') ? 'ru' : (document.body.classList.contains('en') ? 'en' : 'he');
+		lbCaption.textContent = currentTrigger.getAttribute('data-caption-' + lang);
       }
 
       function openLightbox(img) {
@@ -570,7 +585,9 @@
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') closeLightbox();
       });
-	})();
+	  var saved = null; try { saved = localStorage.getItem('siteLang'); } catch (e) {}
+      apply(saved || 'he');
+    })();
   </script>
 
 </body>

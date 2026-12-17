@@ -382,6 +382,16 @@
   body.en .lang-he { display: none !important; }
   body.en .lang-en { display: inline !important; }
   body.en .lang-en.block { display: block !important; }
+  .lang-ru { display: none !important; }
+  body.ru .lang-he { display: none !important; }
+  body.ru .lang-ru { display: inline !important; }
+  body.ru .lang-ru.block { display: block !important; }
+  .lang-toggle button {
+	font: inherit; letter-spacing: inherit; text-transform: inherit;
+	background: transparent; color: var(--paper); border: 0; border-radius: 5px;
+	padding: 2px 8px; cursor: pointer;
+  }
+  .lang-toggle button.active { background: var(--gold); color: var(--ink-900); }
 
   .lang-toggle {
     position: fixed; top: 16px; inset-inline-end: 16px; z-index: 1000;
@@ -460,50 +470,51 @@
 </head>
 <body>
 
-  <button id="langToggle" class="lang-toggle" type="button" aria-label="Toggle language">
-	<span class="lang-he">EN · English</span>
-	<span class="lang-en">HE · עברית</span>
-  </button>
+  <div id="langSwitch" class="lang-toggle" role="group" aria-label="Language">
+	<button type="button" data-lang="he">×¢×‘</button>
+	<button type="button" data-lang="en">EN</button>
+	<button type="button" data-lang="ru">RU</button>
+  </div>
 
   <header class="hero">
 	<div class="brigade stencil">North Korea Eyes Only</div>
 	<h1>Penetrating Enemy Lines</h1>
 	<div class="sub-he">
-	  <span class="lang-he">ראונד 3א1 · השיירה שלנו</span><span class="lang-en">Round 3A-1 · Our Convoy</span>
+	  <span class="lang-he">ראונד 3א1 · השיירה שלנו</span><span class="lang-en">Round 3A-1 · Our Convoy</span><span class="lang-ru">Раунд 3А-1 · Наш конвой</span>
 	</div>
-	<div class="classified"><span class="lang-he">סודי ביותר · צפון קוריאה</span><span class="lang-en">Top Secret · North Korea</span></div>
+	<div class="classified"><span class="lang-he">סודי ביותר · צפון קוריאה</span><span class="lang-en">Top Secret · North Korea</span><span class="lang-ru">Совершенно секретно · Северная Корея</span></div>
   </header>
 
   <main class="wrap">
 
 	<section id="speech">
-	  <h2 class="sec-title"><span class="num">1</span> <span class="lang-he">פקודות המפקד</span><span class="lang-en">Commander's Orders</span></h2>
+	  <h2 class="sec-title"><span class="num">1</span> <span class="lang-he">פקודות המפקד</span><span class="lang-en">Commander's Orders</span><span class="lang-ru">Приказ командира</span></h2>
 	  <div class="speech nk">
 		<figure class="portrait">
-		  <img src="../no-park-ing.webp" class="clickable-img" alt="Comrade Gen. No Park Ing" data-caption-he="קומרד ג'נרל נו פארק אינג" data-caption-en="Comrade Gen. No Park Ing" />
-		  <figcaption><span class="lang-he">קומרד ג'נרל נו פארק אינג</span><span class="lang-en">Comrade Gen. No Park Ing</span></figcaption>
+		  <img src="../no-park-ing.webp" class="clickable-img" alt="Comrade Gen. No Park Ing" data-caption-he="קומרד ג'נרל נו פארק אינג" data-caption-en="Comrade Gen. No Park Ing" data-caption-ru="Тов. ген. Но Парк Инг" />
+		  <figcaption><span class="lang-he">קומרד ג'נרל נו פארק אינג</span><span class="lang-en">Comrade Gen. No Park Ing</span><span class="lang-ru">Тов. ген. Но Парк Инг</span></figcaption>
 		</figure>
 		<div class="speech-body">
-          <h3>🟥 <span class="lang-he">פקודות מבצע — משימה 3א1, צפון קוריאה</span><span class="lang-en">Operation Orders — Mission 3A1, North Korea</span></h3>
-          <p><span class="lang-he">קומרדים!<br />עבודה מצוינת.<br />היאנקיז התמימים נפלו למלכודת שלנו. הם בכוחות מדוללים וזו ההזדמנות לפרוץ את הניסיון העלוב שלהם למצור ולהבריח את הכתום חזרה הביתה.<br />הנה תשדורת שקיבלתי מהשליט העליון האהוב שלנו:</span><span class="lang-en block">Comrades!<br />Excellent work.<br />The naive Yankees fell into our trap. Their forces are thinned out, and this is our chance to break their pathetic attempt at a siege and smuggle the orange one back home.<br />Here is a transmission I received from our beloved Supreme Leader:</span></p>
-          <div class="quote"><span class="lang-he">עבודה טובה!<br />החזירים הקפיטליסטים חוו משבר קריסת נדל״ן נוסף בחסות ה-C4 שלי.<br />אני מצפה מכם לשמור על הכתום ועל המסמך הסודי כאילו אלה היו הילדים שלכם. טוב, אולי בעצם זה לא רעיון טוב. שמרו עליהם כאילו אתם שומרים עליי.<br />אני כבר לא יכול לחכות לקבל את המסמך. אני כוסס ציפורניים (ורק ציפורניים בינתיים) למשפחות שלכם מרוב התרגשות.<br />אל תאכזבו אותי.<br />כפיים! (אבל חלש, שהיאנקיז העלובים לא יחשפו את הקונבוי)<br />השליט העליון, קים ג&#39;ונג און</span><span class="lang-en block">Good work!<br />The capitalist pigs have suffered another real-estate collapse, courtesy of my C4.<br />I expect you to guard the orange one and the secret document as if they were your own children. Well, maybe that&#39;s not such a good idea. Guard them as if you were guarding me.<br />I can&#39;t wait to receive the document. I&#39;m biting nails (and only nails, for now) of your families out of sheer excitement.<br />Don&#39;t disappoint me.<br />Applause! (But quietly, so the pathetic Yankees don&#39;t expose the convoy)<br />The Supreme Leader, Kim Jong Un</span></div>
-          <p><span class="lang-he">זוהי הישורת האחרונה, קומרדים. פוש אחרון ואנחנו בבית.</span><span class="lang-en block">This is the final stretch, comrades. One last push and we&#39;re home.</span></p>
-          <p class="sign"><span class="lang-he">כישלון הוא לא בלקסיקון! — קומרד ג'נרל נו פארק אינג</span><span class="lang-en">Failure is not in the lexicon! — Comrade General No Park Ing</span></p>
-          <p class="mission"><b><span class="lang-he">משימה ראשית:</span><span class="lang-en">Primary mission:</span></b> <span class="lang-he">הוצאת קונבוי שעובר במסלול מוגדר מראש עד למעבר הגבול לצפון קוריאה ואיבטוח הנקודה עד שיגיע כוח חילוץ לכוח ולנשיא.</span><span class="lang-en block">Run a convoy along a pre-set route to the North Korean border crossing, and secure the point until an extraction force arrives for the force and the President.</span></p>
-          <p class="mission"><b><span class="lang-he">משימה משנית:</span><span class="lang-en">Secondary mission:</span></b> <span class="lang-he">ריקון בסמוך לנקודה לפני הגעת הכוח הראשי עם הנשיא והמסמך.</span><span class="lang-en block">Recon near the point before the main force arrives with the President and the document.</span></p>
+          <h3>🟥 <span class="lang-he">פקודות מבצע — משימה 3א1, צפון קוריאה</span><span class="lang-en">Operation Orders — Mission 3A1, North Korea</span><span class="lang-ru">Боевой приказ — Миссия 3А1, Северная Корея</span></h3>
+          <p><span class="lang-he">קומרדים!<br />עבודה מצוינת.<br />היאנקיז התמימים נפלו למלכודת שלנו. הם בכוחות מדוללים וזו ההזדמנות לפרוץ את הניסיון העלוב שלהם למצור ולהבריח את הכתום חזרה הביתה.<br />הנה תשדורת שקיבלתי מהשליט העליון האהוב שלנו:</span><span class="lang-en block">Comrades!<br />Excellent work.<br />The naive Yankees fell into our trap. Their forces are thinned out, and this is our chance to break their pathetic attempt at a siege and smuggle the orange one back home.<br />Here is a transmission I received from our beloved Supreme Leader:</span><span class="lang-ru block">Товарищи!<br />Отличная работа.<br />Наивные янки попали в нашу ловушку. Их силы измотаны, и это наш шанс прорвать их жалкую попытку осады и тайно вывезти оранжевого домой.<br />Вот передача, которую я получил от нашего любимого Верховного руководителя:</span></p>
+          <div class="quote"><span class="lang-he">עבודה טובה!<br />החזירים הקפיטליסטים חוו משבר קריסת נדל״ן נוסף בחסות ה-C4 שלי.<br />אני מצפה מכם לשמור על הכתום ועל המסמך הסודי כאילו אלה היו הילדים שלכם. טוב, אולי בעצם זה לא רעיון טוב. שמרו עליהם כאילו אתם שומרים עליי.<br />אני כבר לא יכול לחכות לקבל את המסמך. אני כוסס ציפורניים (ורק ציפורניים בינתיים) למשפחות שלכם מרוב התרגשות.<br />אל תאכזבו אותי.<br />כפיים! (אבל חלש, שהיאנקיז העלובים לא יחשפו את הקונבוי)<br />השליט העליון, קים ג&#39;ונג און</span><span class="lang-en block">Good work!<br />The capitalist pigs have suffered another real-estate collapse, courtesy of my C4.<br />I expect you to guard the orange one and the secret document as if they were your own children. Well, maybe that&#39;s not such a good idea. Guard them as if you were guarding me.<br />I can&#39;t wait to receive the document. I&#39;m biting nails (and only nails, for now) of your families out of sheer excitement.<br />Don&#39;t disappoint me.<br />Applause! (But quietly, so the pathetic Yankees don&#39;t expose the convoy)<br />The Supreme Leader, Kim Jong Un</span><span class="lang-ru block">Хорошая работа!<br />Капиталистические свиньи пережили очередной обвал недвижимости при поддержке моего C4.<br />Я ожидаю, что вы будете охранять оранжевого и секретный документ так, как если бы это были ваши собственные дети. Хотя, пожалуй, это не лучшая идея. Охраняйте их так, как если бы вы охраняли меня.<br />Я уже не могу дождаться получения документа. Я грызу ногти (и пока только ногти) ваших семей от волнения.<br />Не разочаруйте меня.<br />Аплодисменты! (Но тихо, чтобы жалкие янки не обнаружили конвой)<br />Верховный руководитель, Ким Чен Ын</span></div>
+          <p><span class="lang-he">זוהי הישורת האחרונה, קומרדים. פוש אחרון ואנחנו בבית.</span><span class="lang-en block">This is the final stretch, comrades. One last push and we&#39;re home.</span><span class="lang-ru block">Это финишная прямая, товарищи. Последний рывок — и мы дома.</span></p>
+          <p class="sign"><span class="lang-he">כישלון הוא לא בלקסיקון! — קומרד ג'נרל נו פארק אינג</span><span class="lang-en">Failure is not in the lexicon! — Comrade General No Park Ing</span><span class="lang-ru">Провал — не в нашем лексиконе! — Товарищ генерал Но Парк Инг</span></p>
+          <p class="mission"><b><span class="lang-he">משימה ראשית:</span><span class="lang-en">Primary mission:</span><span class="lang-ru">Основная задача:</span></b> <span class="lang-he">הוצאת קונבוי שעובר במסלול מוגדר מראש עד למעבר הגבול לצפון קוריאה ואיבטוח הנקודה עד שיגיע כוח חילוץ לכוח ולנשיא.</span><span class="lang-en block">Run a convoy along a pre-set route to the North Korean border crossing, and secure the point until an extraction force arrives for the force and the President.</span><span class="lang-ru block">Провести конвой по заранее определённому маршруту до пограничного перехода в Северную Корею и удерживать точку, пока не прибудут силы эвакуации за отрядом и президентом.</span></p>
+          <p class="mission"><b><span class="lang-he">משימה משנית:</span><span class="lang-en">Secondary mission:</span><span class="lang-ru">Второстепенная задача:</span></b> <span class="lang-he">ריקון בסמוך לנקודה לפני הגעת הכוח הראשי עם הנשיא והמסמך.</span><span class="lang-en block">Recon near the point before the main force arrives with the President and the document.</span><span class="lang-ru block">Разведка вблизи точки до прибытия основных сил с президентом и документом.</span></p>
         </div>
 	  </div>
 	</section>
 
 	<section id="rules">
-	  <h2 class="sec-title"><span class="num">2</span> <span class="lang-he">חוקי הראונד</span><span class="lang-en">Round Rules</span></h2>
+	  <h2 class="sec-title"><span class="num">2</span> <span class="lang-he">חוקי הראונד</span><span class="lang-en">Round Rules</span><span class="lang-ru">Правила раунда</span></h2>
 	  <div class="round">
-		<h3>🟥 <span class="lang-he">ראונד 3א1 — השיירה שלנו</span><span class="lang-en">Round 3A-1 — Our Convoy</span></h3>
+		<h3>🟥 <span class="lang-he">ראונד 3א1 — השיירה שלנו</span><span class="lang-en">Round 3A-1 — Our Convoy</span><span class="lang-ru">Раунд 3А-1 — Наш конвой</span></h3>
 		<ul>
-          <li><span class="lang-he">אתם מובילים את טראמפ בקונבוי — אותם חוקים כמו הקונבוי האמריקאי.</span><span class="lang-en">You are escorting Trump in a convoy — same rules as the American convoy.</span></li>
-          <li><span class="lang-he">חובה מינימום 15 איש בקונבוי שמלווה את טראמפ; טראמפ יכול לדרוש יותר בכל שלב.</span><span class="lang-en">A minimum of 15 people must escort Trump; Trump may demand more at any point.</span></li>
-          <li><span class="lang-he">האמריקאים מנצחים אם הם נוגעים בטראמפ.</span><span class="lang-en">The Americans win if they touch Trump.</span></li>
-          <li><span class="lang-he">נקודות הספאון מתחלפות.</span><span class="lang-en">Spawn points are swapped.</span></li>
+          <li><span class="lang-he">אתם מובילים את טראמפ בקונבוי — אותם חוקים כמו הקונבוי האמריקאי.</span><span class="lang-en">You are escorting Trump in a convoy — same rules as the American convoy.</span><span class="lang-ru">Вы сопровождаете Трампа в конвое — те же правила, что и для американского конвоя.</span></li>
+          <li><span class="lang-he">חובה מינימום 15 איש בקונבוי שמלווה את טראמפ; טראמפ יכול לדרוש יותר בכל שלב.</span><span class="lang-en">A minimum of 15 people must escort Trump; Trump may demand more at any point.</span><span class="lang-ru">Трампа должны сопровождать минимум 15 человек; Трамп может в любой момент потребовать больше.</span></li>
+          <li><span class="lang-he">האמריקאים מנצחים אם הם נוגעים בטראמפ.</span><span class="lang-en">The Americans win if they touch Trump.</span><span class="lang-ru">Американцы побеждают, если коснутся Трампа.</span></li>
+          <li><span class="lang-he">נקודות הספאון מתחלפות.</span><span class="lang-en">Spawn points are swapped.</span><span class="lang-ru">Точки респауна меняются местами.</span></li>
 		</ul>
 
 	  </div>
@@ -520,18 +531,24 @@
   <script>
     (function () {
       var root = document.documentElement;
-      var btn = document.getElementById('langToggle');
+      var btns = document.querySelectorAll('#langSwitch button');
 
-      function apply(en) {
-        document.body.classList.toggle('en', en);
-        root.setAttribute('lang', en ? 'en' : 'he');
-        root.setAttribute('dir', en ? 'ltr' : 'rtl');
-        updateLightboxCaption();
-      }
+	  function apply(lang) {
+		if (['he', 'en', 'ru'].indexOf(lang) < 0) lang = 'he';
+		document.body.classList.toggle('en', lang === 'en');
+		document.body.classList.toggle('ru', lang === 'ru');
+		root.setAttribute('lang', lang);
+		root.setAttribute('dir', lang === 'he' ? 'rtl' : 'ltr');
+		for (var i = 0; i < btns.length; i++) {
+		  btns[i].classList.toggle('active', btns[i].getAttribute('data-lang') === lang);
+		}
+		try { localStorage.setItem('siteLang', lang); } catch (e) {}
+		updateLightboxCaption();
+	  }
 
-      btn.addEventListener('click', function () {
-        apply(!document.body.classList.contains('en'));
-      });
+	  for (var i = 0; i < btns.length; i++) {
+		btns[i].addEventListener('click', function () { apply(this.getAttribute('data-lang')); });
+	  }
 
       // Lightbox
       var lightbox = document.getElementById('lightbox');
@@ -542,10 +559,8 @@
 
       function updateLightboxCaption() {
         if (!currentTrigger) return;
-        var en = document.body.classList.contains('en');
-        lbCaption.textContent = en
-          ? currentTrigger.getAttribute('data-caption-en')
-          : currentTrigger.getAttribute('data-caption-he');
+        var lang = document.body.classList.contains('ru') ? 'ru' : (document.body.classList.contains('en') ? 'en' : 'he');
+		lbCaption.textContent = currentTrigger.getAttribute('data-caption-' + lang);
       }
 
       function openLightbox(img) {
@@ -571,7 +586,9 @@
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') closeLightbox();
       });
-	})();
+	  var saved = null; try { saved = localStorage.getItem('siteLang'); } catch (e) {}
+      apply(saved || 'he');
+    })();
   </script>
 
 </body>

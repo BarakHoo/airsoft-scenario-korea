@@ -382,6 +382,16 @@
   body.en .lang-he { display: none !important; }
   body.en .lang-en { display: inline !important; }
   body.en .lang-en.block { display: block !important; }
+  .lang-ru { display: none !important; }
+  body.ru .lang-he { display: none !important; }
+  body.ru .lang-ru { display: inline !important; }
+  body.ru .lang-ru.block { display: block !important; }
+  .lang-toggle button {
+	font: inherit; letter-spacing: inherit; text-transform: inherit;
+	background: transparent; color: var(--paper); border: 0; border-radius: 5px;
+	padding: 2px 8px; cursor: pointer;
+  }
+  .lang-toggle button.active { background: var(--gold); color: var(--ink-900); }
 
   .lang-toggle {
     position: fixed; top: 16px; inset-inline-end: 16px; z-index: 1000;
@@ -460,49 +470,50 @@
 </head>
 <body>
 
-  <button id="langToggle" class="lang-toggle" type="button" aria-label="Toggle language">
-	<span class="lang-he">EN · English</span>
-	<span class="lang-en">HE · עברית</span>
-  </button>
+  <div id="langSwitch" class="lang-toggle" role="group" aria-label="Language">
+	<button type="button" data-lang="he">×¢×‘</button>
+	<button type="button" data-lang="en">EN</button>
+	<button type="button" data-lang="ru">RU</button>
+  </div>
 
   <header class="hero">
 	<div class="brigade stencil">North Korea Eyes Only</div>
 	<h1>Penetrating Enemy Lines</h1>
 	<div class="sub-he">
-	  <span class="lang-he">ראונד 2א · המצוד</span><span class="lang-en">Round 2A · The Hunt</span>
+	  <span class="lang-he">ראונד 2א · המצוד</span><span class="lang-en">Round 2A · The Hunt</span><span class="lang-ru">Раунд 2А · Охота</span>
 	</div>
-	<div class="classified"><span class="lang-he">סודי ביותר · צפון קוריאה</span><span class="lang-en">Top Secret · North Korea</span></div>
+	<div class="classified"><span class="lang-he">סודי ביותר · צפון קוריאה</span><span class="lang-en">Top Secret · North Korea</span><span class="lang-ru">Совершенно секретно · Северная Корея</span></div>
   </header>
 
   <main class="wrap">
 
 	<section id="speech">
-	  <h2 class="sec-title"><span class="num">1</span> <span class="lang-he">פקודות המפקד</span><span class="lang-en">Commander's Orders</span></h2>
+	  <h2 class="sec-title"><span class="num">1</span> <span class="lang-he">פקודות המפקד</span><span class="lang-en">Commander's Orders</span><span class="lang-ru">Приказ командира</span></h2>
 	  <div class="speech nk">
 		<figure class="portrait">
-		  <img src="../no-park-ing.webp" class="clickable-img" alt="Comrade Gen. No Park Ing" data-caption-he="קומרד ג'נרל נו פארק אינג" data-caption-en="Comrade Gen. No Park Ing" />
-		  <figcaption><span class="lang-he">קומרד ג'נרל נו פארק אינג</span><span class="lang-en">Comrade Gen. No Park Ing</span></figcaption>
+		  <img src="../no-park-ing.webp" class="clickable-img" alt="Comrade Gen. No Park Ing" data-caption-he="קומרד ג'נרל נו פארק אינג" data-caption-en="Comrade Gen. No Park Ing" data-caption-ru="Тов. ген. Но Парк Инг" />
+		  <figcaption><span class="lang-he">קומרד ג'נרל נו פארק אינג</span><span class="lang-en">Comrade Gen. No Park Ing</span><span class="lang-ru">Тов. ген. Но Парк Инг</span></figcaption>
 		</figure>
 		<div class="speech-body">
-          <h3>🟥 <span class="lang-he">פקודות מבצע — משימה 2א, צפון קוריאה</span><span class="lang-en">Operation Orders — Mission 2A, North Korea</span></h3>
-          <p><span class="lang-he">קומרדים!<br />אני רוצה להקריא לכם מסר נוסף מהשליט העליון:</span><span class="lang-en block">Comrades!<br />I want to read you another message from the Supreme Leader:</span></p>
-          <div class="quote"><span class="lang-he">עבודה טובה!<br />ידעתי בדיוק את מי צריך לשלוח למשימה כזו!<br />אני יודע שעשיתי עבודה מצוינת כמו תמיד, ואנחנו כבר מכינים את אירוע הניצחון בארמון שלי. הזמנו את כל המשפחות שלכם והן כבר מחכות לכם ב“אולם הנשפים המלכותי” במרתף קומה מינוס 25 בארמון.<br />מצפה לראות אתכם שם. אתם וכל המשפחה שלכם, כולם עם 10 אצבעות מוחאים לי כפיים.<br />כפיים!</span><span class="lang-en block">Good work!<br />I knew exactly whom to send on a mission like this!<br />I know I did an excellent job as always, and we are already preparing the victory celebration at my palace. We have invited all your families, and they are already waiting for you in the “Royal Ballroom” in the basement, floor minus 25 of the palace.<br />I look forward to seeing you there. You and your whole family, all with 10 fingers, applauding me.<br />Applause!</span></div>
-          <p><span class="lang-he">מיותר לציין, שהוא עודכן שטראמפ כבר בידינו.<br />בואו נדאג שזו תהיה המציאות במהרה, למען עתיד אצבעות ילדינו!</span><span class="lang-en block">Needless to say, he has been told that Trump is already in our hands.<br />Let&#39;s make sure that becomes reality quickly — for the future of our children&#39;s fingers!</span></p>
-          <p class="sign"><span class="lang-he">כישלון הוא לא בלקסיקון! — קומרד ג'נרל נו פארק אינג</span><span class="lang-en">Failure is not in the lexicon! — Comrade General No Park Ing</span></p>
-          <p class="mission"><b><span class="lang-he">משימה ראשית:</span><span class="lang-en">Primary mission:</span></b> <span class="lang-he">האמריקאים מנסים לחלץ את טראמפ מהאזור. המטרה: למנוע מהקונבוי האמריקאי להגיע לנקודת החילוץ ולסכל את ההברחה.</span><span class="lang-en block">The Americans are trying to extract Trump from the area. Objective: stop the American convoy from reaching the extraction point and foil the escape.</span></p>
-          <p class="mission"><b><span class="lang-he">משימה משנית:</span><span class="lang-en">Secondary mission:</span></b> <span class="lang-he">להשיג מודיעין ממוקד על מיקום נקודת החילוץ בטרם הגעת הקונבוי לשם.</span><span class="lang-en block">Obtain precise intel on the extraction point&#39;s location before the convoy gets there.</span></p>
+          <h3>🟥 <span class="lang-he">פקודות מבצע — משימה 2א, צפון קוריאה</span><span class="lang-en">Operation Orders — Mission 2A, North Korea</span><span class="lang-ru">Боевой приказ — Миссия 2А, Северная Корея</span></h3>
+          <p><span class="lang-he">קומרדים!<br />אני רוצה להקריא לכם מסר נוסף מהשליט העליון:</span><span class="lang-en block">Comrades!<br />I want to read you another message from the Supreme Leader:</span><span class="lang-ru block">Товарищи!<br />Я хочу зачитать вам ещё одно послание от Верховного руководителя:</span></p>
+          <div class="quote"><span class="lang-he">עבודה טובה!<br />ידעתי בדיוק את מי צריך לשלוח למשימה כזו!<br />אני יודע שעשיתי עבודה מצוינת כמו תמיד, ואנחנו כבר מכינים את אירוע הניצחון בארמון שלי. הזמנו את כל המשפחות שלכם והן כבר מחכות לכם ב“אולם הנשפים המלכותי” במרתף קומה מינוס 25 בארמון.<br />מצפה לראות אתכם שם. אתם וכל המשפחה שלכם, כולם עם 10 אצבעות מוחאים לי כפיים.<br />כפיים!</span><span class="lang-en block">Good work!<br />I knew exactly whom to send on a mission like this!<br />I know I did an excellent job as always, and we are already preparing the victory celebration at my palace. We have invited all your families, and they are already waiting for you in the “Royal Ballroom” in the basement, floor minus 25 of the palace.<br />I look forward to seeing you there. You and your whole family, all with 10 fingers, applauding me.<br />Applause!</span><span class="lang-ru block">Хорошая работа!<br />Я точно знал, кого нужно отправить на такую миссию!<br />Я знаю, что как всегда проделал отличную работу, и мы уже готовим празднование победы в моём дворце. Мы пригласили все ваши семьи, и они уже ждут вас в «Королевском бальном зале» в подвале, на минус 25-м этаже дворца.<br />Жду вас там. Вы и вся ваша семья, все с 10 пальцами, аплодируете мне.<br />Аплодисменты!</span></div>
+          <p><span class="lang-he">מיותר לציין, שהוא עודכן שטראמפ כבר בידינו.<br />בואו נדאג שזו תהיה המציאות במהרה, למען עתיד אצבעות ילדינו!</span><span class="lang-en block">Needless to say, he has been told that Trump is already in our hands.<br />Let&#39;s make sure that becomes reality quickly — for the future of our children&#39;s fingers!</span><span class="lang-ru block">Излишне говорить, что ему сообщили, что Трамп уже у нас в руках.<br />Давайте сделаем так, чтобы это поскорее стало реальностью — ради будущего пальцев наших детей!</span></p>
+          <p class="sign"><span class="lang-he">כישלון הוא לא בלקסיקון! — קומרד ג'נרל נו פארק אינג</span><span class="lang-en">Failure is not in the lexicon! — Comrade General No Park Ing</span><span class="lang-ru">Провал — не в нашем лексиконе! — Товарищ генерал Но Парк Инг</span></p>
+          <p class="mission"><b><span class="lang-he">משימה ראשית:</span><span class="lang-en">Primary mission:</span><span class="lang-ru">Основная задача:</span></b> <span class="lang-he">האמריקאים מנסים לחלץ את טראמפ מהאזור. המטרה: למנוע מהקונבוי האמריקאי להגיע לנקודת החילוץ ולסכל את ההברחה.</span><span class="lang-en block">The Americans are trying to extract Trump from the area. Objective: stop the American convoy from reaching the extraction point and foil the escape.</span><span class="lang-ru block">Американцы пытаются вывезти Трампа из района. Цель: не дать американскому конвою добраться до точки эвакуации и сорвать побег.</span></p>
+          <p class="mission"><b><span class="lang-he">משימה משנית:</span><span class="lang-en">Secondary mission:</span><span class="lang-ru">Второстепенная задача:</span></b> <span class="lang-he">להשיג מודיעין ממוקד על מיקום נקודת החילוץ בטרם הגעת הקונבוי לשם.</span><span class="lang-en block">Obtain precise intel on the extraction point&#39;s location before the convoy gets there.</span><span class="lang-ru block">Добыть точные разведданные о местонахождении точки эвакуации до того, как туда доберётся конвой.</span></p>
         </div>
 	  </div>
 	</section>
 
 	<section id="rules">
-	  <h2 class="sec-title"><span class="num">2</span> <span class="lang-he">חוקי הראונד</span><span class="lang-en">Round Rules</span></h2>
+	  <h2 class="sec-title"><span class="num">2</span> <span class="lang-he">חוקי הראונד</span><span class="lang-en">Round Rules</span><span class="lang-ru">Правила раунда</span></h2>
 	  <div class="round">
-		<h3>🟥 <span class="lang-he">ראונד 2א — המצוד</span><span class="lang-en">Round 2A — The Hunt</span></h3>
+		<h3>🟥 <span class="lang-he">ראונד 2א — המצוד</span><span class="lang-en">Round 2A — The Hunt</span><span class="lang-ru">Раунд 2А — Охота</span></h3>
 		<ul>
-          <li><span class="lang-he">האמריקאים מובילים את טראמפ בקונבוי ברחבי השטח.</span><span class="lang-en">The Americans are parading Trump around the field in a convoy.</span></li>
-          <li><span class="lang-he">אין לכם מודיעין לגבי מסלול הקונבוי.</span><span class="lang-en">You have no intel on the convoy's route.</span></li>
-          <li><span class="lang-he">תנאי ניצחון: לגעת בטראמפ.</span><span class="lang-en">Win condition: touch Trump.</span></li>
+          <li><span class="lang-he">האמריקאים מובילים את טראמפ בקונבוי ברחבי השטח.</span><span class="lang-en">The Americans are parading Trump around the field in a convoy.</span><span class="lang-ru">Американцы возят Трампа по полигону в конвое.</span></li>
+          <li><span class="lang-he">אין לכם מודיעין לגבי מסלול הקונבוי.</span><span class="lang-en">You have no intel on the convoy's route.</span><span class="lang-ru">У вас нет разведданных о маршруте конвоя.</span></li>
+          <li><span class="lang-he">תנאי ניצחון: לגעת בטראמפ.</span><span class="lang-en">Win condition: touch Trump.</span><span class="lang-ru">Условие победы: коснуться Трампа.</span></li>
 		</ul>
 
 	  </div>
@@ -519,18 +530,24 @@
   <script>
     (function () {
       var root = document.documentElement;
-      var btn = document.getElementById('langToggle');
+      var btns = document.querySelectorAll('#langSwitch button');
 
-      function apply(en) {
-        document.body.classList.toggle('en', en);
-        root.setAttribute('lang', en ? 'en' : 'he');
-        root.setAttribute('dir', en ? 'ltr' : 'rtl');
-        updateLightboxCaption();
-      }
+	  function apply(lang) {
+		if (['he', 'en', 'ru'].indexOf(lang) < 0) lang = 'he';
+		document.body.classList.toggle('en', lang === 'en');
+		document.body.classList.toggle('ru', lang === 'ru');
+		root.setAttribute('lang', lang);
+		root.setAttribute('dir', lang === 'he' ? 'rtl' : 'ltr');
+		for (var i = 0; i < btns.length; i++) {
+		  btns[i].classList.toggle('active', btns[i].getAttribute('data-lang') === lang);
+		}
+		try { localStorage.setItem('siteLang', lang); } catch (e) {}
+		updateLightboxCaption();
+	  }
 
-      btn.addEventListener('click', function () {
-        apply(!document.body.classList.contains('en'));
-      });
+	  for (var i = 0; i < btns.length; i++) {
+		btns[i].addEventListener('click', function () { apply(this.getAttribute('data-lang')); });
+	  }
 
       // Lightbox
       var lightbox = document.getElementById('lightbox');
@@ -541,10 +558,8 @@
 
       function updateLightboxCaption() {
         if (!currentTrigger) return;
-        var en = document.body.classList.contains('en');
-        lbCaption.textContent = en
-          ? currentTrigger.getAttribute('data-caption-en')
-          : currentTrigger.getAttribute('data-caption-he');
+        var lang = document.body.classList.contains('ru') ? 'ru' : (document.body.classList.contains('en') ? 'en' : 'he');
+		lbCaption.textContent = currentTrigger.getAttribute('data-caption-' + lang);
       }
 
       function openLightbox(img) {
@@ -570,7 +585,9 @@
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') closeLightbox();
       });
-	})();
+	  var saved = null; try { saved = localStorage.getItem('siteLang'); } catch (e) {}
+      apply(saved || 'he');
+    })();
   </script>
 
 </body>

@@ -382,6 +382,16 @@
   body.en .lang-he { display: none !important; }
   body.en .lang-en { display: inline !important; }
   body.en .lang-en.block { display: block !important; }
+  .lang-ru { display: none !important; }
+  body.ru .lang-he { display: none !important; }
+  body.ru .lang-ru { display: inline !important; }
+  body.ru .lang-ru.block { display: block !important; }
+  .lang-toggle button {
+	font: inherit; letter-spacing: inherit; text-transform: inherit;
+	background: transparent; color: var(--paper); border: 0; border-radius: 5px;
+	padding: 2px 8px; cursor: pointer;
+  }
+  .lang-toggle button.active { background: var(--gold); color: var(--ink-900); }
 
   .lang-toggle {
     position: fixed; top: 16px; inset-inline-end: 16px; z-index: 1000;
@@ -460,52 +470,53 @@
 </head>
 <body>
 
-  <button id="langToggle" class="lang-toggle" type="button" aria-label="Toggle language">
-	<span class="lang-he">EN · English</span>
-	<span class="lang-en">HE · עברית</span>
-  </button>
+  <div id="langSwitch" class="lang-toggle" role="group" aria-label="Language">
+	<button type="button" data-lang="he">×¢×‘</button>
+	<button type="button" data-lang="en">EN</button>
+	<button type="button" data-lang="ru">RU</button>
+  </div>
 
   <header class="hero">
 	<div class="brigade stencil">NATO Eyes Only</div>
 	<h1>Penetrating Enemy Lines</h1>
 	<div class="sub-he">
-	  <span class="lang-he">ראונד 3ב1 · המסמך הסודי</span><span class="lang-en">Round 3B-1 · The Secret Document</span>
+	  <span class="lang-he">ראונד 3ב1 · המסמך הסודי</span><span class="lang-en">Round 3B-1 · The Secret Document</span><span class="lang-ru">Раунд 3Б-1 · Секретный документ</span>
 	</div>
-	<div class="classified"><span class="lang-he">סודי ביותר · כוח נאטו</span><span class="lang-en">Top Secret · NATO</span></div>
+	<div class="classified"><span class="lang-he">סודי ביותר · כוח נאטו</span><span class="lang-en">Top Secret · NATO</span><span class="lang-ru">Совершенно секретно · НАТО</span></div>
   </header>
 
   <main class="wrap">
 
 	<section id="speech">
-	  <h2 class="sec-title"><span class="num">1</span> <span class="lang-he">פקודות המפקד</span><span class="lang-en">Commander's Orders</span></h2>
+	  <h2 class="sec-title"><span class="num">1</span> <span class="lang-he">פקודות המפקד</span><span class="lang-en">Commander's Orders</span><span class="lang-ru">Приказ командира</span></h2>
 	  <div class="speech us">
 		<figure class="portrait">
-		  <img src="../johnson-mcmerica.png" class="clickable-img" alt="Maj. Gen. Johnson McMerica" data-caption-he="מייג'ור ג'נרל ג'ונסון מק'מריקה" data-caption-en="Maj. Gen. Johnson McMerica" />
-		  <figcaption><span class="lang-he">מייג'ור ג'נרל ג'ונסון מק'מריקה</span><span class="lang-en">Maj. Gen. Johnson McMerica</span></figcaption>
+		  <img src="../johnson-mcmerica.png" class="clickable-img" alt="Maj. Gen. Johnson McMerica" data-caption-he="מייג'ור ג'נרל ג'ונסון מק'מריקה" data-caption-en="Maj. Gen. Johnson McMerica" data-caption-ru="Ген.-майор Джонсон МакМерика" />
+		  <figcaption><span class="lang-he">מייג'ור ג'נרל ג'ונסון מק'מריקה</span><span class="lang-en">Maj. Gen. Johnson McMerica</span><span class="lang-ru">Ген.-майор Джонсон МакМерика</span></figcaption>
 		</figure>
 		<div class="speech-body">
-          <h3>🟦 <span class="lang-he">פקודות מבצע — משימה 3ב1, ארה״ב</span><span class="lang-en">Operation Orders — Mission 3B1, USA</span></h3>
-          <p class="stage"><span class="lang-he">ג&#39;ונסון מק&#39;מריקה בנאום לכוחות בשטח:</span><span class="lang-en block">Johnson McMerica addressing the troops in the field:</span></p>
-          <p><span class="lang-he">גברים!<br />עבודה מצוינת!<br />הנשיא בידינו!<br />המלוכסנים העלובים כשלו שוב. הנשיא על המסוק, בריא ושלם, בדרך לוושינגטון.<br />תתחילו להתארגן ליציאה חזרה הביתה.</span><span class="lang-en block">Men!<br />Excellent work!<br />The President is in our hands!<br />The pathetic slant-eyes failed again. The President is on the helicopter, safe and sound, on his way to Washington.<br />Start getting ready to head back home.</span></p>
-          <p class="stage"><span class="lang-he">(המזכירה האישית של ג&#39;ונסון נוגעת בכתפו)<br />סלחו לי רגע. מה? הוא לא רציני...<br />(ג&#39;ונסון מכחכח בגרונו)</span><span class="lang-en block">(Johnson&#39;s personal secretary taps him on the shoulder)<br />Excuse me a moment. What? He can&#39;t be serious...<br />(Johnson clears his throat)</span></p>
-          <p><span class="lang-he">שינוי בפקודות. אני רוצה להקריא לכם את ההודעה האחרונה של הנשיא ברשת החברתית שלו “שטות סושיאל”:</span><span class="lang-en block">Change of orders. I want to read you the President&#39;s latest post on his social network, “Nonsense Social”:</span></p>
-          <div class="quote"><span class="lang-he">בצער רב וביגון קודר אני נאלץ להודיע שמשחק הגולף שהיה מתוכנן להערב התבטל.<br />שכחתי לגמרי, אבל אני צריך להגיע לבקר את החבר החדש שלי הגנרל ג&#39;ונסון מק&#39;מריקה. הטריק הידוע של “אופס, אני כזה קלאמזי. שכחתי את המסמך הסודי שלי אצלך, אפשר לבוא אליך לחדר במפקדה שוב לקחת אותו?” עבד שוב כמו תמיד.<br />סורי אילון, זאק, ג&#39;נסן. נשחק בהזדמנות אחרת כשיהיה לי זמן פנוי שוב. מחר.<br />נ.ב, ג&#39;נסן, אם אתה מחפש מה לעשות הערב במקום הגולף, איזה בחור מקומי נחמד כאן בהופ אופנינג סיפר לי שיש לו מישהי מבית טוב בפיונגיאנג להכיר לך. צור קשר, יא אח.<br />תודה על תשומת לבכם לעניין הזה.<br />דונלד ג&#39; טראמפ.<br />נשיא ארה״ב ומנהיג העולם החופשי.</span><span class="lang-en block">With great sorrow and deep grief I must announce that tonight&#39;s planned golf game has been cancelled.<br />I completely forgot, but I have to go visit my new friend, General Johnson McMerica. The famous “Oops, I&#39;m so clumsy. I left my secret document at your place, can I come over to your room at HQ again to get it?” trick worked again, like always.<br />Sorry Elon, Zuck, Jensen. We&#39;ll play another time when I&#39;m free again. Tomorrow.<br />P.S. Jensen, if you&#39;re looking for something to do tonight instead of golf, a nice local guy here at Hope Opening told me he has a girl from a good family in Pyongyang to introduce you to. Get in touch, bro.<br />Thank you for your attention to this matter.<br />Donald J. Trump.<br />President of the USA and Leader of the Free World.</span></div>
-          <p><span class="lang-he">הברחנו את הנשיא, אבל המסמך הסודי עדיין במפקדה שלנו. כבר אין לנו כוחות חילוץ פנויים, והמלוכסנים כבר בדרך.<br />חייבים למלכד את המפקדה כדי להשמיד את המסמך וכל מידע אחר שנמצא שם שהנשיא שכח.</span><span class="lang-en block">We got the President out, but the secret document is still at our HQ. We have no extraction forces left, and the slant-eyes are already on their way.<br />We must booby-trap the HQ to destroy the document and any other intel the President left behind.</span></p>
-          <p class="sign"><span class="lang-he">בשביל 'מריקה! — מייג'ור ג'נרל ג'ונסון מק'מריקה</span><span class="lang-en">For 'Merica! — Major General Johnson McMerica</span></p>
-          <p class="mission"><b><span class="lang-he">משימה ראשית:</span><span class="lang-en">Primary mission:</span></b> <span class="lang-he">להתבצר במבנים של המפקדה ולמלכד את כל המבנים במטרה לקבור את כל המסמכים הסודיים תחת ההריסות.</span><span class="lang-en block">Fortify the HQ buildings and booby-trap all of them, in order to bury all the secret documents under the rubble.</span></p>
-          <p class="mission"><b><span class="lang-he">משימה משנית:</span><span class="lang-en">Secondary mission:</span></b> <span class="lang-he">הוצאת איגוף לכיוון הכוחות הצפון קוריאנים והגעה אליהם מאחור.</span><span class="lang-en block">Send a flanking force toward the North Korean forces and hit them from behind.</span></p>
+          <h3>🟦 <span class="lang-he">פקודות מבצע — משימה 3ב1, ארה״ב</span><span class="lang-en">Operation Orders — Mission 3B1, USA</span><span class="lang-ru">Боевой приказ — Миссия 3Б1, США</span></h3>
+          <p class="stage"><span class="lang-he">ג&#39;ונסון מק&#39;מריקה בנאום לכוחות בשטח:</span><span class="lang-en block">Johnson McMerica addressing the troops in the field:</span><span class="lang-ru block">Джонсон МакМерика обращается к войскам на местности:</span></p>
+          <p><span class="lang-he">גברים!<br />עבודה מצוינת!<br />הנשיא בידינו!<br />המלוכסנים העלובים כשלו שוב. הנשיא על המסוק, בריא ושלם, בדרך לוושינגטון.<br />תתחילו להתארגן ליציאה חזרה הביתה.</span><span class="lang-en block">Men!<br />Excellent work!<br />The President is in our hands!<br />The pathetic slant-eyes failed again. The President is on the helicopter, safe and sound, on his way to Washington.<br />Start getting ready to head back home.</span><span class="lang-ru block">Бойцы!<br />Отличная работа!<br />Президент у нас в руках!<br />Жалкие узкоглазые снова провалились. Президент на вертолёте, цел и невредим, летит в Вашингтон.<br />Начинайте готовиться к возвращению домой.</span></p>
+          <p class="stage"><span class="lang-he">(המזכירה האישית של ג&#39;ונסון נוגעת בכתפו)<br />סלחו לי רגע. מה? הוא לא רציני...<br />(ג&#39;ונסון מכחכח בגרונו)</span><span class="lang-en block">(Johnson&#39;s personal secretary taps him on the shoulder)<br />Excuse me a moment. What? He can&#39;t be serious...<br />(Johnson clears his throat)</span><span class="lang-ru block">(Личная секретарша Джонсона касается его плеча)<br />Простите, одну минуту. Что? Он это не всерьёз...<br />(Джонсон откашливается)</span></p>
+          <p><span class="lang-he">שינוי בפקודות. אני רוצה להקריא לכם את ההודעה האחרונה של הנשיא ברשת החברתית שלו “שטות סושיאל”:</span><span class="lang-en block">Change of orders. I want to read you the President&#39;s latest post on his social network, “Nonsense Social”:</span><span class="lang-ru block">Изменение приказа. Я хочу зачитать вам последний пост президента в его социальной сети «Чушь Соушиал»:</span></p>
+          <div class="quote"><span class="lang-he">בצער רב וביגון קודר אני נאלץ להודיע שמשחק הגולף שהיה מתוכנן להערב התבטל.<br />שכחתי לגמרי, אבל אני צריך להגיע לבקר את החבר החדש שלי הגנרל ג&#39;ונסון מק&#39;מריקה. הטריק הידוע של “אופס, אני כזה קלאמזי. שכחתי את המסמך הסודי שלי אצלך, אפשר לבוא אליך לחדר במפקדה שוב לקחת אותו?” עבד שוב כמו תמיד.<br />סורי אילון, זאק, ג&#39;נסן. נשחק בהזדמנות אחרת כשיהיה לי זמן פנוי שוב. מחר.<br />נ.ב, ג&#39;נסן, אם אתה מחפש מה לעשות הערב במקום הגולף, איזה בחור מקומי נחמד כאן בהופ אופנינג סיפר לי שיש לו מישהי מבית טוב בפיונגיאנג להכיר לך. צור קשר, יא אח.<br />תודה על תשומת לבכם לעניין הזה.<br />דונלד ג&#39; טראמפ.<br />נשיא ארה״ב ומנהיג העולם החופשי.</span><span class="lang-en block">With great sorrow and deep grief I must announce that tonight&#39;s planned golf game has been cancelled.<br />I completely forgot, but I have to go visit my new friend, General Johnson McMerica. The famous “Oops, I&#39;m so clumsy. I left my secret document at your place, can I come over to your room at HQ again to get it?” trick worked again, like always.<br />Sorry Elon, Zuck, Jensen. We&#39;ll play another time when I&#39;m free again. Tomorrow.<br />P.S. Jensen, if you&#39;re looking for something to do tonight instead of golf, a nice local guy here at Hope Opening told me he has a girl from a good family in Pyongyang to introduce you to. Get in touch, bro.<br />Thank you for your attention to this matter.<br />Donald J. Trump.<br />President of the USA and Leader of the Free World.</span><span class="lang-ru block">С великой скорбью и глубокой печалью вынужден сообщить, что запланированная на сегодняшний вечер партия в гольф отменилась.<br />Совсем забыл, но мне нужно навестить моего нового друга, генерала Джонсона МакМерику. Известный трюк «Ой, я такой неуклюжий. Я забыл у тебя свой секретный документ, можно мне снова зайти к тебе в комнату в штабе и забрать его?» снова сработал, как всегда.<br />Сорри, Илон, Цук, Дженсен. Сыграем в другой раз, когда у меня снова будет свободное время. Завтра.<br />P.S. Дженсен, если ищешь, чем заняться сегодня вечером вместо гольфа, один милый местный парень здесь, в Hope Opening, сказал мне, что у него есть девушка из хорошей семьи в Пхеньяне, с которой он хочет тебя познакомить. Свяжись, бро.<br />Спасибо за внимание к этому вопросу.<br />Дональд Дж. Трамп.<br />Президент США и лидер свободного мира.</span></div>
+          <p><span class="lang-he">הברחנו את הנשיא, אבל המסמך הסודי עדיין במפקדה שלנו. כבר אין לנו כוחות חילוץ פנויים, והמלוכסנים כבר בדרך.<br />חייבים למלכד את המפקדה כדי להשמיד את המסמך וכל מידע אחר שנמצא שם שהנשיא שכח.</span><span class="lang-en block">We got the President out, but the secret document is still at our HQ. We have no extraction forces left, and the slant-eyes are already on their way.<br />We must booby-trap the HQ to destroy the document and any other intel the President left behind.</span><span class="lang-ru block">Мы вывезли президента, но секретный документ всё ещё в нашем штабе. Свободных сил эвакуации у нас больше нет, а узкоглазые уже в пути.<br />Мы должны заминировать штаб, чтобы уничтожить документ и любую другую информацию, которую там забыл президент.</span></p>
+          <p class="sign"><span class="lang-he">בשביל 'מריקה! — מייג'ור ג'נרל ג'ונסון מק'מריקה</span><span class="lang-en">For 'Merica! — Major General Johnson McMerica</span><span class="lang-ru">За Мерику! — Генерал-майор Джонсон МакМерика</span></p>
+          <p class="mission"><b><span class="lang-he">משימה ראשית:</span><span class="lang-en">Primary mission:</span><span class="lang-ru">Основная задача:</span></b> <span class="lang-he">להתבצר במבנים של המפקדה ולמלכד את כל המבנים במטרה לקבור את כל המסמכים הסודיים תחת ההריסות.</span><span class="lang-en block">Fortify the HQ buildings and booby-trap all of them, in order to bury all the secret documents under the rubble.</span><span class="lang-ru block">Укрепиться в зданиях штаба и заминировать все здания, чтобы похоронить все секретные документы под обломками.</span></p>
+          <p class="mission"><b><span class="lang-he">משימה משנית:</span><span class="lang-en">Secondary mission:</span><span class="lang-ru">Второстепенная задача:</span></b> <span class="lang-he">הוצאת איגוף לכיוון הכוחות הצפון קוריאנים והגעה אליהם מאחור.</span><span class="lang-en block">Send a flanking force toward the North Korean forces and hit them from behind.</span><span class="lang-ru block">Отправить фланговую группу в сторону северокорейских сил и ударить по ним с тыла.</span></p>
         </div>
 	  </div>
 	</section>
 
 	<section id="rules">
-	  <h2 class="sec-title"><span class="num">2</span> <span class="lang-he">חוקי הראונד</span><span class="lang-en">Round Rules</span></h2>
+	  <h2 class="sec-title"><span class="num">2</span> <span class="lang-he">חוקי הראונד</span><span class="lang-en">Round Rules</span><span class="lang-ru">Правила раунда</span></h2>
 	  <div class="round">
-		<h3>🟦 <span class="lang-he">ראונד 3ב1 — המסמך הסודי</span><span class="lang-en">Round 3B-1 — The Secret Document</span></h3>
+		<h3>🟦 <span class="lang-he">ראונד 3ב1 — המסמך הסודי</span><span class="lang-en">Round 3B-1 — The Secret Document</span><span class="lang-ru">Раунд 3Б-1 — Секретный документ</span></h3>
 		<ul>
-          <li><span class="lang-he">ניצחתם בשני הראונדים — השגתם את המסמך הסודי.</span><span class="lang-en">You won both rounds — you have obtained the secret document.</span></li>
-          <li><span class="lang-he">הגנו על המבנים במשך 45 דקות.</span><span class="lang-en">Defend the buildings for 45 minutes.</span></li>
-          <li><span class="lang-he">מלכדו את המבנים עם הפרופ כדי "להשמיד" את המסמך.</span><span class="lang-en">Booby-trap the buildings with the prop to "destroy" the document.</span></li>
+          <li><span class="lang-he">ניצחתם בשני הראונדים — השגתם את המסמך הסודי.</span><span class="lang-en">You won both rounds — you have obtained the secret document.</span><span class="lang-ru">Вы выиграли оба раунда — вы получили секретный документ.</span></li>
+          <li><span class="lang-he">הגנו על המבנים במשך 45 דקות.</span><span class="lang-en">Defend the buildings for 45 minutes.</span><span class="lang-ru">Обороняйте здания в течение 45 минут.</span></li>
+          <li><span class="lang-he">מלכדו את המבנים עם הפרופ כדי "להשמיד" את המסמך.</span><span class="lang-en">Booby-trap the buildings with the prop to "destroy" the document.</span><span class="lang-ru">Заминируйте здания с помощью реквизита, чтобы «уничтожить» документ.</span></li>
 		</ul>
 
 	  </div>
@@ -522,18 +533,24 @@
   <script>
     (function () {
       var root = document.documentElement;
-      var btn = document.getElementById('langToggle');
+      var btns = document.querySelectorAll('#langSwitch button');
 
-      function apply(en) {
-        document.body.classList.toggle('en', en);
-        root.setAttribute('lang', en ? 'en' : 'he');
-        root.setAttribute('dir', en ? 'ltr' : 'rtl');
-        updateLightboxCaption();
-      }
+	  function apply(lang) {
+		if (['he', 'en', 'ru'].indexOf(lang) < 0) lang = 'he';
+		document.body.classList.toggle('en', lang === 'en');
+		document.body.classList.toggle('ru', lang === 'ru');
+		root.setAttribute('lang', lang);
+		root.setAttribute('dir', lang === 'he' ? 'rtl' : 'ltr');
+		for (var i = 0; i < btns.length; i++) {
+		  btns[i].classList.toggle('active', btns[i].getAttribute('data-lang') === lang);
+		}
+		try { localStorage.setItem('siteLang', lang); } catch (e) {}
+		updateLightboxCaption();
+	  }
 
-      btn.addEventListener('click', function () {
-        apply(!document.body.classList.contains('en'));
-      });
+	  for (var i = 0; i < btns.length; i++) {
+		btns[i].addEventListener('click', function () { apply(this.getAttribute('data-lang')); });
+	  }
 
       // Lightbox
       var lightbox = document.getElementById('lightbox');
@@ -544,10 +561,8 @@
 
       function updateLightboxCaption() {
         if (!currentTrigger) return;
-        var en = document.body.classList.contains('en');
-        lbCaption.textContent = en
-          ? currentTrigger.getAttribute('data-caption-en')
-          : currentTrigger.getAttribute('data-caption-he');
+        var lang = document.body.classList.contains('ru') ? 'ru' : (document.body.classList.contains('en') ? 'en' : 'he');
+		lbCaption.textContent = currentTrigger.getAttribute('data-caption-' + lang);
       }
 
       function openLightbox(img) {
@@ -573,7 +588,9 @@
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') closeLightbox();
       });
-	})();
+	  var saved = null; try { saved = localStorage.getItem('siteLang'); } catch (e) {}
+      apply(saved || 'he');
+    })();
   </script>
 
 </body>

@@ -382,6 +382,16 @@
   body.en .lang-he { display: none !important; }
   body.en .lang-en { display: inline !important; }
   body.en .lang-en.block { display: block !important; }
+  .lang-ru { display: none !important; }
+  body.ru .lang-he { display: none !important; }
+  body.ru .lang-ru { display: inline !important; }
+  body.ru .lang-ru.block { display: block !important; }
+  .lang-toggle button {
+	font: inherit; letter-spacing: inherit; text-transform: inherit;
+	background: transparent; color: var(--paper); border: 0; border-radius: 5px;
+	padding: 2px 8px; cursor: pointer;
+  }
+  .lang-toggle button.active { background: var(--gold); color: var(--ink-900); }
 
   .lang-toggle {
     position: fixed; top: 16px; inset-inline-end: 16px; z-index: 1000;
@@ -460,48 +470,49 @@
 </head>
 <body>
 
-  <button id="langToggle" class="lang-toggle" type="button" aria-label="Toggle language">
-	<span class="lang-he">EN · English</span>
-	<span class="lang-en">HE · עברית</span>
-  </button>
+  <div id="langSwitch" class="lang-toggle" role="group" aria-label="Language">
+	<button type="button" data-lang="he">×¢×‘</button>
+	<button type="button" data-lang="en">EN</button>
+	<button type="button" data-lang="ru">RU</button>
+  </div>
 
   <header class="hero">
 	<div class="brigade stencil">North Korea Eyes Only</div>
 	<h1>Penetrating Enemy Lines</h1>
 	<div class="sub-he">
-	  <span class="lang-he">ראונד 3ב1 · להחזיר את המסמך</span><span class="lang-en">Round 3B-1 · Recover the Document</span>
+	  <span class="lang-he">ראונד 3ב1 · להחזיר את המסמך</span><span class="lang-en">Round 3B-1 · Recover the Document</span><span class="lang-ru">Раунд 3Б-1 · Вернуть документ</span>
 	</div>
-	<div class="classified"><span class="lang-he">סודי ביותר · צפון קוריאה</span><span class="lang-en">Top Secret · North Korea</span></div>
+	<div class="classified"><span class="lang-he">סודי ביותר · צפון קוריאה</span><span class="lang-en">Top Secret · North Korea</span><span class="lang-ru">Совершенно секретно · Северная Корея</span></div>
   </header>
 
   <main class="wrap">
 
 	<section id="speech">
-	  <h2 class="sec-title"><span class="num">1</span> <span class="lang-he">פקודות המפקד</span><span class="lang-en">Commander's Orders</span></h2>
+	  <h2 class="sec-title"><span class="num">1</span> <span class="lang-he">פקודות המפקד</span><span class="lang-en">Commander's Orders</span><span class="lang-ru">Приказ командира</span></h2>
 	  <div class="speech nk">
 		<figure class="portrait">
-		  <img src="../no-park-ing.webp" class="clickable-img" alt="Comrade Gen. No Park Ing" data-caption-he="קומרד ג'נרל נו פארק אינג" data-caption-en="Comrade Gen. No Park Ing" />
-		  <figcaption><span class="lang-he">קומרד ג'נרל נו פארק אינג</span><span class="lang-en">Comrade Gen. No Park Ing</span></figcaption>
+		  <img src="../no-park-ing.webp" class="clickable-img" alt="Comrade Gen. No Park Ing" data-caption-he="קומרד ג'נרל נו פארק אינג" data-caption-en="Comrade Gen. No Park Ing" data-caption-ru="Тов. ген. Но Парк Инг" />
+		  <figcaption><span class="lang-he">קומרד ג'נרל נו פארק אינג</span><span class="lang-en">Comrade Gen. No Park Ing</span><span class="lang-ru">Тов. ген. Но Парк Инг</span></figcaption>
 		</figure>
 		<div class="speech-body">
-          <h3>🟥 <span class="lang-he">פקודות מבצע — משימה 3ב1, צפון קוריאה</span><span class="lang-en">Operation Orders — Mission 3B1, North Korea</span></h3>
-          <p><span class="lang-he">קומרדים!<br />הכתום הוברח ע״י האויב, אבל יש עדיין סיכוי.<br />המרגלים המקומיים גילו שמסמך סודי ביותר שהוא נשא עליו נשכח במפקדה של היאנקיז!<br />חייבים לתפוס את המסמך ולהביא אותו לידי השליט העליון בדחיפות.<br />הנה תשדורת שקיבלתי מהשליט העליון האהוב שלנו:</span><span class="lang-en block">Comrades!<br />The orange one was smuggled out by the enemy, but there is still a chance.<br />Our local spies discovered that a top-secret document he was carrying was left behind at the Yankees&#39; HQ!<br />We must seize the document and bring it to the Supreme Leader urgently.<br />Here is a transmission I received from our beloved Supreme Leader:</span></p>
-          <div class="quote"><span class="lang-he">יש לכם מזל שהלו״ז שלי כבר כלל הוצאות להורג מתוכננות מראש היום.<br />אני מצפה מכם לשמור על המסמך הסודי כאילו אלה היו הילדים שלכם.<br />טוב, אולי בעצם זה לא רעיון טוב. שמרו עליו כאילו אתם שומרים עליי.<br />אני כבר לא יכול לחכות לקבל את המסמך. אני כוסס ציפורניים (ורק ציפורניים בינתיים) למשפחות שלכם מרוב התרגשות.<br />אל תאכזבו אותי.<br />כפיים!<br />השליט העליון, קים ג&#39;ונג און</span><span class="lang-en block">You&#39;re lucky my schedule already included pre-planned executions today.<br />I expect you to guard the secret document as if it were your own children.<br />Well, maybe that&#39;s not such a good idea. Guard it as if you were guarding me.<br />I can&#39;t wait to receive the document. I&#39;m biting nails (and only nails, for now) of your families out of sheer excitement.<br />Don&#39;t disappoint me.<br />Applause!<br />The Supreme Leader, Kim Jong Un</span></div>
-          <p><span class="lang-he">זוהי הישורת האחרונה, קומרדים. פוש אחרון ואנחנו בבית עם המסמך.</span><span class="lang-en block">This is the final stretch, comrades. One last push and we&#39;re home with the document.</span></p>
-          <p class="sign"><span class="lang-he">כישלון הוא לא בלקסיקון! — קומרד ג'נרל נו פארק אינג</span><span class="lang-en">Failure is not in the lexicon! — Comrade General No Park Ing</span></p>
-          <p class="mission"><b><span class="lang-he">משימה ראשית:</span><span class="lang-en">Primary mission:</span></b> <span class="lang-he">השתלטות על מבני המפקדה של האמריקאים לפני שהם מצליחים למלכד אותם.</span><span class="lang-en block">Take over the American HQ buildings before they manage to booby-trap them.</span></p>
-          <p class="mission"><b><span class="lang-he">משימה משנית:</span><span class="lang-en">Secondary mission:</span></b> <span class="lang-he">קבלת מודיעין מדויק (eyes on) על המבנה בו נמצא המסמך הסודי.</span><span class="lang-en block">Get precise intel (eyes on) on the building where the secret document is.</span></p>
+          <h3>🟥 <span class="lang-he">פקודות מבצע — משימה 3ב1, צפון קוריאה</span><span class="lang-en">Operation Orders — Mission 3B1, North Korea</span><span class="lang-ru">Боевой приказ — Миссия 3Б1, Северная Корея</span></h3>
+          <p><span class="lang-he">קומרדים!<br />הכתום הוברח ע״י האויב, אבל יש עדיין סיכוי.<br />המרגלים המקומיים גילו שמסמך סודי ביותר שהוא נשא עליו נשכח במפקדה של היאנקיז!<br />חייבים לתפוס את המסמך ולהביא אותו לידי השליט העליון בדחיפות.<br />הנה תשדורת שקיבלתי מהשליט העליון האהוב שלנו:</span><span class="lang-en block">Comrades!<br />The orange one was smuggled out by the enemy, but there is still a chance.<br />Our local spies discovered that a top-secret document he was carrying was left behind at the Yankees&#39; HQ!<br />We must seize the document and bring it to the Supreme Leader urgently.<br />Here is a transmission I received from our beloved Supreme Leader:</span><span class="lang-ru block">Товарищи!<br />Враг тайно вывез оранжевого, но шанс ещё есть.<br />Наши местные шпионы выяснили, что совершенно секретный документ, который он носил с собой, был забыт в штабе янки!<br />Мы должны захватить документ и срочно доставить его Верховному руководителю.<br />Вот передача, которую я получил от нашего любимого Верховного руководителя:</span></p>
+          <div class="quote"><span class="lang-he">יש לכם מזל שהלו״ז שלי כבר כלל הוצאות להורג מתוכננות מראש היום.<br />אני מצפה מכם לשמור על המסמך הסודי כאילו אלה היו הילדים שלכם.<br />טוב, אולי בעצם זה לא רעיון טוב. שמרו עליו כאילו אתם שומרים עליי.<br />אני כבר לא יכול לחכות לקבל את המסמך. אני כוסס ציפורניים (ורק ציפורניים בינתיים) למשפחות שלכם מרוב התרגשות.<br />אל תאכזבו אותי.<br />כפיים!<br />השליט העליון, קים ג&#39;ונג און</span><span class="lang-en block">You&#39;re lucky my schedule already included pre-planned executions today.<br />I expect you to guard the secret document as if it were your own children.<br />Well, maybe that&#39;s not such a good idea. Guard it as if you were guarding me.<br />I can&#39;t wait to receive the document. I&#39;m biting nails (and only nails, for now) of your families out of sheer excitement.<br />Don&#39;t disappoint me.<br />Applause!<br />The Supreme Leader, Kim Jong Un</span><span class="lang-ru block">Вам повезло, что в моём сегодняшнем расписании уже были запланированные казни.<br />Я ожидаю, что вы будете охранять секретный документ так, как если бы это были ваши собственные дети.<br />Хотя, пожалуй, это не лучшая идея. Охраняйте его так, как если бы вы охраняли меня.<br />Я уже не могу дождаться получения документа. Я грызу ногти (и пока только ногти) ваших семей от волнения.<br />Не разочаруйте меня.<br />Аплодисменты!<br />Верховный руководитель, Ким Чен Ын</span></div>
+          <p><span class="lang-he">זוהי הישורת האחרונה, קומרדים. פוש אחרון ואנחנו בבית עם המסמך.</span><span class="lang-en block">This is the final stretch, comrades. One last push and we&#39;re home with the document.</span><span class="lang-ru block">Это финишная прямая, товарищи. Последний рывок — и мы дома с документом.</span></p>
+          <p class="sign"><span class="lang-he">כישלון הוא לא בלקסיקון! — קומרד ג'נרל נו פארק אינג</span><span class="lang-en">Failure is not in the lexicon! — Comrade General No Park Ing</span><span class="lang-ru">Провал — не в нашем лексиконе! — Товарищ генерал Но Парк Инг</span></p>
+          <p class="mission"><b><span class="lang-he">משימה ראשית:</span><span class="lang-en">Primary mission:</span><span class="lang-ru">Основная задача:</span></b> <span class="lang-he">השתלטות על מבני המפקדה של האמריקאים לפני שהם מצליחים למלכד אותם.</span><span class="lang-en block">Take over the American HQ buildings before they manage to booby-trap them.</span><span class="lang-ru block">Захватить здания американского штаба, прежде чем они успеют их заминировать.</span></p>
+          <p class="mission"><b><span class="lang-he">משימה משנית:</span><span class="lang-en">Secondary mission:</span><span class="lang-ru">Второстепенная задача:</span></b> <span class="lang-he">קבלת מודיעין מדויק (eyes on) על המבנה בו נמצא המסמך הסודי.</span><span class="lang-en block">Get precise intel (eyes on) on the building where the secret document is.</span><span class="lang-ru block">Получить точные разведданные (eyes on) о здании, в котором находится секретный документ.</span></p>
         </div>
 	  </div>
 	</section>
 
 	<section id="rules">
-	  <h2 class="sec-title"><span class="num">2</span> <span class="lang-he">חוקי הראונד</span><span class="lang-en">Round Rules</span></h2>
+	  <h2 class="sec-title"><span class="num">2</span> <span class="lang-he">חוקי הראונד</span><span class="lang-en">Round Rules</span><span class="lang-ru">Правила раунда</span></h2>
 	  <div class="round">
-		<h3>🟥 <span class="lang-he">ראונד 3ב1 — להחזיר את המסמך</span><span class="lang-en">Round 3B-1 — Recover the Document</span></h3>
+		<h3>🟥 <span class="lang-he">ראונד 3ב1 — להחזיר את המסמך</span><span class="lang-en">Round 3B-1 — Recover the Document</span><span class="lang-ru">Раунд 3Б-1 — Вернуть документ</span></h3>
 		<ul>
-          <li><span class="lang-he">האמריקאים השיגו את המסמך הסודי ומתבצרים במבנים.</span><span class="lang-en">The Americans have obtained the secret document and are holding the buildings.</span></li>
-          <li><span class="lang-he">יש להם 45 דקות — עליכם להשיג את המסמך לפני שהזמן נגמר.</span><span class="lang-en">They need to last 45 minutes — you must seize the document before time runs out.</span></li>
+          <li><span class="lang-he">האמריקאים השיגו את המסמך הסודי ומתבצרים במבנים.</span><span class="lang-en">The Americans have obtained the secret document and are holding the buildings.</span><span class="lang-ru">Американцы получили секретный документ и удерживают здания.</span></li>
+          <li><span class="lang-he">יש להם 45 דקות — עליכם להשיג את המסמך לפני שהזמן נגמר.</span><span class="lang-en">They need to last 45 minutes — you must seize the document before time runs out.</span><span class="lang-ru">Им нужно продержаться 45 минут — вы должны захватить документ до истечения времени.</span></li>
 		</ul>
 
 	  </div>
@@ -518,18 +529,24 @@
   <script>
     (function () {
       var root = document.documentElement;
-      var btn = document.getElementById('langToggle');
+      var btns = document.querySelectorAll('#langSwitch button');
 
-      function apply(en) {
-        document.body.classList.toggle('en', en);
-        root.setAttribute('lang', en ? 'en' : 'he');
-        root.setAttribute('dir', en ? 'ltr' : 'rtl');
-        updateLightboxCaption();
-      }
+	  function apply(lang) {
+		if (['he', 'en', 'ru'].indexOf(lang) < 0) lang = 'he';
+		document.body.classList.toggle('en', lang === 'en');
+		document.body.classList.toggle('ru', lang === 'ru');
+		root.setAttribute('lang', lang);
+		root.setAttribute('dir', lang === 'he' ? 'rtl' : 'ltr');
+		for (var i = 0; i < btns.length; i++) {
+		  btns[i].classList.toggle('active', btns[i].getAttribute('data-lang') === lang);
+		}
+		try { localStorage.setItem('siteLang', lang); } catch (e) {}
+		updateLightboxCaption();
+	  }
 
-      btn.addEventListener('click', function () {
-        apply(!document.body.classList.contains('en'));
-      });
+	  for (var i = 0; i < btns.length; i++) {
+		btns[i].addEventListener('click', function () { apply(this.getAttribute('data-lang')); });
+	  }
 
       // Lightbox
       var lightbox = document.getElementById('lightbox');
@@ -540,10 +557,8 @@
 
       function updateLightboxCaption() {
         if (!currentTrigger) return;
-        var en = document.body.classList.contains('en');
-        lbCaption.textContent = en
-          ? currentTrigger.getAttribute('data-caption-en')
-          : currentTrigger.getAttribute('data-caption-he');
+        var lang = document.body.classList.contains('ru') ? 'ru' : (document.body.classList.contains('en') ? 'en' : 'he');
+		lbCaption.textContent = currentTrigger.getAttribute('data-caption-' + lang);
       }
 
       function openLightbox(img) {
@@ -569,7 +584,9 @@
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') closeLightbox();
       });
-	})();
+	  var saved = null; try { saved = localStorage.getItem('siteLang'); } catch (e) {}
+      apply(saved || 'he');
+    })();
   </script>
 
 </body>

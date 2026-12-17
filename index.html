@@ -387,6 +387,16 @@
   body.en .lang-he { display: none !important; }
   body.en .lang-en { display: inline !important; }
   body.en .lang-en.block { display: block !important; }
+  .lang-ru { display: none !important; }
+  body.ru .lang-he { display: none !important; }
+  body.ru .lang-ru { display: inline !important; }
+  body.ru .lang-ru.block { display: block !important; }
+  .lang-toggle button {
+	font: inherit; letter-spacing: inherit; text-transform: inherit;
+	background: transparent; color: var(--paper); border: 0; border-radius: 5px;
+	padding: 2px 8px; cursor: pointer;
+  }
+  .lang-toggle button.active { background: var(--gold); color: var(--ink-900); }
 
   .lang-toggle {
     position: fixed; top: 16px; inset-inline-end: 16px; z-index: 1000;
@@ -436,14 +446,15 @@
 </head>
 <body>
 
-  <button id="langToggle" class="lang-toggle" type="button" aria-label="Toggle language">
-    <span class="lang-he">EN · English</span>
-    <span class="lang-en">HE · עברית</span>
-  </button>
+  <div id="langSwitch" class="lang-toggle" role="group" aria-label="Language">
+	<button type="button" data-lang="he">×¢×‘</button>
+	<button type="button" data-lang="en">EN</button>
+	<button type="button" data-lang="ru">RU</button>
+  </div>
 
   <a class="archive-btn" href="archive/" aria-label="Previous games archive">
     <span aria-hidden="true">🗂</span>
-    <span class="lang-he">ארכיון</span><span class="lang-en">Archive</span>
+    <span class="lang-he">ארכיון</span><span class="lang-en">Archive</span><span class="lang-ru">Архив</span>
   </a>
 
   <header class="hero">
@@ -451,10 +462,10 @@
     <h1>Penetrating Enemy Lines</h1>
     <div class="sub-he">
       <span class="lang-he">גבול צפון–דרום קוריאה · דצמבר 2026</span>
-      <span class="lang-en">North–South Korea Border · December 2026</span>
+      <span class="lang-en">North–South Korea Border · December 2026</span><span class="lang-ru">Граница Северной и Южной Кореи · Декабрь 2026</span>
     </div>
 	<div class="meta-strip">
-	  <span><b><span class="lang-he">תרחיש:</span><span class="lang-en">Scenario:</span></b> <span class="lang-he">חטיפה עם השלכות מתגלגלות</span><span class="lang-en">An abduction with rolling consequences</span></span>
+	  <span><b><span class="lang-he">תרחיש:</span><span class="lang-en">Scenario:</span><span class="lang-ru">Сценарий:</span></b> <span class="lang-he">חטיפה עם השלכות מתגלגלות</span><span class="lang-en">An abduction with rolling consequences</span><span class="lang-ru">Похищение с цепными последствиями</span></span>
 	</div>
   </header>
 
@@ -462,195 +473,195 @@
 
     <!-- Logistics / details -->
     <section id="details">
-      <h2 class="sec-title"><span class="num">1</span> <span class="lang-he">פרטי המשחק</span><span class="lang-en">Game Details</span></h2>
+      <h2 class="sec-title"><span class="num">1</span> <span class="lang-he">פרטי המשחק</span><span class="lang-en">Game Details</span><span class="lang-ru">Детали игры</span></h2>
 	  <div class="details-grid">
 		<div class="card where">
-		  <b><span class="lang-he">מיקום והוראות הגעה</span><span class="lang-en">Location &amp; Directions</span></b>
-		  <p style="margin:6px 0"><a href="https://waze.com/ul?ll=32.099349,34.913909&amp;navigate=yes" target="_blank" rel="noopener"><span class="lang-he">פתיחת ניווט ב‑Waze</span><span class="lang-en">Open navigation in Waze</span></a></p>
-				   <span class="date"><span class="lang-he">יום שבת, 19.12.2026 · בבוקר</span><span class="lang-en">Saturday, 19.12.2026 · Morning</span></span>
+		  <b><span class="lang-he">מיקום והוראות הגעה</span><span class="lang-en">Location &amp; Directions</span><span class="lang-ru">Место и как добраться</span></b>
+		  <p style="margin:6px 0"><a href="https://waze.com/ul?ll=32.099349,34.913909&amp;navigate=yes" target="_blank" rel="noopener"><span class="lang-he">פתיחת ניווט ב‑Waze</span><span class="lang-en">Open navigation in Waze</span><span class="lang-ru">Открыть навигацию в Waze</span></a></p>
+				   <span class="date"><span class="lang-he">יום שבת, 19.12.2026 · בבוקר</span><span class="lang-en">Saturday, 19.12.2026 · Morning</span><span class="lang-ru">Суббота, 19.12.2026 · Утро</span></span>
 		</div>
 		<div class="card">
-		  <b style="display:block;color:var(--steel);font-size:17px;margin-bottom:4px"><span class="lang-he">לוח זמנים</span><span class="lang-en">Schedule</span></b>
+		  <b style="display:block;color:var(--steel);font-size:17px;margin-bottom:4px"><span class="lang-he">לוח זמנים</span><span class="lang-en">Schedule</span><span class="lang-ru">Расписание</span></b>
 		  <ul class="schedule">
-			<li><span class="time">08:00</span> <span class="lang-he">הגעה לשטח</span><span class="lang-en">Arrival on site</span></li>
-			<li><span class="time">08:30</span> <span class="lang-he">תדריך</span><span class="lang-en">Briefing</span></li>
-			<li><span class="time">09:00</span> <span class="lang-he">תחילת משחק</span><span class="lang-en">Game start</span></li>
+			<li><span class="time">08:00</span> <span class="lang-he">הגעה לשטח</span><span class="lang-en">Arrival on site</span><span class="lang-ru">Прибытие на место</span></li>
+			<li><span class="time">08:30</span> <span class="lang-he">תדריך</span><span class="lang-en">Briefing</span><span class="lang-ru">Брифинг</span></li>
+			<li><span class="time">09:00</span> <span class="lang-he">תחילת משחק</span><span class="lang-en">Game start</span><span class="lang-ru">Начало игры</span></li>
 		  </ul>
 		</div>
 	  </div>
 	  <div class="callout danger">
-		<span class="lang-he">מי שמאחר וכתוצאה מכך לא מגיע לתדריך לא ישתתף במשחק, בלי יוצא מן הכלל, אין הנחות בנושא, בבקשה להגיע בזמן.</span><span class="lang-en">Anyone who is late and as a result misses the briefing will not take part in the game. No exceptions, no leniency on this. Please arrive on time.</span>
+		<span class="lang-he">מי שמאחר וכתוצאה מכך לא מגיע לתדריך לא ישתתף במשחק, בלי יוצא מן הכלל, אין הנחות בנושא, בבקשה להגיע בזמן.</span><span class="lang-en">Anyone who is late and as a result misses the briefing will not take part in the game. No exceptions, no leniency on this. Please arrive on time.</span><span class="lang-ru">Тот, кто опоздает и из-за этого пропустит брифинг, не будет участвовать в игре. Без исключений и без поблажек. Пожалуйста, приезжайте вовремя.</span>
 	  </div>
 	</section>
 
     <!-- Special rules -->
     <section id="special">
-      <h2 class="sec-title"><span class="num">2</span> <span class="lang-he">חוקים מיוחדים</span><span class="lang-en">Special Rules</span></h2>
+      <h2 class="sec-title"><span class="num">2</span> <span class="lang-he">חוקים מיוחדים</span><span class="lang-en">Special Rules</span><span class="lang-ru">Особые правила</span></h2>
       <div class="rule-grid">
         <div class="rule-block card">
-          <h3><span class="dot"></span> <span class="lang-he">איסורים</span><span class="lang-en">Prohibited</span></h3>
+          <h3><span class="dot"></span> <span class="lang-he">איסורים</span><span class="lang-en">Prohibited</span><span class="lang-ru">Запрещено</span></h3>
           <ul class="clean ban">
-            <li><span class="lang-he">איסור מוחלט על פירוטכניקה (למשל, טאגים).</span><span class="lang-en">Absolute ban on pyrotechnics (e.g., tags).</span></li>
-            <li><span class="lang-he">איסור מוחלט על שימוש ברחפנים.</span><span class="lang-en">Absolute ban on using drones.</span></li>
-            <li><span class="lang-he">איסור על שימוש ברימון Mike40 ודומיו.</span><span class="lang-en">Ban on using the Mike40 grenade and similar.</span></li>
+            <li><span class="lang-he">איסור מוחלט על פירוטכניקה (למשל, טאגים).</span><span class="lang-en">Absolute ban on pyrotechnics (e.g., tags).</span><span class="lang-ru">Полный запрет на пиротехнику (например, тэги).</span></li>
+            <li><span class="lang-he">איסור מוחלט על שימוש ברחפנים.</span><span class="lang-en">Absolute ban on using drones.</span><span class="lang-ru">Полный запрет на использование дронов.</span></li>
+            <li><span class="lang-he">איסור על שימוש ברימון Mike40 ודומיו.</span><span class="lang-en">Ban on using the Mike40 grenade and similar.</span><span class="lang-ru">Запрет на использование гранаты Mike40 и аналогичных.</span></li>
           </ul>
         </div>
         <div class="rule-block card">
-          <h3><span class="dot"></span> <span class="lang-he">מותר</span><span class="lang-en">Allowed</span></h3>
+          <h3><span class="dot"></span> <span class="lang-he">מותר</span><span class="lang-en">Allowed</span><span class="lang-ru">Разрешено</span></h3>
           <ul class="clean allow">
-            <li><span class="lang-he">רימוני מטול רגילים (BB&nbsp;Shower) — מותרים.</span><span class="lang-en">Standard launcher grenades (BB&nbsp;Shower) — allowed.</span></li>
-            <li><span class="lang-he">רימוני יד על גז — מותרים. הריגה מפגיעת BB בלבד, לא מקרבה.</span><span class="lang-en">Gas hand grenades — allowed. Kills only from a BB hit, not from proximity.</span></li>
+            <li><span class="lang-he">רימוני מטול רגילים (BB&nbsp;Shower) — מותרים.</span><span class="lang-en">Standard launcher grenades (BB&nbsp;Shower) — allowed.</span><span class="lang-ru">Стандартные гранаты для подствольника (BB&nbsp;Shower) — разрешены.</span></li>
+            <li><span class="lang-he">רימוני יד על גז — מותרים. הריגה מפגיעת BB בלבד, לא מקרבה.</span><span class="lang-en">Gas hand grenades — allowed. Kills only from a BB hit, not from proximity.</span><span class="lang-ru">Газовые ручные гранаты — разрешены. Поражение только от попадания шара, не от близости разрыва.</span></li>
           </ul>
         </div>
       </div>
       <div class="callout danger">
-        <b><span class="lang-he">התנהלות עם נשק חם:</span><span class="lang-en">Handling live weapons:</span></b> <span class="lang-he">נשק חם יהיה בנרתיק בלבד. לא יוצא מהנרתיק משום סיבה
-        (למעט מצבי חירום). לא להראות משהו — כלום.</span><span class="lang-en">Live weapons must stay holstered only. Not drawn from the holster for any reason (except emergencies). Don't show anything — nothing.</span>
+        <b><span class="lang-he">התנהלות עם נשק חם:</span><span class="lang-en">Handling live weapons:</span><span class="lang-ru">Обращение с боевым оружием:</span></b> <span class="lang-he">נשק חם יהיה בנרתיק בלבד. לא יוצא מהנרתיק משום סיבה
+        (למעט מצבי חירום). לא להראות משהו — כלום.</span><span class="lang-en">Live weapons must stay holstered only. Not drawn from the holster for any reason (except emergencies). Don't show anything — nothing.</span><span class="lang-ru">Боевое оружие должно оставаться только в кобуре. Не доставать из кобуры ни по какой причине (кроме экстренных случаев). Ничего не показывать — совсем ничего.</span>
       </div>
     </section>
 
     <!-- Energy / classification table -->
     <section id="energy">
-      <h2 class="sec-title"><span class="num">3</span> <span class="lang-he">בטיחות — חוקי אנרגיה והגבלת סיווג</span><span class="lang-en">Safety — Energy Rules &amp; Classification Limits</span></h2>
+      <h2 class="sec-title"><span class="num">3</span> <span class="lang-he">בטיחות — חוקי אנרגיה והגבלת סיווג</span><span class="lang-en">Safety — Energy Rules &amp; Classification Limits</span><span class="lang-ru">Безопасность — правила энергии и ограничения по классам</span></h2>
       <div class="table-scroll">
         <table>
           <thead>
             <tr>
-              <th><span class="lang-he">סיווג</span><span class="lang-en">Class</span></th>
-              <th><span class="lang-he">סוג הכלי</span><span class="lang-en">Weapon type</span></th>
-              <th><span class="lang-he">אנרגיה מרבית</span><span class="lang-en">Max energy</span><br /><small>[J]</small></th>
-              <th><span class="lang-he">משקל כדור מרבי</span><span class="lang-en">Max BB weight</span><br /><small>[g]</small></th>
-              <th><span class="lang-he">טווח בטיחות</span><span class="lang-en">Safety range</span><br /><small>[m]</small></th>
-              <th><span class="lang-he">מצב ירי</span><span class="lang-en">Fire mode</span></th>
-              <th><span class="lang-he">הגבלת קצב ירי</span><span class="lang-en">Rate of fire limit</span><br /><small>[rps]</small></th>
-              <th><span class="lang-he">הערות</span><span class="lang-en">Notes</span></th>
+              <th><span class="lang-he">סיווג</span><span class="lang-en">Class</span><span class="lang-ru">Класс</span></th>
+              <th><span class="lang-he">סוג הכלי</span><span class="lang-en">Weapon type</span><span class="lang-ru">Тип оружия</span></th>
+              <th><span class="lang-he">אנרגיה מרבית</span><span class="lang-en">Max energy</span><span class="lang-ru">Макс. энергия</span><br /><small>[J]</small></th>
+              <th><span class="lang-he">משקל כדור מרבי</span><span class="lang-en">Max BB weight</span><span class="lang-ru">Макс. вес шара</span><br /><small>[g]</small></th>
+              <th><span class="lang-he">טווח בטיחות</span><span class="lang-en">Safety range</span><span class="lang-ru">Дистанция безопасности</span><br /><small>[m]</small></th>
+              <th><span class="lang-he">מצב ירי</span><span class="lang-en">Fire mode</span><span class="lang-ru">Режим огня</span></th>
+              <th><span class="lang-he">הגבלת קצב ירי</span><span class="lang-en">Rate of fire limit</span><span class="lang-ru">Ограничение скорострельности</span><br /><small>[rps]</small></th>
+              <th><span class="lang-he">הערות</span><span class="lang-en">Notes</span><span class="lang-ru">Примечания</span></th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><span class="cls">1</span></td>
-              <td><span class="lang-he">תת־מקלע (לש"ב)</span><span class="lang-en">SMG (submachine gun)</span></td>
+              <td><span class="lang-he">תת־מקלע (לש"ב)</span><span class="lang-en">SMG (submachine gun)</span><span class="lang-ru">ПП (пистолет-пулемёт)</span></td>
               <td>1.2</td>
-              <td><span class="lang-he">ללא הגבלה</span><span class="lang-en">No limit</span></td>
+              <td><span class="lang-he">ללא הגבלה</span><span class="lang-en">No limit</span><span class="lang-ru">Без ограничений</span></td>
               <td>1</td>
-              <td class="mode"><span class="lang-he">בודדת + אוטומט</span><span class="lang-en">Semi + auto</span></td>
+              <td class="mode"><span class="lang-he">בודדת + אוטומט</span><span class="lang-en">Semi + auto</span><span class="lang-ru">Одиночный + авто</span></td>
               <td>20</td>
               <td class="note">—</td>
             </tr>
             <tr>
               <td><span class="cls">2</span></td>
-              <td><span class="lang-he">סער</span><span class="lang-en">Assault rifle</span></td>
+              <td><span class="lang-he">סער</span><span class="lang-en">Assault rifle</span><span class="lang-ru">Штурмовая винтовка</span></td>
               <td>1.7</td>
-              <td><span class="lang-he">ללא הגבלה</span><span class="lang-en">No limit</span></td>
+              <td><span class="lang-he">ללא הגבלה</span><span class="lang-en">No limit</span><span class="lang-ru">Без ограничений</span></td>
               <td>10</td>
-              <td class="mode"><span class="lang-he">בודדת + אוטומט</span><span class="lang-en">Semi + auto</span></td>
+              <td class="mode"><span class="lang-he">בודדת + אוטומט</span><span class="lang-en">Semi + auto</span><span class="lang-ru">Одиночный + авто</span></td>
               <td>20</td>
               <td class="note">—</td>
             </tr>
             <tr>
               <td><span class="cls">3</span></td>
-              <td><span class="lang-he">מקלע כבד</span><span class="lang-en">Support/heavy MG</span></td>
+              <td><span class="lang-he">מקלע כבד</span><span class="lang-en">Support/heavy MG</span><span class="lang-ru">Пулемёт поддержки/тяжёлый</span></td>
               <td>2.0</td>
               <td>0.32</td>
               <td>15</td>
-              <td class="mode"><span class="lang-he">בודדת + אוטומט</span><span class="lang-en">Semi + auto</span></td>
+              <td class="mode"><span class="lang-he">בודדת + אוטומט</span><span class="lang-en">Semi + auto</span><span class="lang-ru">Одиночный + авто</span></td>
               <td>20</td>
-              <td class="note"><span class="lang-he">קת מלאה, קנה באורך מלא, תחמושת דו־רגלים/תוף.</span><span class="lang-en">Full stock, full-length barrel, bipod/drum ammo.</span></td>
+              <td class="note"><span class="lang-he">קת מלאה, קנה באורך מלא, תחמושת דו־רגלים/תוף.</span><span class="lang-en">Full stock, full-length barrel, bipod/drum ammo.</span><span class="lang-ru">Полный приклад, полноразмерный ствол, сошки/барабанный магазин.</span></td>
             </tr>
             <tr>
               <td><span class="cls">4</span></td>
-              <td><span class="lang-he">קלע (DMR)</span><span class="lang-en">Marksman (DMR)</span></td>
+              <td><span class="lang-he">קלע (DMR)</span><span class="lang-en">Marksman (DMR)</span><span class="lang-ru">Марксман (DMR)</span></td>
               <td>2.0 – 2.2</td>
               <td>0.40</td>
               <td>15 / 20</td>
-              <td class="mode"><span class="lang-he">בודדת</span><span class="lang-en">Semi only</span></td>
+              <td class="mode"><span class="lang-he">בודדת</span><span class="lang-en">Semi only</span><span class="lang-ru">Только одиночный</span></td>
               <td>—</td>
-              <td class="note"><span class="lang-he">חייב להיות נעול לבודדת.</span><span class="lang-en">Must be locked to semi-auto.</span></td>
+              <td class="note"><span class="lang-he">חייב להיות נעול לבודדת.</span><span class="lang-en">Must be locked to semi-auto.</span><span class="lang-ru">Должна быть заблокирована на одиночном огне.</span></td>
             </tr>
             <tr>
               <td><span class="cls">5</span></td>
-              <td><span class="lang-he">צלף</span><span class="lang-en">Sniper</span></td>
+              <td><span class="lang-he">צלף</span><span class="lang-en">Sniper</span><span class="lang-ru">Снайпер</span></td>
               <td>3.3</td>
               <td>0.48</td>
               <td>30</td>
-              <td class="mode"><span class="lang-he">בודדת בלבד</span><span class="lang-en">Semi only</span></td>
+              <td class="mode"><span class="lang-he">בודדת בלבד</span><span class="lang-en">Semi only</span><span class="lang-ru">Только одиночный</span></td>
               <td>—</td>
-              <td class="note"><span class="lang-he">רובה בריחי בלבד. כדור 0.48 גרם מחייב תוספת 5 מ׳ לטווח הבטיחות.</span><span class="lang-en">Bolt-action rifle only. 0.48 g BBs require +5 m extra safety distance.</span></td>
+              <td class="note"><span class="lang-he">רובה בריחי בלבד. כדור 0.48 גרם מחייב תוספת 5 מ׳ לטווח הבטיחות.</span><span class="lang-en">Bolt-action rifle only. 0.48 g BBs require +5 m extra safety distance.</span><span class="lang-ru">Только винтовка с продольно-скользящим затвором. Шары 0.48 г требуют дополнительно +5 м дистанции безопасности.</span></td>
             </tr>
           </tbody>
-          <caption><span class="lang-he">כדורי פלסטיק בלבד · משקל כדור מרבי 0.48 גרם בלבד · חובה להכיר ולכבד את טווחי הבטיחות.</span><span class="lang-en">Plastic BBs only · Max BB weight 0.48 g only · You must know and respect the safety ranges.</span></caption>
+          <caption><span class="lang-he">כדורי פלסטיק בלבד · משקל כדור מרבי 0.48 גרם בלבד · חובה להכיר ולכבד את טווחי הבטיחות.</span><span class="lang-en">Plastic BBs only · Max BB weight 0.48 g only · You must know and respect the safety ranges.</span><span class="lang-ru">Только пластиковые шары · Макс. вес шара 0.48 г · Вы обязаны знать и соблюдать дистанции безопасности.</span></caption>
         </table>
       </div>
 
       <div class="callout">
-        <b><span class="lang-he">חוקי מחסניות:</span><span class="lang-en">Magazine rules:</span></b>
+        <b><span class="lang-he">חוקי מחסניות:</span><span class="lang-en">Magazine rules:</span><span class="lang-ru">Правила магазинов:</span></b>
         <ul class="clean" style="margin-top:8px">
-          <li><span class="lang-he">מחסניות <b>מיד-קאפ בלבד</b> — למעט מקלעים, להם מותרות מחסניות תוף.</span><span class="lang-en">Mid-cap magazines <b>only</b> — except for MGs, which may use drum magazines.</span></li>
-          <li><span class="lang-he">המחסנית חייבת להיות ריאליסטית לכלי שבו היא משמשת.</span><span class="lang-en">The magazine must be realistic for the weapon it is used in.</span></li>
+          <li><span class="lang-he">מחסניות <b>מיד-קאפ בלבד</b> — למעט מקלעים, להם מותרות מחסניות תוף.</span><span class="lang-en">Mid-cap magazines <b>only</b> — except for MGs, which may use drum magazines.</span><span class="lang-ru"><b>Только</b> мид-кап магазины — кроме пулемётов, которым разрешены барабанные магазины.</span></li>
+          <li><span class="lang-he">המחסנית חייבת להיות ריאליסטית לכלי שבו היא משמשת.</span><span class="lang-en">The magazine must be realistic for the weapon it is used in.</span><span class="lang-ru">Магазин должен быть реалистичным для оружия, в котором он используется.</span></li>
         </ul>
       </div>
 
       <div class="callout">
-        <b><span class="lang-he">דרישות סיווג וציוד:</span><span class="lang-en">Classification &amp; equipment requirements:</span></b>
+        <b><span class="lang-he">דרישות סיווג וציוד:</span><span class="lang-en">Classification &amp; equipment requirements:</span><span class="lang-ru">Требования к классам и снаряжению:</span></b>
         <ul class="clean" style="margin-top:8px">
-          <li><span class="lang-he">סיווג 3 — נדרש כלי שהוא רפליקה של מקלע כבד.</span><span class="lang-en">Class 3 — requires a weapon that is a replica of a support/heavy MG.</span></li>
-          <li><span class="lang-he">סיווג 4 ומעלה — נדרש כלי שהוא רפליקה של רובה קלע/צלף.</span><span class="lang-en">Class 4 and above — requires a weapon that is a replica of a marksman/sniper rifle.</span></li>
-          <li><span class="lang-he">רובה שיורה בקצב גבוה מהמותר יקבל תוספת של <b>10 מטר</b> לטווח הבטיחות.</span><span class="lang-en">A rifle firing above the allowed rate gets an added <b>10 m</b> to its safety range.</span></li>
-          <li><span class="lang-he">רובה צלפים בסיווג 5 חייב כוונת מגדילה עם זום של <b>לפחות ‎×3</b>.</span><span class="lang-en">A class 5 sniper rifle must have a magnifying optic with at least <b>×3</b> zoom.</span></li>
+          <li><span class="lang-he">סיווג 3 — נדרש כלי שהוא רפליקה של מקלע כבד.</span><span class="lang-en">Class 3 — requires a weapon that is a replica of a support/heavy MG.</span><span class="lang-ru">Класс 3 — требуется оружие, являющееся репликой пулемёта поддержки/тяжёлого пулемёта.</span></li>
+          <li><span class="lang-he">סיווג 4 ומעלה — נדרש כלי שהוא רפליקה של רובה קלע/צלף.</span><span class="lang-en">Class 4 and above — requires a weapon that is a replica of a marksman/sniper rifle.</span><span class="lang-ru">Класс 4 и выше — требуется оружие, являющееся репликой марксманской/снайперской винтовки.</span></li>
+          <li><span class="lang-he">רובה שיורה בקצב גבוה מהמותר יקבל תוספת של <b>10 מטר</b> לטווח הבטיחות.</span><span class="lang-en">A rifle firing above the allowed rate gets an added <b>10 m</b> to its safety range.</span><span class="lang-ru">Винтовке, стреляющей выше разрешённой скорострельности, добавляется <b>10 м</b> к дистанции безопасности.</span></li>
+          <li><span class="lang-he">רובה צלפים בסיווג 5 חייב כוונת מגדילה עם זום של <b>לפחות ‎×3</b>.</span><span class="lang-en">A class 5 sniper rifle must have a magnifying optic with at least <b>×3</b> zoom.</span><span class="lang-ru">Снайперская винтовка класса 5 должна иметь оптический прицел с увеличением не менее <b>×3</b>.</span></li>
         </ul>
       </div>
 
       <div class="callout">
-<b><span class="lang-he">חל איסור מוחלט לטפס על עצים או מבנים, רגליים על הקרקע!</span><span class="lang-en">Climbing trees or structures is strictly forbidden. Feet on the ground!</span></b>
+<b><span class="lang-he">חל איסור מוחלט לטפס על עצים או מבנים, רגליים על הקרקע!</span><span class="lang-en">Climbing trees or structures is strictly forbidden. Feet on the ground!</span><span class="lang-ru">Лазать по деревьям или сооружениям строго запрещено. Ноги на земле!</span></b>
       </div>
     </section>
 
     <!-- Hit rules -->
     <section id="hits">
-      <h2 class="sec-title"><span class="num">4</span> <span class="lang-he">חוקי פגיעות</span><span class="lang-en">Hit Rules</span></h2>
+      <h2 class="sec-title"><span class="num">4</span> <span class="lang-he">חוקי פגיעות</span><span class="lang-en">Hit Rules</span><span class="lang-ru">Правила поражения</span></h2>
       <div class="card">
         <ul class="clean">
           <li><span class="lang-he">שחקן שנפגע נדרש להכריז בקול שהוא נפגע, לסמן עצמו בסימון ברור ונראה לעין,
-              ולהתקדם לנקודת הריספאון השייכת לכוח שלו.</span><span class="lang-en">A player who is hit must call out loud that he's hit, mark himself with a clear, visible marker, and move to the respawn point belonging to his force.</span></li>
+              ולהתקדם לנקודת הריספאון השייכת לכוח שלו.</span><span class="lang-en">A player who is hit must call out loud that he's hit, mark himself with a clear, visible marker, and move to the respawn point belonging to his force.</span><span class="lang-ru">Поражённый игрок обязан громко объявить, что он поражён, обозначить себя чётким видимым маркером и отправиться на точку респауна своей стороны.</span></li>
           <li><span class="lang-he">שחקן בדרכו לריספאון <b>אינו</b> יכול ליצור קשר עם הכוח שלו לשום מטרה
-              (למעט חירום), גם לא כדי לעדכן שהוא נפגע.</span><span class="lang-en">A player on his way to respawn <b>may not</b> contact his force for any purpose (except emergencies), not even to report that he was hit.</span></li>
-          <li><span class="lang-he">אין לעבור באזור שבו מתנהל קרב כדי להגיע לריספאון — אם נדרש, יש לעקוף את הקרב.</span><span class="lang-en">Don't pass through an area where a firefight is happening to reach respawn — if needed, go around the fight.</span></li>
+              (למעט חירום), גם לא כדי לעדכן שהוא נפגע.</span><span class="lang-en">A player on his way to respawn <b>may not</b> contact his force for any purpose (except emergencies), not even to report that he was hit.</span><span class="lang-ru">Игрок по пути на респаун <b>не может</b> связываться со своей стороной ни с какой целью (кроме экстренных случаев), даже чтобы сообщить, что он поражён.</span></li>
+          <li><span class="lang-he">אין לעבור באזור שבו מתנהל קרב כדי להגיע לריספאון — אם נדרש, יש לעקוף את הקרב.</span><span class="lang-en">Don't pass through an area where a firefight is happening to reach respawn — if needed, go around the fight.</span><span class="lang-ru">Не проходите через зону, где идёт перестрелка, чтобы добраться до респауна — при необходимости обойдите бой.</span></li>
           <li><span class="lang-he">פגיעה בכלי, או בכל ציוד אחר שהשחקן נושא (למשל תיק) — נחשבת כפגיעה בשחקן,
-              גם אם יש לו כלי נוסף.</span><span class="lang-en">A hit to the weapon, or any other gear the player carries (e.g., a bag) — counts as a hit on the player, even if he has another weapon.</span></li>
-          <li><span class="lang-he">פגיעה בכלי/תיק כשהם <b>אינם</b> על השחקן — אינה נחשבת (ואינה משביתה ציוד).</span><span class="lang-en">A hit to a weapon/bag when they are <b>not</b> on the player — does not count (and does not disable gear).</span></li>
-          <li><span class="lang-he">אש ידידותית — נחשבת כפגיעה.</span><span class="lang-en">Friendly fire — counts as a hit.</span></li>
+              גם אם יש לו כלי נוסף.</span><span class="lang-en">A hit to the weapon, or any other gear the player carries (e.g., a bag) — counts as a hit on the player, even if he has another weapon.</span><span class="lang-ru">Попадание в оружие или любое другое снаряжение, которое игрок несёт на себе (например, сумку), — считается попаданием в игрока, даже если у него есть другое оружие.</span></li>
+          <li><span class="lang-he">פגיעה בכלי/תיק כשהם <b>אינם</b> על השחקן — אינה נחשבת (ואינה משביתה ציוד).</span><span class="lang-en">A hit to a weapon/bag when they are <b>not</b> on the player — does not count (and does not disable gear).</span><span class="lang-ru">Попадание в оружие/сумку, когда они <b>не</b> на игроке, — не засчитывается (и не выводит снаряжение из строя).</span></li>
+          <li><span class="lang-he">אש ידידותית — נחשבת כפגיעה.</span><span class="lang-en">Friendly fire — counts as a hit.</span><span class="lang-ru">Огонь по своим — засчитывается как поражение.</span></li>
         </ul>
       </div>
     </section>
 
     <!-- Background / Story -->
     <section id="story">
-      <h2 class="sec-title"><span class="num">5</span> <span class="lang-he">התסריט</span><span class="lang-en">The Scenario</span></h2>
+      <h2 class="sec-title"><span class="num">5</span> <span class="lang-he">התסריט</span><span class="lang-en">The Scenario</span><span class="lang-ru">Сценарий</span></h2>
       <div class="story-grid">
       <div class="card lede">
 		<p>
 		  <span class="lang-he">המודיעין הצפון קוריאני מצליח ליירט תשדורת מוצפנת שחושפת ביקור של משלחת אמריקאית בעיר הגבול הדרום קוריאנית הנידחת "<strong class="name">הופ אופנינג</strong>".</span>
-		  <span class="lang-en block">North Korean intelligence intercepts an encrypted transmission revealing a visit by an American delegation to the remote South Korean border city of "<strong class="name">Hope Opening</strong>".</span>
+		  <span class="lang-en block">North Korean intelligence intercepts an encrypted transmission revealing a visit by an American delegation to the remote South Korean border city of "<strong class="name">Hope Opening</strong>".</span><span class="lang-ru block">Северокорейская разведка перехватывает зашифрованную передачу, раскрывающую визит американской делегации в отдалённый южнокорейский пограничный город «<strong class="name">Hope Opening</strong>».</span>
 		</p>
 		<p>
 		  <span class="lang-he">כוח מיוחד בפיקוד הגנרל <strong class="name">נו פארק אינג</strong> חוצה את הגבול באישון ליל ל<strong class="name">הופ אופנינג</strong> במטרה לחטוף כמה שיותר מאנשי המשלחת לטובת מיקוח עתידי מול ארה״ב.</span>
-		  <span class="lang-en block">A special force under General <strong class="name">No Park Ing</strong> crosses the border in the dead of night into <strong class="name">Hope Opening</strong>, aiming to capture as many of the delegation members as possible for future bargaining against the USA.</span>
+		  <span class="lang-en block">A special force under General <strong class="name">No Park Ing</strong> crosses the border in the dead of night into <strong class="name">Hope Opening</strong>, aiming to capture as many of the delegation members as possible for future bargaining against the USA.</span><span class="lang-ru block">Спецподразделение под командованием генерала <strong class="name">Но Парк Инга</strong> глубокой ночью пересекает границу и входит в <strong class="name">Hope Opening</strong>, чтобы захватить как можно больше членов делегации для будущего торга с США.</span>
 		</p>
 		<p>
 		  <span class="lang-he">בהתקפת פתע מתוזמנת ומתואמת מראש עם ארטילריה וחיל אוויר, הכוח המיוחד מצליח לכתר את העיר תוך דקות ספורות ולהבריח את כל החיילים הדרום קוריאנים.</span>
-		  <span class="lang-en block">In a pre-timed surprise attack coordinated with artillery and air support, the special force surrounds the city within minutes and drives off all South Korean soldiers.</span>
+		  <span class="lang-en block">In a pre-timed surprise attack coordinated with artillery and air support, the special force surrounds the city within minutes and drives off all South Korean soldiers.</span><span class="lang-ru block">В заранее спланированной внезапной атаке, скоординированной с артиллерией и поддержкой с воздуха, спецподразделение за считанные минуты окружает город и вытесняет всех южнокорейских солдат.</span>
 		</p>
 		<p>
 		  <span class="lang-he">בחסות הבלאגן שגרמה המתקפה ואומץ הלב של שומרי הראש שלהם, מצליחים חברי המשלחת לנוס ולהתחבא לפני שהצפון קוריאנים מגיעים אליהם.</span>
-		  <span class="lang-en block">Under cover of the chaos and thanks to the courage of their bodyguards, the delegation members manage to flee and hide before the North Koreans reach them.</span>
+		  <span class="lang-en block">Under cover of the chaos and thanks to the courage of their bodyguards, the delegation members manage to flee and hide before the North Koreans reach them.</span><span class="lang-ru block">Под прикрытием хаоса и благодаря мужеству своих телохранителей члены делегации успевают бежать и укрыться до того, как до них доберутся северокорейцы.</span>
 		</p>
 		<p>
 		  <span class="lang-he">הצפון קוריאנים יודעים שהם על זמן שאול. הם מתחילים להתארגן כדי לצוד את אנשי המשלחת.</span>
-		  <span class="lang-en block">The North Koreans know they are on borrowed time. They begin organizing to hunt down the delegation.</span>
+		  <span class="lang-en block">The North Koreans know they are on borrowed time. They begin organizing to hunt down the delegation.</span><span class="lang-ru block">Северокорейцы знают, что время работает против них. Они начинают организовывать охоту на делегацию.</span>
 		</p>
 		<p>
 		  <span class="lang-he">במקביל, בארה״ב מתעשתים במהרה. הם מצניחים כוח משימה מיוחד בפיקוד הגנרל המעוטר במדינה, <strong class="name">ג'ונסון מק'מריקה</strong>.<br />המשימה ברורה. חייבים להקדים את הצפון קוריאנים ולהגיע למיקום האחרון ממנו שידר חבר המשלחת הבכיר לפני שאבד עימו הקשר.</span>
-		  <span class="lang-en block">Meanwhile, the USA quickly regroups and parachutes in a special task force under the nation's most decorated general, <strong class="name">Johnson McMerica</strong>.<br />The mission is clear: beat the North Koreans to the last location from which the senior delegation member transmitted before contact was lost.</span>
+		  <span class="lang-en block">Meanwhile, the USA quickly regroups and parachutes in a special task force under the nation's most decorated general, <strong class="name">Johnson McMerica</strong>.<br />The mission is clear: beat the North Koreans to the last location from which the senior delegation member transmitted before contact was lost.</span><span class="lang-ru block">Тем временем США быстро перегруппировываются и сбрасывают с парашютами спецгруппу под командованием самого награждённого генерала страны — <strong class="name">Джонсона МакМерики</strong>.<br />Задача ясна: опередить северокорейцев и добраться до последнего места, откуда старший член делегации выходил на связь, прежде чем она оборвалась.</span>
 		</p>
       </div>
       </div>
@@ -658,42 +669,42 @@
 
     <!-- Factions -->
     <section id="factions">
-      <h2 class="sec-title"><span class="num">6</span> <span class="lang-he">הכוחות</span><span class="lang-en">The Forces</span></h2>
+      <h2 class="sec-title"><span class="num">6</span> <span class="lang-he">הכוחות</span><span class="lang-en">The Forces</span><span class="lang-ru">Стороны</span></h2>
       <div class="factions">
         <div class="faction us">
-          <h3>🟦 <span class="lang-he">נאטו / ארה״ב</span><span class="lang-en">NATO / USA</span></h3>
-          <div class="cmdr"><span class="lang-he">מייג'ור ג'נרל ג'ונסון מק'מריקה</span><span class="lang-en">Major General Johnson McMerica</span></div>
+          <h3>🟦 <span class="lang-he">נאטו / ארה״ב</span><span class="lang-en">NATO / USA</span><span class="lang-ru">НАТО / США</span></h3>
+          <div class="cmdr"><span class="lang-he">מייג'ור ג'נרל ג'ונסון מק'מריקה</span><span class="lang-en">Major General Johnson McMerica</span><span class="lang-ru">Генерал-майор Джонсон МакМерика</span></div>
         </div>
         <div class="faction nk">
-          <h3>🟥 <span class="lang-he">צפון קוריאה</span><span class="lang-en">North Korea</span></h3>
-          <div class="cmdr"><span class="lang-he">קומרד ג'נרל נו פארק אינג</span><span class="lang-en">Comrade General No Park Ing</span></div>
+          <h3>🟥 <span class="lang-he">צפון קוריאה</span><span class="lang-en">North Korea</span><span class="lang-ru">Северная Корея</span></h3>
+          <div class="cmdr"><span class="lang-he">קומרד ג'נרל נו פארק אינג</span><span class="lang-en">Comrade General No Park Ing</span><span class="lang-ru">Товарищ генерал Но Парк Инг</span></div>
         </div>
       </div>
       <div class="boss-stack" style="margin-top:22px">
         <figure class="figure boss-figure us">
-          <img src="johnson-mcmerica.png" class="clickable-img" alt="Major General Johnson McMerica — commander of the US task force" data-caption-he="מייג'ור ג'נרל ג'ונסון מק'מריקה, מפקד כוח המשימה האמריקאי" data-caption-en="Major General Johnson McMerica, commander of the US task force" />
-          <figcaption><span class="lang-he">מייג'ור ג'נרל ג'ונסון מק'מריקה · מפקד כוח המשימה האמריקאי</span><span class="lang-en">Major General Johnson McMerica · Commander of the US task force</span></figcaption>
+          <img src="johnson-mcmerica.png" class="clickable-img" alt="Major General Johnson McMerica — commander of the US task force" data-caption-he="מייג'ור ג'נרל ג'ונסון מק'מריקה, מפקד כוח המשימה האמריקאי" data-caption-en="Major General Johnson McMerica, commander of the US task force" data-caption-ru="Генерал-майор Джонсон МакМерика, командир американской спецгруппы" />
+          <figcaption><span class="lang-he">מייג'ור ג'נרל ג'ונסון מק'מריקה · מפקד כוח המשימה האמריקאי</span><span class="lang-en">Major General Johnson McMerica · Commander of the US task force</span><span class="lang-ru">Генерал-майор Джонсон МакМерика · Командир американской спецгруппы</span></figcaption>
         </figure>
         <figure class="figure boss-figure nk">
-          <img src="no-park-ing.webp" class="clickable-img" alt="Comrade General No Park Ing — commander of the North Korean special force" data-caption-he="קומרד ג'נרל נו פארק אינג, מפקד הכוח המיוחד הצפון־קוריאני" data-caption-en="Comrade General No Park Ing, commander of the North Korean special force" />
-          <figcaption><span class="lang-he">קומרד ג'נרל נו פארק אינג · מפקד הכוח המיוחד הצפון־קוריאני</span><span class="lang-en">Comrade General No Park Ing · Commander of the North Korean special force</span></figcaption>
+          <img src="no-park-ing.webp" class="clickable-img" alt="Comrade General No Park Ing — commander of the North Korean special force" data-caption-he="קומרד ג'נרל נו פארק אינג, מפקד הכוח המיוחד הצפון־קוריאני" data-caption-en="Comrade General No Park Ing, commander of the North Korean special force" data-caption-ru="Товарищ генерал Но Парк Инг, командир северокорейского спецподразделения" />
+          <figcaption><span class="lang-he">קומרד ג'נרל נו פארק אינג · מפקד הכוח המיוחד הצפון־קוריאני</span><span class="lang-en">Comrade General No Park Ing · Commander of the North Korean special force</span><span class="lang-ru">Товарищ генерал Но Парк Инг · Командир северокорейского спецподразделения</span></figcaption>
         </figure>
         </div>
     </section>
 
 	<!-- Field map -->
 	<section id="map">
-	  <h2 class="sec-title"><span class="num">7</span> <span class="lang-he">מפת השטח</span><span class="lang-en">Field Map</span></h2>
+	  <h2 class="sec-title"><span class="num">7</span> <span class="lang-he">מפת השטח</span><span class="lang-en">Field Map</span><span class="lang-ru">Карта местности</span></h2>
 	  <figure class="figure map-figure">
-		<img src="field-map.png?v=dark" class="clickable-img" alt="Field map" data-caption-he="מפת השטח" data-caption-en="Field map" />
-		<figcaption><span class="lang-he">מפת השטח</span><span class="lang-en">Field map</span></figcaption>
+		<img src="field-map.png?v=dark" class="clickable-img" alt="Field map" data-caption-he="מפת השטח" data-caption-en="Field map" data-caption-ru="Карта местности" />
+		<figcaption><span class="lang-he">מפת השטח</span><span class="lang-en">Field map</span><span class="lang-ru">Карта местности</span></figcaption>
 	  </figure>
       <div class="callout" style="margin:0 0 30px">
-		<span class="lang-he">סימונים לחניה, ריספאונים וכו' יעודכנו בהמשך.</span><span class="lang-en">Markings for parking, respawns, etc. will be updated soon.</span>
+		<span class="lang-he">סימונים לחניה, ריספאונים וכו' יעודכנו בהמשך.</span><span class="lang-en">Markings for parking, respawns, etc. will be updated soon.</span><span class="lang-ru">Отметки парковки, респаунов и т.д. скоро будут обновлены.</span>
 	  </div>
 	  <div class="map-actions">
-		<button type="button" class="map-btn" id="mapZoom"><span class="lang-he">הגדל מפה</span><span class="lang-en">View map</span></button>
-		<a class="map-btn" id="mapDownload" href="field-map.png?v=dark" download="field-map.png"><span class="lang-he">הורדת מפה</span><span class="lang-en">Download map</span></a>
+		<button type="button" class="map-btn" id="mapZoom"><span class="lang-he">הגדל מפה</span><span class="lang-en">View map</span><span class="lang-ru">Открыть карту</span></button>
+		<a class="map-btn" id="mapDownload" href="field-map.png?v=dark" download="field-map.png"><span class="lang-he">הורדת מפה</span><span class="lang-en">Download map</span><span class="lang-ru">Скачать карту</span></a>
 	  </div>
 	</section>
 
@@ -711,18 +722,24 @@
   <script>
     (function () {
       var root = document.documentElement;
-      var btn = document.getElementById('langToggle');
+      var btns = document.querySelectorAll('#langSwitch button');
 
-      function apply(en) {
-        document.body.classList.toggle('en', en);
-        root.setAttribute('lang', en ? 'en' : 'he');
-        root.setAttribute('dir', en ? 'ltr' : 'rtl');
-        updateLightboxCaption();
-      }
+	  function apply(lang) {
+		if (['he', 'en', 'ru'].indexOf(lang) < 0) lang = 'he';
+		document.body.classList.toggle('en', lang === 'en');
+		document.body.classList.toggle('ru', lang === 'ru');
+		root.setAttribute('lang', lang);
+		root.setAttribute('dir', lang === 'he' ? 'rtl' : 'ltr');
+		for (var i = 0; i < btns.length; i++) {
+		  btns[i].classList.toggle('active', btns[i].getAttribute('data-lang') === lang);
+		}
+		try { localStorage.setItem('siteLang', lang); } catch (e) {}
+		updateLightboxCaption();
+	  }
 
-      btn.addEventListener('click', function () {
-        apply(!document.body.classList.contains('en'));
-      });
+	  for (var i = 0; i < btns.length; i++) {
+		btns[i].addEventListener('click', function () { apply(this.getAttribute('data-lang')); });
+	  }
 
       // Lightbox
       var lightbox = document.getElementById('lightbox');
@@ -733,10 +750,8 @@
 
       function updateLightboxCaption() {
         if (!currentTrigger) return;
-        var en = document.body.classList.contains('en');
-        lbCaption.textContent = en
-          ? currentTrigger.getAttribute('data-caption-en')
-          : currentTrigger.getAttribute('data-caption-he');
+        var lang = document.body.classList.contains('ru') ? 'ru' : (document.body.classList.contains('en') ? 'en' : 'he');
+		lbCaption.textContent = currentTrigger.getAttribute('data-caption-' + lang);
       }
 
       function openLightbox(img) {
@@ -765,7 +780,9 @@
 	  var mapImg = document.querySelector('.map-figure .clickable-img');
 	  var mapZoom = document.getElementById('mapZoom');
 	  if (mapImg && mapZoom) mapZoom.addEventListener('click', function () { openLightbox(mapImg); });
-	})();
+	  var saved = null; try { saved = localStorage.getItem('siteLang'); } catch (e) {}
+      apply(saved || 'he');
+    })();
   </script>
 
 </body>
