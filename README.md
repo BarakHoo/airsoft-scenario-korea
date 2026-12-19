@@ -1,31 +1,30 @@
 # Brigade Airsoft Games — Scenario Hub
 
-The site served at **airsoft.munkys.dev**. The **current game** is featured on the main page, and an **Archive** button (top-left) opens past scenarios.
-
-> Current featured game: **Penetrating Enemy Lines** (Northâ€“South Korea border, Dec 2026 â€” a North Korean special force raids the border city of *Hope Opening* to capture a US delegation; a US task force races to reach them first). Game date: 19.12.2026.
+The site is served at **airsoft.munkys.dev**. With no current game, the main page opens the archive.
 
 ## Structure
 ```
-/                      -> current game (featured)        -> index.html
+/                      -> archive redirect              -> index.html
 /archive/              -> archive index (list of games)  -> archive/index.html
 /archive/<game>/       -> an archived game               -> archive/<game>/index.html
 ```
 
 Archived games:
+- **Penetrating Enemy Lines** (Korea border, 19.12.2026) — `archive/penetrating-enemy-lines/`; its 12 mission pages remain at their original root URLs, linked from the game page.
 - **Getting High on Your Own Supply** (Colombia 1984) — `archive/getting-high-on-your-own-supply/`
 
 ## Features
-- **Single `index.html` per game** — pure HTML/CSS/JS, no build step, no dependencies.
-- **Bilingual HE/EN toggle** — one button flips `dir`/`lang` and swaps all content (RTL/LTR).
+- **Static HTML/CSS/JS** — no build step or dependencies.
+- **HE/EN/RU language selector** — switches content and RTL/LTR direction.
 - **Faction theme** — North Korea red vs. USA blue over a dark tactical base (CSS custom properties, easy to re-skin).
 - **Print-friendly** — dedicated `@media print` styles for paper briefs.
-- **Archive hub** — featured current game + a card-based archive of past games.
+- **Archive hub** — a card-based archive of past games.
 
 ## Add the next game later
-1. Move the current `index.html` (+ its assets) into `archive/<old-game-slug>/`.
-2. Add a card for it in `archive/index.html`.
-3. Drop the new game's `index.html` (+ assets) at the repo root.
-4. Commit & push, then deploy (below).
+1. Replace the root redirect with the new game's `index.html` and assets, including a link to `archive/`.
+2. After that game, move its page and assets into `archive/<game-slug>/` and add a card in `archive/index.html`.
+3. Preserve existing mission URLs when archiving and link all mission pages from the archived game page.
+4. Restore the root archive redirect if there is no new current game, then commit, push, and deploy (below).
 
 ## Local preview
 Open `index.html` in a browser. For correct relative `/archive/` links, serve the folder:
